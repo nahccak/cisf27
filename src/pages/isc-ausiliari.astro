@@ -1,0 +1,53 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { getCmsData } from '../data/cms';
+import { getPeople } from '../data/people.ts';
+import { getStructureById } from '../data/structures.ts';
+
+const { conference: confIt } = getCmsData('it');
+const contactEmail =
+	getPeople('it').find((p) => p.roleId === 'contatto-principale')?.email ?? 'cisf27@ai-sf.it';
+const comboStructure = getStructureById('combo', 'it');
+
+const conferenceTitle = confIt.title ?? 'CISF27';
+const conferenceLocation = confIt.location ?? 'Bologna';
+const conferenceDates = confIt.fullDates ?? '19–23 aprile 2027';
+const accommodationName = comboStructure?.label ?? 'Combo Bologna';
+---
+
+<PageLayout
+	title={`Ausiliari — ${conferenceTitle}`}
+	description={`Candidatura Ausiliari LC Bologna per ${conferenceTitle} (${conferenceDates}, ${conferenceLocation}).`}
+>
+	<div
+		class="bg-base-200/50 from-primary/5 to-warning/5 min-h-screen w-full overflow-x-hidden bg-linear-to-br via-transparent pb-28 sm:pb-20"
+	>
+		<section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+			<div class="card bg-base-100 border-base-300 border shadow-sm">
+				<div class="card-body gap-4">
+					<div class="badge badge-outline badge-primary w-fit">
+						LC Bologna · Ausiliari ({conferenceDates})
+					</div>
+					<h1 class="font-serif text-3xl font-bold sm:text-4xl">
+						Candidatura Ausiliari — {conferenceTitle}
+						{conferenceLocation}
+					</h1>
+					<p class="text-base-content/80">
+						Bozza iniziale della pagina dedicata agli ausiliari dell'LC Bologna (5 posti riservati,
+						quota agevolata <strong>€50</strong> senza alloggio presso{' '}
+						<strong>{accommodationName}</strong>, rimborso spese auto concordato con il CO)[cite: 1,
+						2].
+					</p>
+					<div class="alert alert-info text-sm">
+						<span>
+							Form in fase di sviluppo su <code>feat/form-ausiliari</code>. Per info o segnalazioni: <a
+								class="link font-semibold"
+								href={`mailto:${contactEmail}`}>{contactEmail}</a
+							>.
+						</span>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</PageLayout>
