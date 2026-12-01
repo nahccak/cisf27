@@ -97,6 +97,13 @@
       "category": "patrocinio",
       "image": "../assets/images/partners/logo-consbo.png",
       "link": "https://consbo.it"
+    },
+    {
+      "name": "ENEA - Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile",
+      "shortName": "ENEA",
+      "category": "contributo",
+      "image": "../assets/images/partners/enea-contributo-logo.png",
+      "link": "https://www.enea.it/it/"
     }
   ]
 }
