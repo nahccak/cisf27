@@ -1,7 +1,8 @@
 ---
-import { Mail, Phone, MessageSquare, User } from '@lucide/astro';
+import { Mail, Phone, MessageSquare, User, MapPin } from '@lucide/astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import ContactForm from '../components/ContactForm.svelte';
 import { getContactPeople } from '../data/people.ts';
 import { getCmsData, getLocale } from '../data/cms';
@@ -12,9 +13,15 @@ const { contacts, structuresData } = getCmsData(locale);
 const contactPeople = getContactPeople(locale);
 const form = contacts.form;
 const contactLink = getPageLink('contact', locale);
+
+const quickNavItems = [
+	{ href: '#modulo-contatto', label: form?.jumpForm, icon: MessageSquare },
+	{ href: '#riferimenti', label: form?.jumpContacts, icon: User },
+	{ href: '#mappa', label: form?.jumpMap, icon: MapPin },
+];
 ---
 
-<PageLayout title={contactLink.name}>
+<PageLayout title={contactLink.name} description={form?.heroSubtitle}>
 	<HeroSection
 		icon={MessageSquare}
 		label={contactLink.name}
@@ -23,23 +30,24 @@ const contactLink = getPageLink('contact', locale);
 		headingClass="from-info to-primary"
 		bgClass="from-info/5 to-primary/5"
 		subtitle={form?.heroSubtitle}
-	/>
+	>
+		<SectionQuickNav items={quickNavItems} />
+	</HeroSection>
 
 	<!-- Contact Section -->
 	<section class="reveal bg-base-200/50 py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
-				<!-- Contact Form -->
-				<div>
+				<!-- Contact Form (#modulo-contatto) -->
+				<div id="modulo-contatto" class="scroll-mt-24">
 					<ContactForm client:load {locale} translations={form} />
 				</div>
 
-				<!-- Contact Info -->
-				<div class="reveal-stagger space-y-6">
-					<!-- Contact People -->
+				<!-- Contact Info (#riferimenti) -->
+				<div id="riferimenti" class="reveal-stagger scroll-mt-24 space-y-6">
 					{
 						contactPeople.map((person) => (
-							<div class="card card-border border-primary/30 bg-base-100/60 card-interactive p-8">
+							<div class="card card-border border-primary/30 bg-base-100/80 card-interactive p-8">
 								<div class="flex items-start gap-5">
 									<div class="from-primary/20 to-secondary/20 flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br">
 										<User class="text-primary size-7" />
@@ -72,9 +80,10 @@ const contactLink = getPageLink('contact', locale);
 						))
 					}
 
-					<!-- Map -->
+					<!-- Map (#mappa) -->
 					<div
-						class="card card-border border-primary/30 from-primary/10 to-secondary/10 bg-linear-to-br p-6"
+						id="mappa"
+						class="card card-border border-primary/30 from-primary/10 to-secondary/10 scroll-mt-24 bg-linear-to-br p-6"
 					>
 						<h3 class="mb-3 font-bold">{form?.mapHeading}</h3>
 						<div class="overflow-hidden rounded-xl">

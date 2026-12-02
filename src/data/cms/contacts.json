@@ -1,7 +1,10 @@
 {
   "form": {
     "heroHeading": "Contattaci",
-    "heroSubtitle": "Sei interessato a sponsorizzare CISF27? Contattaci pure, e saremo lieti di esplorare ogni possibilità con te!",
+    "heroSubtitle": "Sei interessato a sponsorizzare CISF27 o hai domande sull'evento? Scrivici pure, saremo lieti di esplorare ogni possibilità con te!",
+    "jumpForm": "Modulo Messaggi",
+    "jumpContacts": "Riferimenti Diretti",
+    "jumpMap": "Mappa Sede",
     "formHeading": "Inviaci un Messaggio",
     "nameLabel": "Nome e Cognome *",
     "namePlaceholder": "Il tuo nome completo",
@@ -28,8 +31,8 @@
     "resetButton": "Invia un altro",
     "submitButton": "Invia Messaggio",
     "submittingButton": "Invio in corso...",
-    "mapHeading": "Sede CISF27",
-    "mapDept": "Dipartimento di Fisica e Astronomia",
+    "mapHeading": "Sede Principale CISF27 (CNR Bologna)",
+    "mapDept": "CNR Area Territoriale di Ricerca di Bologna",
     "endpointError": "Endpoint del modulo non configurato.",
     "sendError": "Si è verificato un errore durante l'invio.",
     "timeoutError": "Il server sta impiegando più tempo del previsto. Se hai già inviato il messaggio, controlla la tua casella email prima di riprovare."

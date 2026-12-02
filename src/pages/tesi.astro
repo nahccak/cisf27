@@ -1,0 +1,301 @@
+---
+import {
+	BookOpen,
+	GraduationCap,
+	MicVocal,
+	ArrowRight,
+	FileText,
+	Sparkles,
+	CalendarDays,
+	MapPin,
+	Handshake,
+	NotebookPen,
+	Scale,
+	Hash,
+} from '@lucide/astro';
+import PageLayout from '../layouts/PageLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
+import SectionBadge from '../components/SectionBadge.astro';
+import GradientSpan from '../components/GradientSpan.astro';
+import { getCmsData, getLocale } from '../data/cms';
+import { getPageLink, resolveHref } from '../data/pageLinks.ts';
+
+const locale = getLocale(Astro);
+const { thesisContent } = getCmsData(locale);
+const tesiLink = getPageLink('tesi', locale);
+const sponsorLink = getPageLink('sponsor', locale);
+const criteriLink = getPageLink('criteri', locale);
+const registerHref = resolveHref('/iscrizione', locale);
+
+const publicEvents = thesisContent.publicEvents ?? [];
+const posterInfo = thesisContent.posterInfo ?? [];
+const posterSteps = thesisContent.posterSteps ?? [];
+const thesisTopics = thesisContent.thesisTopics ?? [];
+
+const quickNavItems = [
+	{ href: '#talk-pubblici', label: thesisContent.jumpPublic, icon: Sparkles },
+	{ href: '#sessioni-studenti', label: thesisContent.jumpStudents, icon: GraduationCap },
+	{ href: '#spazio-sponsor', label: thesisContent.jumpSponsor, icon: Handshake },
+];
+---
+
+<PageLayout
+	title={thesisContent.heroBadge ?? tesiLink.name}
+	description={thesisContent.heroSubtitle}
+>
+	<HeroSection
+		icon={BookOpen}
+		label={thesisContent.heroBadge ?? tesiLink.name}
+		badgeClass="badge-primary"
+		heading={thesisContent.heroHeading}
+		headingClass="from-primary to-info"
+		bgClass="from-primary/5 to-info/5"
+		subtitle={thesisContent.heroSubtitle}
+	>
+		<SectionQuickNav items={quickNavItems} />
+	</HeroSection>
+
+	<!-- 1. Public Outreach Lectures & Keynotes (#talk-pubblici) -->
+	<section id="talk-pubblici" class="reveal bg-base-200/50 scroll-mt-20 py-20 lg:py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto mb-16 max-w-3xl text-center">
+				<SectionBadge
+					icon={Sparkles}
+					label={thesisContent.publicBadge}
+					badgeClass="badge-primary"
+				/>
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#talk-pubblici"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
+					>
+						<span>
+							{thesisContent.publicHeading}<GradientSpan
+								gradient="from-primary to-info"
+								class="char-stagger">{thesisContent.publicGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
+				</h2>
+				<p class="text-base-content/60 text-lg leading-relaxed">
+					{thesisContent.publicIntro}
+				</p>
+			</div>
+
+			<div class="reveal-stagger mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+				{
+					publicEvents.map((ev) => (
+						<article class="card card-border border-primary/30 bg-base-100/80 card-interactive flex h-full flex-col">
+							<div class="card-body flex flex-1 flex-col p-6 lg:p-8">
+								<div class="mb-3 flex flex-wrap items-center gap-2 text-xs">
+									<span class="badge badge-primary badge-soft gap-1">
+										<CalendarDays class="size-3 shrink-0" />
+										{ev.when}
+									</span>
+								</div>
+
+								<h3 class="text-base-content/90 mb-2 text-xl font-bold">{ev.title}</h3>
+
+								<div class="mb-3 flex flex-wrap items-center gap-3">
+									<span class="text-primary flex items-center gap-1.5 text-sm font-medium">
+										<MicVocal class="size-3.5 shrink-0" />
+										<span>{ev.speaker}</span>
+									</span>
+								</div>
+
+								<p class="text-base-content/50 mb-4 flex items-center gap-1.5 text-xs">
+									<MapPin class="text-primary size-3.5 shrink-0" />
+									<span>{ev.where}</span>
+								</p>
+
+								<p class="text-base-content/60 mb-5 text-sm leading-relaxed">{ev.description}</p>
+
+								{ev.status && (
+									<div class="border-base-300/60 mt-auto border-t pt-4">
+										<span class="badge badge-ghost badge-sm h-auto gap-1 py-1 text-xs">
+											<FileText class="text-primary size-3 shrink-0" />
+											{ev.status}
+										</span>
+									</div>
+								)}
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- 2. Student Parallel Sessions & Talks (#sessioni-studenti) -->
+	<section id="sessioni-studenti" class="reveal bg-base-100 scroll-mt-20 py-20 lg:py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto mb-16 max-w-3xl text-center">
+				<SectionBadge
+					icon={GraduationCap}
+					label={thesisContent.sectionBadge}
+					badgeClass="badge-secondary"
+				/>
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#sessioni-studenti"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
+					>
+						<span>
+							{thesisContent.sectionHeading}<GradientSpan
+								gradient="from-secondary to-primary"
+								class="char-stagger">{thesisContent.sectionGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-secondary/50 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
+				</h2>
+				<p class="text-base-content/60 mb-7 text-lg leading-relaxed">
+					{thesisContent.presentationDesc}
+				</p>
+
+				<div class="flex flex-wrap items-center justify-center gap-3">
+					<a
+						href={registerHref}
+						class="btn btn-primary shadow-primary/20 hover:shadow-primary/35 gap-2 shadow-lg"
+					>
+						<NotebookPen class="size-4 shrink-0" />
+						<span>{thesisContent.studentApplyBtn}</span>
+						<ArrowRight class="size-4 shrink-0" />
+					</a>
+					<a href={criteriLink.href} class="btn btn-outline btn-secondary gap-2">
+						<Scale class="size-4 shrink-0" />
+						<span>{thesisContent.studentCriteriaBtn}</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="reveal-stagger mx-auto max-w-4xl space-y-6">
+				{
+					thesisTopics.map((thesis, index: number) => {
+						const tagList = Array.isArray(thesis.tags)
+							? thesis.tags
+							: thesis.tags
+								? Object.values(thesis.tags)
+								: [];
+						return (
+							<div class="card card-border border-primary/30 bg-base-200/50 card-interactive">
+								<div class="card-body p-6 lg:p-8">
+									<div class="flex items-start gap-4">
+										<div class="from-primary/20 to-secondary/20 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br">
+											<span class="from-primary to-secondary bg-linear-to-r bg-clip-text text-lg font-bold text-transparent">
+												{index + 1}
+											</span>
+										</div>
+
+										<div class="min-w-0 flex-1">
+											<h3 class="text-base-content/90 mb-2 text-lg font-bold">{thesis.title}</h3>
+											<div class="mb-3 flex flex-wrap items-center gap-3">
+												<span class="text-primary text-sm font-medium">
+													<MicVocal class="mr-1 inline size-3.5" />
+													{thesis.author}
+												</span>
+												<span class="text-secondary text-sm">{thesis.affiliation}</span>
+											</div>
+											<p class="text-base-content/60 mb-4 text-sm leading-relaxed">
+												{thesis.abstract}
+											</p>
+
+											<div class="flex flex-wrap gap-2">
+												{tagList.map((tag) => (
+													<span class="badge badge-ghost badge-sm gap-1">
+														<FileText class="text-primary size-3 shrink-0" />
+														{tag}
+													</span>
+												))}
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						);
+					})
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- 3. Breakfast Workshop & Partner Talks (#spazio-sponsor) -->
+	<section id="spazio-sponsor" class="reveal bg-base-200/50 scroll-mt-20 py-20 lg:py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto mb-16 max-w-3xl text-center">
+				<SectionBadge icon={Handshake} label={thesisContent.posterBadge} badgeClass="badge-info" />
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#spazio-sponsor"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
+					>
+						<span>
+							{thesisContent.posterHeading}<GradientSpan
+								gradient="from-info to-primary"
+								class="char-stagger">{thesisContent.posterGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-info/50 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
+				</h2>
+			</div>
+
+			<div class="mx-auto max-w-4xl">
+				<div
+					class="card card-border border-primary/30 from-info/10 to-primary/10 bg-linear-to-br p-8 lg:p-12"
+				>
+					<div class="grid gap-8 md:grid-cols-2">
+						<div>
+							<p class="text-base-content/60 mb-5 leading-relaxed">
+								{thesisContent.posterDesc}
+							</p>
+							<ul class="flex flex-col gap-3">
+								{
+									posterInfo.map(({ text }) => (
+										<li class="text-base-content/60 flex items-start gap-2 text-sm">
+											<ArrowRight class="text-primary mt-0.5 size-4 shrink-0" />
+											<span>{text}</span>
+										</li>
+									))
+								}
+							</ul>
+						</div>
+						<div class="card card-border border-primary/30 bg-base-100/80 p-6">
+							<h3 class="text-base-content/90 mb-3 text-lg font-bold">
+								{thesisContent.posterStepsHeading}
+							</h3>
+							<ol class="text-base-content/60 flex flex-col gap-2.5 text-sm">
+								{
+									posterSteps.map((item, idx) => (
+										<li class="flex items-start gap-2">
+											<span class="text-primary font-bold">{item.step ?? idx + 1}.</span>
+											<span>{item.text}</span>
+										</li>
+									))
+								}
+							</ol>
+							<div class="mt-6">
+								<a
+									href={`${sponsorLink.href}#diventa-sponsor`}
+									class="btn btn-info inline-flex h-auto min-h-12 w-full max-w-full items-center justify-center gap-2 px-4 py-3 text-center text-xs leading-snug sm:text-sm"
+								>
+									<Handshake class="size-4 shrink-0" />
+									<span>{thesisContent.posterCTA}</span>
+									<ArrowRight class="size-4 shrink-0" />
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</PageLayout>

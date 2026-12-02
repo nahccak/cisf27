@@ -1,136 +1,209 @@
 {
   "heroHeading": "The Programme",
-  "heroSubtitle": "5 days of science, culture, and networking in Bologna",
-  "locationBadge": "Venue",
-  "locationHeading": "Where CISF27 Takes ",
-  "locationGradientWord": "Place",
+  "heroSubtitle": "5 days of scientific sessions, visits to research centres, public outreach lectures, and association life across Bologna and its province",
+  "scheduleNotice": "The programme is currently being finalised: exact timings and individual session slots may undergo minor adjustments based on speaker availability.",
+  "jumpLabs": "Laboratory Visits",
+  "jumpVenues": "Venues at a Glance",
+  "labsBadge": "Tuesday 20 April · Being Finalised",
+  "labsHeading": "Visits to ",
+  "labsGradientWord": "Laboratories & Research Centres",
+  "labsSubtitle": "On Tuesday 20 April participants will split into small groups to tour leading scientific, technological, and museum hubs across Bologna and Emilia-Romagna. The final list of tours and preference selection details will be shared with admitted participants.",
+  "labsStatusBadge": "Itineraries being finalised (TBA)",
+  "labsItems": {
+    "0": {
+      "name": "CNR Research Area Laboratories",
+      "institution": "CNR Bologna (IMM, ISOF, ISAC, ISP & joint labs)",
+      "description": "Nanotechnology, electron microscopy, condensed matter, atmospheric physics, and polar sciences at the Via Gobetti campus."
+    },
+    "1": {
+      "name": "Astrophysics & Medicina Radio Telescopes",
+      "institution": "INAF — OAS Bologna & IRA Radio Astronomical Station",
+      "description": "Space and high-energy laboratories at OAS Bologna and guided tours of the Northern Cross and 32-m dish radio telescopes in Medicina."
+    },
+    "2": {
+      "name": "Subnuclear Physics & Scientific Computing",
+      "institution": "INFN Bologna Division & INFN-CNAF",
+      "description": "Experimental particle physics labs and a tour of INFN's national tier-1 data and computing centre."
+    },
+    "3": {
+      "name": "Supercomputing, HPC & Big Data",
+      "institution": "CINECA & Bologna Technopole",
+      "description": "European high-performance computing infrastructures, numerical simulations, and AI applications for physics and climate science."
+    },
+    "4": {
+      "name": "Geophysics, Environment & Earth Observation",
+      "institution": "INGV Bologna & Environmental Centres",
+      "description": "Seismology, volcanology physics, geophysical monitoring, and environmental research facilities."
+    },
+    "5": {
+      "name": "DIFA, Specola Museum & Fisica Experience",
+      "institution": "University of Bologna (SMA) & Museum of Sky and Earth",
+      "description": "Departmental laboratories, historical scientific collections of the University, and interactive physics experiments in San Giovanni in Persiceto."
+    }
+  },
+  "locationBadge": "Venues at a Glance",
+  "locationHeading": "Day-by-Day ",
+  "locationGradientWord": "Venue Compass",
+  "locationSubtitle": "A concise overview of where each day takes place: select any venue for maps, addresses, and transport details.",
+  "locationExploreBtn": "Explore All Venues & Accommodation",
+  "venueSummary": {
+    "0": {
+      "when": "Monday 19 April",
+      "name": "DIFA Aula Magna (Unibo)",
+      "detail": "Via Irnerio, 46 · Afternoon welcome, Opening Ceremony & Plenary"
+    },
+    "1": {
+      "when": "Tuesday 20 April",
+      "name": "Laboratories & San Giovanni Museum",
+      "detail": "Bologna & San Giovanni in Persiceto · Tours, Plenary & Public Lecture"
+    },
+    "2": {
+      "when": "Wednesday 21 – Friday 23 April",
+      "name": "CNR — Bologna Research Area",
+      "detail": "Via Piero Gobetti, 101 · Main conference hub & AISF AGM"
+    },
+    "3": {
+      "when": "19 – 23 April (4 nights)",
+      "name": "Combo Bologna",
+      "detail": "Via de' Carracci, 69/14 · Partner accommodation for participants"
+    }
+  },
   "program": {
     "0": {
-      "day": "Monday",
+      "day": "Monday — Opening & History",
       "date": "19 April",
       "sections": {
         "0": {
-          "title": "Welcome and Registration"
+          "title": "Welcome and Registration",
+          "description": "Morning check-in and luggage drop-off at Combo Bologna; afternoon registration at the Department of Physics and Astronomy."
         },
         "1": {
           "title": "Opening Ceremony",
-          "description": "CISF27 kicks off: introduction by the Organising Committee, presentation of the theme, and a keynote address by an esteemed professor. Also our first chance to thank our key partners."
+          "description": "CISF27 officially opens in DIFA's Aula Magna: institutional addresses from the University, Research Bodies, and local authorities, plus introduction of the Organising Committee and conference theme."
         },
         "2": {
           "title": "Coffee Break"
         },
         "3": {
-          "title": "Keynote Lecture with Guest Speaker"
+          "title": "Inaugural Plenary Session",
+          "description": "Keynote dedicated to the rich history of physics in Bologna and landmark experiments carried out in the city, including the 1974 single-electron interference experiment."
         },
         "4": {
           "title": "Free Dinner"
         },
         "5": {
-          "title": "Social Event",
-          "description": "Coulomb's Shock"
+          "title": "Welcome Social Night — Coulomb's Shock",
+          "description": "Opening social evening for all participants in central Bologna."
         }
       }
     },
     "1": {
-      "day": "Tuesday — History",
+      "day": "Tuesday — Research, History & Outreach",
       "date": "20 April",
       "sections": {
         "0": {
-          "title": "Laboratory Visits",
-          "description": "Participants split up to visit major research facilities in the region: TBA"
+          "title": "Laboratory & Research Centre Visits",
+          "description": "Participants split into thematic groups to visit laboratories and research hubs across Bologna and its province (see dedicated section below)."
         },
         "1": {
-          "title": "Travel to San Giovanni in Persiceto"
+          "title": "Transfer to San Giovanni in Persiceto"
         },
         "2": {
-          "title": "Free Lunch"
+          "title": "Free Lunch in San Giovanni in Persiceto"
         },
         "3": {
-          "title": "Plenary Session"
+          "title": "Plenary Session & Museum of Sky and Earth Tour",
+          "description": "Afternoon scientific session alongside guided visits to the Fisica Experience exhibitions and experiment hall."
         },
         "4": {
-          "title": "Public Afternoon Session"
+          "title": "Coffee Break"
         },
         "5": {
-          "title": "Free Evening in Bologna"
+          "title": "Public Outreach Lecture",
+          "description": "Free afternoon science lecture open to the local community in San Giovanni in Persiceto."
+        },
+        "6": {
+          "title": "Return to Bologna & Free Evening"
         }
       }
     },
     "2": {
-      "day": "Wednesday — Association Day",
+      "day": "Wednesday — Association Day (CNR)",
       "date": "21 April",
       "sections": {
         "0": {
-          "title": "Parallel Sessions",
-          "description": "Selected CISF27 attendees present their thesis and research work to fellow students: an opportunity to discover new horizons and gain insights into Bachelor's, Master's, or PhD thesis projects."
+          "title": "Parallel Sessions & Student Talks",
+          "description": "Selected CISF27 participants present their thesis work, research, or scientific and outreach projects to their peers at the CNR: an opportunity both to discover the latest frontiers explored by young physicists and to gain insight into how Bachelor's, Master's, and PhD research work in physics is structured."
         },
         "1": {
-          "title": "Breakfast Workshop"
+          "title": "Breakfast Workshop",
+          "description": "Exhibition and informal networking space at CNR with partner companies, research institutions, and conference supporters."
         },
         "2": {
-          "title": "Packed Lunch"
+          "title": "Lunch at the CNR Research Area"
         },
         "3": {
-          "title": "AGM",
-          "description": "Annual General Meeting, including the election of the Association's new Executive Committee."
+          "title": "AGM — AISF Annual General Meeting",
+          "description": "The flagship annual assembly of AISF to discuss the future of the Association and elect its new Executive Committee."
         },
         "4": {
           "title": "Free Dinner"
         },
         "5": {
-          "title": "Social Night Out"
+          "title": "Organised Social Evening"
         }
       }
     },
     "3": {
-      "day": "Thursday — Energy and Innovation",
+      "day": "Thursday — Energy & Innovation (CNR)",
       "date": "22 April",
       "sections": {
         "0": {
-          "title": "Round Table",
-          "description": "Physicists from different sectors discuss career paths available after graduation: Academic Research, Software, Insurance, Science Communication, Big Data, Logistics, Finance..."
+          "title": "Parallel Thematic Sessions",
+          "description": "Focused seminars across parallel halls at CNR exploring frontiers of modern physics: quantum technologies, astrophysics & cosmology, nuclear & particle physics, climate & Earth, condensed matter, medical physics, and physics education."
         },
         "1": {
-          "title": "Group Photo"
+          "title": "Round Table — Energy & Trajectories in Physics",
+          "description": "Multi-voice discussion on energy challenges and diverse scientific and technological career paths open to physicists."
         },
         "2": {
-          "title": "Free Lunch"
+          "title": "Lunch & Official Group Photo"
         },
         "3": {
           "title": "Public Afternoon Session",
-          "description": "Keynote speaker + sponsor presentations"
+          "description": "Musical opening in collaboration with the \"G.B. Martini\" Conservatory (being finalised), followed by a keynote lecture open to citizens and talks by main partners."
         },
         "4": {
-          "title": "Free Dinner"
+          "title": "Free Time & Dinner"
         },
         "5": {
-          "title": "Closing Gala Night"
+          "title": "CISF27 Closing Gala Night"
         }
       }
     },
     "4": {
-      "day": "Friday — Careers",
+      "day": "Friday — Careers & Closing (CNR)",
       "date": "23 April",
       "sections": {
         "0": {
-          "title": "Board Games"
+          "title": "Morning Association Activities & Networking"
         },
         "1": {
-          "title": "Plenary (Career Focus)",
-          "description": "Several key sponsors present career opportunities, followed by direct interaction with physics students."
+          "title": "Plenary Session — Career Focus",
+          "description": "Session dedicated to post-graduation and post-PhD career perspectives, featuring presentations and direct insights from partner companies and sponsors."
         },
         "2": {
-          "title": "Packed Lunch"
+          "title": "Lunch at the CNR Research Area"
         },
         "3": {
           "title": "Closing Ceremony",
-          "description": "Final review looking back at the highlights that made CISF27 unforgettable, and acknowledgements to everyone who contributed."
+          "description": "Final wrap-up looking back on the moments that will have made CISF27 unforgettable, and a special occasion to thank everyone who contributed to bringing the event to life."
         }
       }
     }
   },
   "goToDay": "Go to day",
   "goToStructure": "Go to venue",
-  "eventsCountLabel": "events",
+  "eventsCountLabel": "sessions",
   "openInMaps": "Open in Google Maps"
 }

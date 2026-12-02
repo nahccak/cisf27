@@ -24,13 +24,13 @@
   "aisfStats": [
     {
       "id": "membri",
-      "number": "1400",
+      "number": "1000+",
       "label": "Membri",
       "icon": "users"
     },
     {
       "id": "comitati_locali",
-      "number": "19",
+      "number": "21",
       "label": "Comitati Locali",
       "icon": "map"
     },
@@ -62,13 +62,13 @@
     },
     {
       "id": "paesi",
-      "number": "40+",
+      "number": "50+",
       "label": "Paesi",
       "icon": "globe"
     },
     {
       "id": "studenti_iaps",
-      "number": "90000",
+      "number": "90000+",
       "label": "Studenti",
       "icon": "users"
     }

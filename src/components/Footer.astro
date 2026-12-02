@@ -10,7 +10,7 @@ const locale = getLocale(Astro);
 const { conference, footer } = getCmsData(locale);
 const links = getPageLinks(locale);
 const contactPeople = getContactPeople(locale);
-const partners = getPartners(locale);
+const partners = getPartners(locale).filter((p) => p.category !== 'sostenibilita');
 ---
 
 <footer

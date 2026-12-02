@@ -1,4 +1,5 @@
 ---
+import { Hash } from '@lucide/astro';
 import { resolveIcon } from '../utils/helpers';
 import SectionBadge from './SectionBadge.astro';
 import GradientSpan from './GradientSpan.astro';
@@ -6,11 +7,12 @@ import { getCmsData, getLocale, bolognaData as baseBologna } from '../data/cms';
 
 export interface Props {
 	id?: string;
+	bgClass?: string;
 }
 
 const BolognaIcon = resolveIcon('map-pin');
 
-const { id } = Astro.props;
+const { id = 'bologna', bgClass = 'bg-base-100' } = Astro.props;
 
 const locale = getLocale(Astro);
 const { bolognaData } = getCmsData(locale);
@@ -22,14 +24,25 @@ const eraColors = [
 ] as const;
 ---
 
-<section {id} class="reveal bg-base-100 py-24">
+<section {id} class:list={['reveal scroll-mt-20 py-24', bgClass]}>
 	<div class="container mx-auto px-4 lg:px-8">
 		<div class="mb-16 text-center">
 			<SectionBadge icon={BolognaIcon} label={bolognaData.badge} badgeClass="badge-warning" />
-			<h2 class="text-4xl font-bold md:text-5xl">
-				{bolognaData.heading}<GradientSpan gradient="from-warning to-primary" class="char-stagger"
-					>{bolognaData.gradientWord}</GradientSpan
+			<h2 class="group text-4xl font-bold md:text-5xl">
+				<a
+					href={`#${id}`}
+					class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
 				>
+					<span>
+						{bolognaData.heading}<GradientSpan
+							gradient="from-warning to-primary"
+							class="char-stagger">{bolognaData.gradientWord}</GradientSpan
+						>
+					</span>
+					<Hash
+						class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+					/>
+				</a>
 			</h2>
 		</div>
 
@@ -42,7 +55,7 @@ const eraColors = [
 							{i < (bolognaData.eras ?? []).length - 1 && (
 								<div class="from-primary/20 to-secondary/20 absolute top-16 left-full hidden h-0.5 w-8 bg-linear-to-r md:block" />
 							)}
-							<div class="card card-border border-primary/30 bg-base-200/60 card-interactive relative h-full">
+							<div class="card card-border border-primary/30 bg-base-100/80 card-interactive relative h-full">
 								<div class="card-body p-6 lg:p-8">
 									<div
 										class={`mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br ${eraColors[i]}`}

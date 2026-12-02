@@ -1,7 +1,13 @@
 {
-  "heroSubtitle": "Scopri la storia e la missione della Conferenza Italiana Studenti di Fisica",
+  "heroSubtitle": "Scopri l'identità di CISF27, il Comitato Organizzatore di Bologna, la rete AISF & IAPS e la storia delle edizioni passate",
+  "jumpCisf": "Cos'è la CISF",
+  "jumpTheme": "Il Tema",
+  "jumpBologna": "Bologna: Passato, Presente, Futuro",
+  "jumpCommittee": "Comitato Organizzatore",
+  "jumpAisf": "AISF & IAPS",
+  "jumpHistory": "Edizioni Passate",
   "aisfBadge": "L'AISF",
-  "aisfHeading": "Associazione Italiana degli",
+  "aisfHeading": "Associazione Italiana ",
   "aisfGradientWord": "Studenti di Fisica",
   "aisfRole": "AISF rappresenta un punto di riferimento per gli studenti di fisica in Italia, promuovendo la collaborazione e lo scambio culturale tra gli iscritti alle varie università del Paese.",
   "cisfBadge": "CISF",
@@ -17,10 +23,10 @@
   "committeeBadge": "Comitato",
   "committeeHeading": "Il ",
   "committeeGradientWord": "Comitato Organizzatore",
-  "committeeSubtitle": "Le persone che rendono possibile CISF27",
+  "committeeSubtitle": "Le persone dietro le quinte che rendono possibile CISF27 a Bologna",
   "ctaHeading": "Hai ",
   "ctaGradientWord": "Domande?",
-  "ctaText": "Non esitare a contattarci per qualsiasi informazione su CISF27",
+  "ctaText": "Non esitare a contattarci per qualsiasi informazione su CISF27!",
   "ctaButton": "Inviaci un Messaggio",
   "cisfFeatures": {
     "seminari": {

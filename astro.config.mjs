@@ -10,7 +10,7 @@ const currentTime = new Date();
 const defaultLocale = 'it';
 
 // 1. Read configured languages array
-/** @type {Array<{ code: string }>} */
+/** @type {Array<{ code: string, htmlLang?: string }>} */
 const configuredLanguages = JSON.parse(
 	fs.readFileSync(new URL('./src/config/languages.json', import.meta.url), 'utf8')
 );
@@ -40,6 +40,13 @@ const fallback = Object.fromEntries(
 	allLocales.filter((locale) => locale !== defaultLocale).map((locale) => [locale, defaultLocale])
 );
 
+const sitemapLocales = Object.fromEntries(
+	allLocales.map((code) => {
+		const found = configuredLanguages.find((l) => l.code === code);
+		return [code, found?.htmlLang || (code === 'it' ? 'it-IT' : code === 'en' ? 'en-GB' : code)];
+	})
+);
+
 // https://astro.build/config
 export default defineConfig({
 	vite: {
@@ -62,21 +69,26 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
+			filter: (page) => !page.includes('/404'),
+			i18n: {
+				defaultLocale,
+				locales: sitemapLocales,
+			},
 			serialize(item) {
 				const itemURL = new URL(item.url);
 
-				item.lastmod = currentTime.toString();
+				item.lastmod = currentTime.toISOString();
 				// @ts-ignore
-				item.changefreq = 'monthly';
-				item.priority = 0.5;
+				item.changefreq = 'weekly';
 				if (
 					itemURL.pathname === '/cisf27' ||
 					itemURL.pathname === '/cisf27/' ||
-					itemURL.pathname === '/'
+					itemURL.pathname === '/cisf27/en' ||
+					itemURL.pathname === '/cisf27/en/'
 				) {
 					item.priority = 1.0;
 				} else {
-					item.priority = 0.7;
+					item.priority = 0.8;
 				}
 
 				return item;

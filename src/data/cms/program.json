@@ -1,23 +1,114 @@
 {
   "heroHeading": "Il Programma",
-  "heroSubtitle": "5 giorni di scienza, cultura e socialità a Bologna",
-  "locationBadge": "Location",
-  "locationHeading": "Dove si Svolge la ",
-  "locationGradientWord": "CISF27",
+  "heroSubtitle": "5 giorni di sessioni scientifiche, visite ai centri di ricerca, divulgazione aperta alla Cittadinanza e momenti associativi tra Bologna e Provincia",
+  "scheduleNotice": "Il programma è in fase di perfezionamento: gli orari e la collocazione di singoli interventi potranno subire lievi variazioni in base alla disponibilità dei relatori.",
+  "jumpLabs": "Visite ai Laboratori",
+  "jumpVenues": "Mappa Rapida Sedi",
+  "labsBadge": "Martedì 20 Aprile · In Definizione",
+  "labsHeading": "Visite ai ",
+  "labsGradientWord": "Laboratori e Centri di Ricerca",
+  "labsSubtitle": "Nella giornata di martedì 20 aprile i partecipanti si divideranno in piccoli gruppi per visitare da vicino alcuni tra i principali poli scientifici, tecnologici e museali di Bologna e dell'Emilia-Romagna. L'elenco definitivo dei percorsi e le modalità di scelta saranno comunicati ai partecipanti selezionati.",
+  "labsStatusBadge": "Percorsi in via di definizione (TBA)",
+  "labsItems": [
+    {
+      "id": "cnr-labs",
+      "name": "Laboratori dell'Area di Ricerca CNR",
+      "institution": "CNR Bologna (IMM, ISOF, ISAC, ISP e lab congiunti)",
+      "icon": "flask-conical",
+      "description": "Nanotecnologie, microscopia elettronica, fisica della materia, scienze dell'atmosfera e scienze polari nel polo di Via Gobetti."
+    },
+    {
+      "id": "inaf-labs",
+      "name": "Astrofisica e Radiotelescopi di Medicina",
+      "institution": "INAF — OAS Bologna & Stazione Radioastronomica IRA",
+      "icon": "globe",
+      "description": "Laboratori spaziali e alte energie presso l'OAS di Bologna e visita guidata alle grandi antenne radioastronomiche (Croce del Nord e parabola da 32 m) a Medicina."
+    },
+    {
+      "id": "infn-cnaf",
+      "name": "Fisica Subnucleare e Calcolo Scientifico",
+      "institution": "INFN Sezione di Bologna & INFN-CNAF",
+      "icon": "zap",
+      "description": "Attività sperimentali della Sezione di Bologna e visita al centro nazionale di calcolo e trasmissione dati dell'INFN."
+    },
+    {
+      "id": "cineca-tecnopolo",
+      "name": "Supercalcolo, HPC & Big Data",
+      "institution": "CINECA & Tecnopolo di Bologna",
+      "icon": "lightbulb",
+      "description": "Infrastrutture europee di calcolo ad alte prestazioni, simulazioni numeriche e intelligenza artificiale per la fisica e il clima."
+    },
+    {
+      "id": "ingv-clima",
+      "name": "Geofisica, Ambiente e Osservazione della Terra",
+      "institution": "INGV Bologna & Centri Ambientali",
+      "icon": "map",
+      "description": "Sismologia, fisica del vulcanismo, monitoraggio geofisico e ricerca ambientale sul territorio."
+    },
+    {
+      "id": "difa-sma",
+      "name": "DIFA, Museo della Specola & Fisica Experience",
+      "institution": "Università di Bologna (SMA) & Museo del Cielo e della Terra",
+      "icon": "book-open",
+      "description": "Laboratori del Dipartimento di Fisica e Astronomia, collezioni storiche dell'Ateneo e sala esperimenti interattiva a San Giovanni in Persiceto."
+    }
+  ],
+  "locationBadge": "Sedi in Breve",
+  "locationHeading": "La Bussola dei ",
+  "locationGradientWord": "Luoghi di CISF27",
+  "locationSubtitle": "Una panoramica rapida di dove ci troviamo giorno per giorno: clicca su ciascuna sede per mappe, indirizzi e indicazioni sui trasporti.",
+  "locationExploreBtn": "Esplora tutte le Sedi e l'Alloggio",
+  "venueSummary": [
+    {
+      "id": "difa",
+      "when": "Lunedì 19 aprile",
+      "name": "Aula Magna DIFA (Unibo)",
+      "detail": "Via Irnerio, 46 · Accoglienza pomeridiana, Apertura e Plenaria",
+      "href": "/strutture#struttura-difa",
+      "icon": "graduation-cap"
+    },
+    {
+      "id": "san-giovanni",
+      "when": "Martedì 20 aprile",
+      "name": "Laboratori & Museo di San Giovanni",
+      "detail": "Bologna & San Giovanni in Persiceto · Visite, Plenaria ed Evento pubblico",
+      "href": "/strutture#struttura-san-giovanni",
+      "icon": "flask-conical"
+    },
+    {
+      "id": "cnr",
+      "when": "Mercoledì 21 – Venerdì 23 aprile",
+      "name": "CNR — Area di Ricerca",
+      "detail": "Via Piero Gobetti, 101 · Sede principale dei lavori congressuali e AGA",
+      "href": "/strutture#sede-principale",
+      "icon": "building-2"
+    },
+    {
+      "id": "combo",
+      "when": "19 – 23 aprile (4 notti)",
+      "name": "Combo Bologna",
+      "detail": "Via de' Carracci, 69/14 · Struttura convenzionata per il pernottamento",
+      "href": "/strutture#struttura-combo",
+      "icon": "hotel"
+    }
+  ],
   "program": [
     {
       "id": "lunedi",
-      "day": "Lunedì",
+      "day": "Lunedì — Apertura e Storia",
       "date": "19 aprile",
       "sections": [
         {
           "time": "09:00 - 15:00",
-          "title": "Accoglienza e Registrazione"
+          "title": "Accoglienza e Registrazione",
+          "description": "Accoglienza mattutina e deposito bagagli presso l'ostello convenzionato Combo Bologna; dal primo pomeriggio registrazione presso il Dipartimento di Fisica e Astronomia.",
+          "structureId": "combo"
         },
         {
           "time": "15:00 - 16:00",
           "title": "Cerimonia di Apertura",
-          "description": "CISF27 apre i battenti: presentazione del Comitato Organizzatore, del tema e discorso di un importante professore. Sarà anche la prima occasione per ringraziare i più importanti partner dell'evento."
+          "description": "CISF27 apre ufficialmente nell'Aula Magna del DIFA: saluti istituzionali dell'Ateneo, degli Enti di Ricerca e delle Istituzioni territoriali, presentazione del Comitato Organizzatore e del tema dell'edizione.",
+          "structureId": "difa"
         },
         {
           "time": "16:00 - 16:30",
@@ -25,126 +116,140 @@
         },
         {
           "time": "16:30 - 18:30",
-          "title": "Intervento con Ospite"
+          "title": "Sessione Plenaria Inaugurale",
+          "description": "Incontro dedicato alla grande tradizione della fisica a Bologna e agli esperimenti storici nati in città, tra cui l'interferenza di elettroni singoli del 1974."
         },
         {
+          "time": "19:30 - 21:30",
           "title": "Cena Libera"
         },
         {
           "time": "21:30 - 23:30",
-          "title": "Evento Sociale",
-          "description": "Botta di Coulomb"
+          "title": "Evento Sociale Inaugurale — Botta di Coulomb",
+          "description": "Serata sociale di benvenuto per tutti i partecipanti in centro a Bologna."
         }
       ]
     },
     {
       "id": "martedi",
-      "day": "Martedì — Storia",
+      "day": "Martedì — Ricerca, Storia e Divulgazione",
       "date": "20 aprile",
       "sections": [
         {
-          "time": "08:00 - 12:00",
-          "title": "Visite ai Laboratori",
-          "description": "I partecipanti si dividono per visitare i laboratori dei principali centri di ricerca della regione: TBA"
+          "time": "08:00 - 12:30",
+          "title": "Visite ai Laboratori e Centri di Ricerca",
+          "description": "I partecipanti, suddivisi in gruppi, visitano i laboratori e i poli di ricerca di Bologna e provincia (vedi sezione dedicata sotto)."
         },
         {
-          "title": "Viaggio verso San Giovanni in Persiceto"
+          "title": "Trasferimento verso San Giovanni in Persiceto"
         },
         {
-          "time": "13:00 - 14:00",
-          "title": "Pranzo Libero"
+          "time": "13:30 - 14:30",
+          "title": "Pranzo Libero a San Giovanni in Persiceto"
         },
         {
-          "time": "15:30 - 17:30",
-          "title": "Sessione Plenaria"
+          "time": "15:30 - 17:00",
+          "title": "Sessione Plenaria e Visita al Museo del Cielo e della Terra",
+          "description": "Sessione scientifica pomeridiana e percorso tra le esposizioni e la sala esperimenti di Fisica Experience.",
+          "structureId": "san-giovanni"
         },
         {
-          "time": "18:30 - 20:00",
-          "title": "Pomeriggio Aperto al Pubblico"
+          "time": "17:00 - 17:30",
+          "title": "Coffee Break"
         },
         {
-          "title": "Serata Libera a Bologna"
+          "time": "18:00 - 20:00",
+          "title": "Conferenza Divulgativa Aperta al Pubblico",
+          "description": "Incontro pomeridiano aperto gratuitamente anche alla Cittadinanza a San Giovanni in Persiceto."
+        },
+        {
+          "title": "Rientro a Bologna e Serata Libera"
         }
       ]
     },
     {
       "id": "mercoledi",
-      "day": "Mercoledì — Giorno Associativo",
+      "day": "Mercoledì — Giorno Associativo (CNR)",
       "date": "21 aprile",
       "sections": [
         {
           "time": "09:00 - 13:00",
-          "title": "Parallel Sessions",
-          "description": "Alcuni partecipanti di CISF27, selezionati dagli organizzatori, presentano i loro lavori di tesi e di ricerca ai loro colleghi: è un'occasione per conoscere gli ultimi orizzonti per giovanə fisicə e farsi un'idea di come sia strutturato il lavoro di tesi triennale o magistrale in fisica, o un lavoro di dottorato."
+          "title": "Parallel Sessions & Talk degli Studenti",
+          "description": "Alcuni partecipanti di CISF27, selezionati dagli organizzatori, presentano negli spazi del CNR i loro lavori di tesi, di ricerca o di progetti scientifici o divulgativi ai loro colleghi: è un'occasione per conoscere gli ultimi orizzonti per giovanə fisicə, ma anche per farsi un'idea di come sia strutturato il lavoro di tesi triennale o magistrale in fisica, o un lavoro di dottorato."
         },
         {
           "time": "09:00 - 13:00",
-          "title": "Breakfast Workshop"
+          "title": "Breakfast Workshop",
+          "description": "Spazio espositivo e di confronto informale presso il CNR con aziende partner, enti di ricerca e sostenitori della conferenza."
         },
         {
           "time": "13:00 - 14:00",
-          "title": "Pranzo al Sacco"
+          "title": "Pranzo presso l'Area CNR"
         },
         {
           "time": "14:30 - 20:00",
-          "title": "AGA",
-          "description": "Assemblea Generale Annuale, in cui avverrà l'elezione del nuovo Comitato Esecutivo dell'Associazione."
+          "title": "AGA — Assemblea Generale Annuale AISF",
+          "description": "Il momento associativo centrale dell'anno per discutere il futuro di AISF ed eleggere il nuovo Comitato Esecutivo dell'Associazione."
         },
         {
+          "time": "20:00 - 22:00",
           "title": "Cena Libera"
         },
         {
-          "title": "Serata Organizzata"
+          "title": "Serata Sociale Organizzata"
         }
       ]
     },
     {
       "id": "giovedi",
-      "day": "Giovedì — Energia e Innovazione",
+      "day": "Giovedì — Energia e Innovazione (CNR)",
       "date": "22 aprile",
       "sections": [
         {
-          "time": "10:00 - 12:30",
-          "title": "Tavola Rotonda",
-          "description": "Fisicə provenienti da diversi mondi lavorativi si confrontano sulle numerose strade che può intraprendere unə fisicə: Ricerca accademica, Programmazione, Assicurazioni, Divulgazione, Big data, Logistica, Economia..."
+          "time": "09:00 - 10:45",
+          "title": "Sessioni Tematiche in Parallelo",
+          "description": "Seminari specialistici suddivisi in sale parallele al CNR sui diversi orizzonti della fisica moderna: tecnologie quantistiche, astrofisica e cosmologia, fisica nucleare e subnucleare, clima e Terra, materia, fisica medica e didattica."
         },
         {
-          "title": "Momento Foto"
+          "time": "11:00 - 13:00",
+          "title": "Tavola Rotonda — Energia e Traiettorie della Fisica",
+          "description": "Dialogo a più voci sulle grandi sfide energetiche e sulle molteplici carriere scientifiche e tecnologiche per fisicə."
         },
         {
           "time": "13:00 - 14:00",
-          "title": "Pranzo Libero"
+          "title": "Pranzo e Foto Ufficiale di Gruppo"
         },
         {
-          "time": "14:30 - 16:30",
+          "time": "14:30 - 18:00",
           "title": "Pomeriggio Aperto al Pubblico",
-          "description": "Intervento ospite premium + sponsor"
+          "description": "Apertura artistico-musicale in sinergia con il Conservatorio \"G.B. Martini\" (in definizione), seguita da keynote lecture aperta alla cittadinanza e interventi dei partner principali."
         },
         {
-          "title": "Cena Libera"
+          "time": "18:00 - 21:00",
+          "title": "Tempo Libero e Cena"
         },
         {
-          "title": "Serata Finale"
+          "title": "Serata Finale di CISF27"
         }
       ]
     },
     {
       "id": "venerdi",
-      "day": "Venerdì — Lavoro",
+      "day": "Venerdì — Lavoro e Chiusura (CNR)",
       "date": "23 aprile",
       "sections": [
         {
           "time": "10:00 - 11:30",
-          "title": "Giochi di Società"
+          "title": "Attività Associative e Networking Mattutino"
         },
         {
           "time": "11:30 - 13:00",
-          "title": "Plenaria (Tema Lavoro)",
-          "description": "Alcuni dei nostri più importanti sponsor avranno la possibilità di un intero spazio dedicato ad un intervento, attraverso cui conoscere e farsi conoscere ad una platea di fisicə."
+          "title": "Sessione Plenaria — Tema Lavoro",
+          "description": "Incontro dedicato agli sbocchi professionali dopo la laurea e il dottorato, con interventi e testimonianze dirette delle realtà partner e degli sponsor."
         },
         {
           "time": "13:00 - 14:00",
-          "title": "Pranzo al Sacco"
+          "title": "Pranzo presso l'Area CNR"
         },
         {
           "time": "14:30 - 16:30",
@@ -155,7 +260,7 @@
     }
   ],
   "goToDay": "Vai al giorno",
-  "goToStructure": "Vai alla struttura",
-  "eventsCountLabel": "eventi",
+  "goToStructure": "Vai alla sede",
+  "eventsCountLabel": "appuntamenti",
   "openInMaps": "Apri in Google Maps"
 }

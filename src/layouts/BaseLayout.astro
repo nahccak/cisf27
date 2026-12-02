@@ -15,16 +15,33 @@ const { conference } = getCmsData(currentLocale);
 const currentLang = languages.find((l) => l.code === currentLocale);
 const siteLangCode = currentLang?.htmlLang || currentLocale;
 const siteName = conference.title;
-const title = `${props.title ? props.title + ' - ' : ''}${siteName}`;
-const description = props.description || conference.shortDescription;
+const seoBaseTitle =
+	('seoTitle' in conference && typeof conference.seoTitle === 'string' && conference.seoTitle) ||
+	`${siteName} — XI Conferenza Italiana Studenti di Fisica | Bologna 2027`;
+const title = props.title ? `${props.title} — ${siteName} Bologna 2027` : seoBaseTitle;
+const description =
+	props.description ||
+	('seoDescription' in conference &&
+		typeof conference.seoDescription === 'string' &&
+		conference.seoDescription) ||
+	conference.shortDescription;
+
+const siteOrigin = Astro.site ?? new URL('https://ai-sf.it');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin);
+const defaultHreflangUrl = new URL(switchLocalePath(Astro.url.pathname, 'it'), siteOrigin);
+
 const siteLogo = cisfFavicon.src;
 const siteLogoType = 'image/' + cisfFavicon.format;
-const imageUrl = new URL(props.image || cisfPreviewImage.src, Astro.url);
+const imageUrl = new URL(props.image || cisfPreviewImage.src, siteOrigin);
 const imageType = 'image/' + (props.imageType || cisfPreviewImage.format);
 const imageWidth = (props.imageWidth || 1200).toString();
 const imageHeight = (props.imageHeight || 630).toString();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const sitemapUrl = `${base}/sitemap-index.xml`;
+
+const alternateLocales = languages
+	.filter((l) => l.code !== currentLocale)
+	.map((l) => (l.htmlLang || l.code).replace('-', '_'));
 ---
 
 <!doctype html>
@@ -33,16 +50,18 @@ const sitemapUrl = `${base}/sitemap-index.xml`;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type={siteLogoType} href={siteLogo} />
+		<link rel="canonical" href={canonicalUrl.toString()} />
 		<link rel="sitemap" href={sitemapUrl} />
 		{
 			languages.map((lang) => (
 				<link
 					rel="alternate"
-					hreflang={lang.code}
-					href={switchLocalePath(Astro.url.pathname, lang.code)}
+					hreflang={lang.htmlLang || lang.code}
+					href={new URL(switchLocalePath(Astro.url.pathname, lang.code), siteOrigin).toString()}
 				/>
 			))
 		}
+		<link rel="alternate" hreflang="x-default" href={defaultHreflangUrl.toString()} />
 		<meta name="generator" content={Astro.generator} />
 		<ClientRouter fallback="swap" />
 
@@ -51,23 +70,98 @@ const sitemapUrl = `${base}/sitemap-index.xml`;
 
 		<meta property="og:title" content={title} />
 		<meta property="og:site_name" content={siteName} />
-		<meta property="og:url" content={Astro.url} />
+		<meta property="og:url" content={canonicalUrl.toString()} />
 		<meta property="og:description" content={description} />
-		<meta property="og:type" content="object" />
+		<meta property="og:type" content="website" />
 		<meta property="og:locale" content={siteLangCode.replace('-', '_')} />
+		{alternateLocales.map((altLoc) => <meta property="og:locale:alternate" content={altLoc} />)}
 
-		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image" content={imageUrl.toString()} />
 		<meta property="og:image:type" content={imageType} />
 		<meta property="og:image:width" content={imageWidth} />
 		<meta property="og:image:height" content={imageHeight} />
 		<meta property="og:image:alt" content={title} />
 
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta property="twitter:domain" content={Astro.url.hostname} />
-		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:domain" content={siteOrigin.hostname} />
+		<meta property="twitter:url" content={canonicalUrl.toString()} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image" content={imageUrl.toString()} />
+
+		<script is:inline type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "EducationEvent",
+				"name": "CISF27 — XI Conferenza Italiana Studenti di Fisica",
+				"alternateName": [
+					"CISF27",
+					"CISF 2027",
+					"CISF Bologna",
+					"Conferenza Italiana Studenti di Fisica",
+					"Conferenza Italiana Studenti di Fisica",
+					"11th Italian Conference of Physics Students"
+				],
+				"description": "CISF27 è la XI Conferenza Italiana Studenti di Fisica organizzata da AISF a Bologna (19–23 aprile 2027): seminari scientifici, visite ai laboratori, sessioni aperte al pubblico, AGA e networking per 170 studenti da tutta Italia.",
+				"startDate": "2027-04-19",
+				"endDate": "2027-04-23",
+				"eventStatus": "https://schema.org/EventScheduled",
+				"eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+				"inLanguage": "it-IT",
+				"url": "https://ai-sf.it/cisf27/",
+				"image": ["https://ai-sf.it/cisf27/favicon.ico"],
+				"location": [
+					{
+						"@type": "Place",
+						"name": "CNR — Area Territoriale di Ricerca di Bologna",
+						"address": {
+							"@type": "PostalAddress",
+							"streetAddress": "Via Piero Gobetti, 101",
+							"addressLocality": "Bologna",
+							"postalCode": "40129",
+							"addressRegion": "BO",
+							"addressCountry": "IT"
+						}
+					},
+					{
+						"@type": "Place",
+						"name": "Dipartimento di Fisica e Astronomia \"Augusto Righi\" — Università di Bologna",
+						"address": {
+							"@type": "PostalAddress",
+							"streetAddress": "Via Irnerio, 46",
+							"addressLocality": "Bologna",
+							"postalCode": "40126",
+							"addressRegion": "BO",
+							"addressCountry": "IT"
+						}
+					},
+					{
+						"@type": "Place",
+						"name": "Museo del Cielo e della Terra — Fisica Experience",
+						"address": {
+							"@type": "PostalAddress",
+							"streetAddress": "Piazza Giosuè Carducci, 9",
+							"addressLocality": "San Giovanni in Persiceto",
+							"postalCode": "40017",
+							"addressRegion": "BO",
+							"addressCountry": "IT"
+						}
+					}
+				],
+				"organizer": [
+					{
+						"@type": "Organization",
+						"name": "Associazione Italiana Studenti di Fisica (AISF)",
+						"url": "https://ai-sf.it"
+					},
+					{
+						"@type": "Organization",
+						"name": "AISF — Comitato Locale di Bologna",
+						"url": "https://ai-sf.it/bo"
+					}
+				]
+			}
+		</script>
 	</head>
 	<body class="bg-base-200 flex size-full flex-col overflow-x-hidden overflow-y-auto">
 		<noscript>

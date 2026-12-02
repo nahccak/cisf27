@@ -1,24 +1,55 @@
 ---
 import { getCmsData, getLocale, programData as baseProgram } from '../data/cms';
 import { getStructureById } from '../data/structures.ts';
-import { CalendarDays, Clock, Building2, MapPin, ArrowRight, Hotel } from '@lucide/astro';
+import {
+	CalendarDays,
+	Clock,
+	Building2,
+	MapPin,
+	ArrowRight,
+	Hotel,
+	FlaskConical,
+	Info,
+	Hash,
+} from '@lucide/astro';
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import SectionBadge from '../components/SectionBadge.astro';
 import GradientSpan from '../components/GradientSpan.astro';
-import { getPageLink } from '../data/pageLinks.ts';
-import { resolveImage, structureImages } from '../utils/helpers';
+import { getPageLink, resolveHref } from '../data/pageLinks.ts';
+import { resolveIcon, resolveImage, structureImages } from '../utils/helpers';
 
 const locale = getLocale(Astro);
-const { programData, structuresData } = getCmsData(locale);
+const { programData } = getCmsData(locale);
 const programLink = getPageLink('program', locale);
 const structuresLink = getPageLink('structures', locale);
 
 const baseDays = baseProgram.program ?? [];
+const baseLabs = baseProgram.labsItems ?? [];
+const baseVenues = baseProgram.venueSummary ?? [];
+
+const dayNavItems = (programData.program ?? []).map((day, idx) => {
+	const baseDay = baseDays[idx] ?? day;
+	const dayId = baseDay.id ?? day.id;
+	const shortDay = (day.day ?? '').split('—')[0].trim();
+	const shortDate = (day.date ?? '').split(' ')[0];
+	return {
+		href: `#giorno-${dayId}`,
+		label: `${shortDay} ${shortDate}`,
+		icon: CalendarDays,
+	};
+});
+
+const quickNavItems = [
+	...dayNavItems,
+	{ href: '#laboratori', label: programData.jumpLabs, icon: FlaskConical },
+	{ href: '#sedi', label: programData.jumpVenues, icon: MapPin },
+];
 ---
 
-<PageLayout title={programLink.name}>
+<PageLayout title={programLink.name} description={programData.heroSubtitle}>
 	<HeroSection
 		icon={CalendarDays}
 		label={programLink.name}
@@ -27,11 +58,22 @@ const baseDays = baseProgram.program ?? [];
 		headingClass="from-secondary to-primary"
 		bgClass="from-secondary/5 to-primary/5"
 		subtitle={programData.heroSubtitle}
-	/>
+	>
+		<SectionQuickNav items={quickNavItems} />
+	</HeroSection>
 
 	<!-- Program Days -->
-	<section class="bg-base-200/50 py-16 lg:py-24">
+	<section id="calendario" class="bg-base-200/50 scroll-mt-20 py-16 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
+			{
+				programData.scheduleNotice && (
+					<div class="border-info/30 bg-base-100/80 text-base-content/60 mx-auto mb-10 flex max-w-4xl items-start gap-3 rounded-2xl border px-5 py-4 text-sm shadow-xs">
+						<Info class="text-info mt-0.5 size-5 shrink-0" />
+						<p class="leading-relaxed">{programData.scheduleNotice}</p>
+					</div>
+				)
+			}
+
 			<div class="reveal-stagger mx-auto max-w-4xl space-y-6 lg:space-y-8">
 				{
 					(programData.program ?? []).map((day, dayIndex) => {
@@ -40,14 +82,13 @@ const baseDays = baseProgram.program ?? [];
 						return (
 							<div
 								id={`giorno-${dayId}`}
-								class="card card-border border-primary/30 bg-base-100/60 card-interactive relative scroll-mt-28 transition-all"
+								class="card card-border border-primary/30 bg-base-100/80 card-interactive relative scroll-mt-28 transition-all"
 							>
 								<a
 									href={`#giorno-${dayId}`}
-									class="absolute inset-0"
+									class="from-secondary/10 to-primary/10 border-base-300/50 group block border-b bg-linear-to-r p-4 no-underline sm:p-6"
 									aria-label={`${programData.goToDay ?? 'Vai al giorno'} ${dayIndex + 1}`}
-								/>
-								<div class="from-secondary/10 to-primary/10 border-base-300/50 border-b bg-linear-to-r p-4 sm:p-6">
+								>
 									<div class="flex items-center gap-3 sm:gap-4">
 										<div class="from-secondary to-primary shadow-secondary/20 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br shadow-lg sm:h-14 sm:w-14">
 											<span class="text-primary-content text-base font-bold sm:text-xl">
@@ -55,7 +96,10 @@ const baseDays = baseProgram.program ?? [];
 											</span>
 										</div>
 										<div class="min-w-0 flex-1">
-											<h2 class="text-base-content/90 text-xl font-bold sm:text-2xl">{day.day}</h2>
+											<h2 class="text-base-content/90 flex items-center gap-2 text-xl font-bold sm:text-2xl">
+												<span>{day.day}</span>
+												<Hash class="text-secondary/50 size-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+											</h2>
 											<p class="text-base-content/60">{day.date}</p>
 										</div>
 										<div class="badge badge-secondary ml-auto h-fit max-h-fit shrink-0 gap-1 whitespace-nowrap">
@@ -63,7 +107,7 @@ const baseDays = baseProgram.program ?? [];
 											{(day.sections ?? []).length} {programData.eventsCountLabel ?? 'eventi'}
 										</div>
 									</div>
-								</div>
+								</a>
 
 								<div class="p-4 sm:p-6">
 									<div class="space-y-3 sm:space-y-4">
@@ -86,10 +130,12 @@ const baseDays = baseProgram.program ?? [];
 														<div class="bg-secondary/30 group-hover:bg-secondary/60 h-3 w-3 rounded-full transition-colors" />
 													</div>
 
-													<div class="bg-base-200/40 border-base-300/30 group-hover:border-secondary/20 group-hover:bg-secondary/5 flex-1 rounded-xl border p-3 transition-all sm:p-4">
-														<span class="text-secondary/70 mb-1 block font-mono text-xs font-medium sm:hidden">
-															{time}
-														</span>
+													<div class="bg-base-200/40 border-base-300/30 group-hover:border-secondary/20 group-hover:bg-secondary/5 min-w-0 flex-1 rounded-xl border p-3 transition-all sm:p-4">
+														{time && (
+															<span class="text-secondary/70 mb-1 block font-mono text-xs font-medium sm:hidden">
+																{time}
+															</span>
+														)}
 														<h3 class="text-base-content/90 mb-1 font-bold">{section.title}</h3>
 														{section.description && (
 															<p class="text-base-content/50 text-sm">{section.description}</p>
@@ -100,12 +146,11 @@ const baseDays = baseProgram.program ?? [];
 																: undefined;
 															if (!linkedStructure) return null;
 															return (
-																<div class="border-primary/20 bg-base-100/80 hover:border-primary/40 relative mt-3 flex items-center gap-3 rounded-xl border p-2 transition-colors">
-																	<a
-																		href={`${structuresLink.href}#struttura-${linkedStructure.id}`}
-																		class="absolute inset-0 z-10"
-																		aria-label={`${programData.goToStructure ?? 'Vai alla struttura'} ${linkedStructure.label}`}
-																	/>
+																<a
+																	href={`${structuresLink.href}#struttura-${linkedStructure.id}`}
+																	class="border-primary/20 bg-base-100/90 hover:border-primary/50 mt-3 flex items-center gap-3 rounded-xl border p-2 no-underline transition-colors"
+																	aria-label={`${programData.goToStructure ?? 'Vai alla struttura'} ${linkedStructure.label}`}
+																>
 																	<div class="size-12 shrink-0 overflow-hidden rounded-lg">
 																		{linkedStructure.image ? (
 																			<Image
@@ -123,13 +168,13 @@ const baseDays = baseProgram.program ?? [];
 																	</div>
 																	<div class="min-w-0 flex-1">
 																		<div class="text-xs font-semibold">{linkedStructure.label}</div>
-																		<div class="text-base-content/40 mt-0.5 flex items-center gap-1 text-xs">
-																			<MapPin class="size-3" />
+																		<div class="text-base-content/50 mt-0.5 flex items-center gap-1 text-xs">
+																			<MapPin class="size-3 shrink-0" />
 																			<span class="truncate">{linkedStructure.address}</span>
 																		</div>
 																	</div>
-																	<ArrowRight class="text-base-content/40 size-4 shrink-0" />
-																</div>
+																	<ArrowRight class="text-primary/60 size-4 shrink-0" />
+																</a>
 															);
 														})()}
 													</div>
@@ -144,54 +189,139 @@ const baseDays = baseProgram.program ?? [];
 				}
 			</div>
 		</div>
+	</section>
 
-		<div class="container mx-auto mt-24 px-4 lg:px-8">
-			<div class="mx-auto max-w-4xl">
+	<!-- Laboratory Visits Section (#laboratori) -->
+	<section id="laboratori" class="reveal bg-base-100 scroll-mt-20 py-20 lg:py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto mb-14 max-w-3xl text-center">
+				<SectionBadge
+					icon={FlaskConical}
+					label={programData.labsBadge}
+					badgeClass="badge-primary"
+				/>
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#laboratori"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
+					>
+						<span>
+							{programData.labsHeading}<GradientSpan
+								gradient="from-primary to-info"
+								class="char-stagger">{programData.labsGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
+				</h2>
+				<p class="text-base-content/60 mb-4 text-lg leading-relaxed">
+					{programData.labsSubtitle}
+				</p>
+				{
+					programData.labsStatusBadge && (
+						<span class="badge badge-info badge-soft gap-1.5 font-semibold">
+							<Clock class="size-3.5 shrink-0" />
+							{programData.labsStatusBadge}
+						</span>
+					)
+				}
+			</div>
+
+			<div class="reveal-stagger mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{
+					(programData.labsItems ?? []).map((lab, idx) => {
+						const baseLab = baseLabs[idx];
+						const LabIcon = resolveIcon(baseLab?.icon ?? lab.icon) ?? FlaskConical;
+						return (
+							<div class="card card-border border-primary/25 bg-base-200/50 card-interactive h-full">
+								<div class="card-body p-6">
+									<div class="from-primary/20 to-info/20 mb-4 flex size-12 items-center justify-center rounded-xl bg-linear-to-br">
+										<LabIcon class="text-primary size-6" />
+									</div>
+									<h3 class="text-base-content/90 mb-1 text-lg font-bold">{lab.name}</h3>
+									<p class="text-secondary text-xs font-medium">{lab.institution}</p>
+									<p class="text-base-content/60 mt-2 text-sm leading-relaxed">{lab.description}</p>
+								</div>
+							</div>
+						);
+					})
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- Concise Venue Compass (#sedi) -->
+	<section id="sedi" class="reveal bg-base-200/50 scroll-mt-20 py-20 lg:py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto max-w-5xl">
 				<div class="mb-12 text-center">
 					<SectionBadge
 						icon={Building2}
 						label={programData.locationBadge}
 						badgeClass="badge-info"
 					/>
-					<h2 class="mb-4 text-4xl font-bold">
-						{programData.locationHeading}<GradientSpan
-							gradient="from-info to-primary"
-							class="char-stagger">{programData.locationGradientWord}</GradientSpan
+					<h2 class="group mb-4 text-4xl font-bold">
+						<a
+							href="#sedi"
+							class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
 						>
+							<span>
+								{programData.locationHeading}<GradientSpan
+									gradient="from-info to-primary"
+									class="char-stagger">{programData.locationGradientWord}</GradientSpan
+								>
+							</span>
+							<Hash
+								class="text-info/50 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+							/>
+						</a>
 					</h2>
+					<p class="text-base-content/60 mx-auto max-w-2xl text-lg">
+						{programData.locationSubtitle}
+					</p>
 				</div>
 
-				<div
-					class="reveal card card-border border-primary/30 from-info/10 to-primary/10 bg-linear-to-br"
-				>
-					<div class="card-body items-center p-8 text-center lg:p-12">
-						<Building2 class="text-primary mb-4 size-12" />
-						<h3 class="text-3xl font-bold">{structuresData.venue?.name}</h3>
-						<p class="text-base-content/60 mt-2 flex items-center gap-1.5 text-lg">
-							<MapPin class="size-4 shrink-0" />
-							{structuresData.venue?.address}
-						</p>
-						<p class="text-base-content/40 mt-1 text-sm">{structuresData.venue?.note}</p>
-						<p class="text-base-content/60 mt-4 max-w-2xl leading-relaxed">
-							{structuresData.venue?.description}
-						</p>
-						<a
-							href={structuresData.venue?.mapLink}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="btn btn-outline btn-info mt-6 gap-2"
-						>
-							<MapPin class="size-4" />
-							{programData.openInMaps ?? 'Apri in Google Maps'}
-						</a>
+				<div class="reveal-stagger grid gap-4 sm:grid-cols-2">
+					{
+						(programData.venueSummary ?? []).map((item, idx) => {
+							const baseItem = baseVenues[idx];
+							const ItemIcon = resolveIcon(baseItem?.icon ?? item.icon) ?? MapPin;
+							const targetHref = resolveHref(baseItem?.href ?? item.href ?? '/strutture', locale);
+							return (
+								<a
+									href={targetHref}
+									class="card card-border border-info/30 bg-base-100/90 hover:border-primary/50 card-interactive group min-w-0 flex-row items-center gap-4 p-5 no-underline"
+								>
+									<div class="from-info/20 to-primary/20 flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br">
+										<ItemIcon class="text-primary size-6" />
+									</div>
+									<div class="min-w-0 flex-1">
+										<span class="text-info block text-xs font-semibold tracking-wide uppercase">
+											{item.when}
+										</span>
+										<h3 class="text-base-content/90 mt-0.5 truncate text-base font-bold">
+											{item.name}
+										</h3>
+										<p class="text-base-content/50 mt-0.5 text-xs leading-snug">{item.detail}</p>
+									</div>
+									<ArrowRight class="text-base-content/35 group-hover:text-info size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+								</a>
+							);
+						})
+					}
+				</div>
 
-						<div class="mt-8 text-center">
-							<a href={structuresLink.href} class="btn btn-info gap-2">
-								{structuresLink.name}
-								<ArrowRight class="size-4" />
-							</a>
-						</div>
-					</div>
+				<div class="mt-10 text-center">
+					<a
+						href={structuresLink.href}
+						class="btn btn-info shadow-info/20 hover:shadow-info/35 gap-2 shadow-lg"
+					>
+						<MapPin class="size-4 shrink-0" />
+						<span>{programData.locationExploreBtn ?? structuresLink.name}</span>
+						<ArrowRight class="size-4 shrink-0" />
+					</a>
 				</div>
 			</div>
 		</div>

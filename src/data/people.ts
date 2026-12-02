@@ -3,6 +3,9 @@ import { committeeRoleGlob, localizedCommitteeRoleGlob, peopleJson, getCmsData }
 
 export interface Person {
 	name: string;
+	handle?: string;
+	github?: string;
+	bio?: string;
 	role: string;
 	roleId?: string;
 	image?: ImageMetadata;
@@ -45,8 +48,26 @@ export function getPeople(locale?: string): Person[] {
 	return (people ?? []).map((p) => {
 		const roleKey = p.role ?? '';
 		const roleInfo = roleLookup[roleKey];
+		const rawPerson = p as Record<string, unknown>;
+		const bioIt =
+			typeof rawPerson.bio === 'string' && rawPerson.bio.trim() ? rawPerson.bio.trim() : undefined;
+		const bioEn =
+			typeof rawPerson.bioEn === 'string' && rawPerson.bioEn.trim()
+				? rawPerson.bioEn.trim()
+				: undefined;
+		const localizedBio = locale && locale !== 'it' ? (bioEn ?? bioIt) : bioIt;
+
 		return {
 			name: p.name ?? '',
+			handle:
+				typeof rawPerson.handle === 'string' && rawPerson.handle.trim()
+					? rawPerson.handle.trim()
+					: undefined,
+			github:
+				typeof rawPerson.github === 'string' && rawPerson.github.trim()
+					? rawPerson.github.trim()
+					: undefined,
+			bio: localizedBio,
 			role: roleInfo?.label ?? roleKey,
 			roleId: p.role,
 			image: p.image ? resolveImage(committeeImages, p.image) : undefined,

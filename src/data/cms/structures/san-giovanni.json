@@ -1,0 +1,21 @@
+{
+  "id": "san-giovanni",
+  "label": "Museo del Cielo e della Terra — Fisica Experience (San Giovanni in Persiceto)",
+  "category": "universita",
+  "address": "Piazza Giosuè Carducci, 9 – 40017 San Giovanni in Persiceto (BO)",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fisica+Experience+Piazza+Carducci+9+San+Giovanni+in+Persiceto",
+  "description": "Polo museale di divulgazione e storia della fisica gestito in sinergia con AgenTer (responsabile scientifico Prof. Nicola Semprini Cesari), con percorsi espositivi sull'evoluzione dei concetti di spazio e tempo e una sala esperimenti interattiva. Martedì 20 aprile ospiterà turni di visita al museo, la Sessione Plenaria pomeridiana e la conferenza divulgativa serale aperta gratuitamente alla cittadinanza.",
+  "distance": "~20 min di Regionale Veloce da Bologna Centrale + 10 min a piedi",
+  "capacity": "Spazi museali, sala esperimenti e sala conferenze cittadina",
+  "rooms": "Martedì 20 aprile (Visite, Plenaria e Pomeriggio Pubblico)",
+  "price": "Treno/navetta per gli iscritti · Conferenza pubblica gratuita",
+  "email": "segreteria@agenter.it",
+  "features": [
+    "Fisica Experience & Sala Esperimenti",
+    "Sessione Plenaria Pomeridiana",
+    "Conferenza Aperta alla Cittadinanza",
+    "10 min a piedi dalla stazione FS",
+    "Rientro serale in treno (~20:00–20:30)"
+  ],
+  "image": "../assets/images/structures/san-giovanni.jpg"
+}

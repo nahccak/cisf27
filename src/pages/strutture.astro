@@ -14,10 +14,13 @@ import {
 	BedDouble,
 	Utensils,
 	Car,
+	Hash,
+	CalendarDays,
 } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import SectionBadge from '../components/SectionBadge.astro';
 import GradientSpan from '../components/GradientSpan.astro';
 import { getPageLink } from '../data/pageLinks.ts';
@@ -28,23 +31,33 @@ const { structuresData } = getCmsData(locale);
 const structuresLink = getPageLink('structures', locale);
 
 const venue = structuresData.venue ?? {
-	name: 'CNR - Area della Ricerca di Bologna',
+	name: 'CNR - Area di Ricerca di Bologna',
 	address: 'Via Piero Gobetti, 101, 40129 Bologna BO',
 	note: '',
 	description: '',
 	badge: 'Sede',
 	heading: 'La Nostra ',
 	gradientWord: 'Sede',
-	image: 'unibo.jpg',
+	image: 'cnr.jpg',
 	embedSrc:
 		'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2845.0592966551693!2d11.336495376510344!3d44.5139989968434!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477fd4a6c8b98ce3%3A0x6a26df85b67ad784!2sArea%20Territoriale%20di%20Ricerca%20di%20Bologna%20-%20CNR!5e0!3m2!1sit!2sit!4v1711234567890!5m2!1sit!2sit',
 };
 
 const categories = getStructureCategories(locale);
 const structures = getStructures(locale);
+
+const quickNavItems = [
+	{ href: '#sede-principale', label: structuresData.jumpMainVenue, icon: Building2 },
+	{ href: '#universita', label: structuresData.jumpVenues, icon: MapPin },
+	{ href: '#alloggi', label: structuresData.jumpAccommodation, icon: Hotel },
+	{ href: '#info-utili', label: structuresData.jumpInfo, icon: Info },
+];
 ---
 
-<PageLayout title={structuresLink.name}>
+<PageLayout
+	title={structuresData.heroHeading ?? structuresLink.name}
+	description={structuresData.heroSubtitle}
+>
 	<HeroSection
 		icon={Hotel}
 		label={structuresLink.name}
@@ -53,22 +66,34 @@ const structures = getStructures(locale);
 		headingClass="from-success to-primary"
 		bgClass="from-success/5 to-primary/5"
 		subtitle={structuresData.heroSubtitle}
-	/>
+	>
+		<SectionQuickNav items={quickNavItems} />
+	</HeroSection>
 
-	<!-- Venue Section -->
-	<section class="reveal bg-base-200/50 py-16 lg:py-24">
+	<!-- Main Venue Section (#sede-principale) -->
+	<section id="sede-principale" class="reveal bg-base-200/50 scroll-mt-20 py-16 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mx-auto max-w-6xl">
 				<div class="mb-12 text-center">
 					<SectionBadge icon={Building2} label={venue.badge} badgeClass="badge-info" />
-					<h2 class="mb-4 text-4xl font-bold">
-						{venue.heading}<GradientSpan gradient="from-info to-primary" class="char-stagger"
-							>{venue.gradientWord}</GradientSpan
+					<h2 class="group mb-4 text-4xl font-bold">
+						<a
+							href="#sede-principale"
+							class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
 						>
+							<span>
+								{venue.heading}<GradientSpan gradient="from-info to-primary" class="char-stagger"
+									>{venue.gradientWord}</GradientSpan
+								>
+							</span>
+							<Hash
+								class="text-info/50 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+							/>
+						</a>
 					</h2>
 				</div>
 
-				<div class="card card-border border-primary/30 bg-base-100/60 overflow-hidden">
+				<div class="card card-border border-primary/30 bg-base-100/80 overflow-hidden">
 					<div class="grid lg:grid-cols-2">
 						<div class="h-72 lg:h-full">
 							<Image
@@ -79,17 +104,30 @@ const structures = getStructures(locale);
 						</div>
 						<div class="flex flex-col justify-center p-8 lg:p-10">
 							<div
-								class="badge badge-info mb-4 h-fit max-h-fit max-w-full gap-1.5 py-1 text-center leading-snug"
+								class="badge badge-info mb-4 h-fit max-h-fit max-w-full gap-1.5 py-1.5 text-left leading-snug"
 							>
-								<Building2 class="size-3 shrink-0" />
+								<Building2 class="size-3.5 shrink-0" />
 								<span>{venue.note}</span>
 							</div>
 							<h3 class="text-2xl font-bold lg:text-3xl">{venue.name}</h3>
 							<p class="text-base-content/60 mt-2 flex items-center gap-1.5">
-								<MapPin class="size-4 shrink-0" />
-								{venue.address}
+								<MapPin class="text-primary size-4 shrink-0" />
+								{
+									venue.mapLink ? (
+										<a
+											href={venue.mapLink}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="hover:text-primary transition-colors"
+										>
+											{venue.address}
+										</a>
+									) : (
+										<span>{venue.address}</span>
+									)
+								}
 							</p>
-							<p class="text-base-content/60 mt-4 leading-relaxed">
+							<p class="text-base-content/70 mt-4 leading-relaxed">
 								{venue.description}
 							</p>
 						</div>
@@ -116,176 +154,205 @@ const structures = getStructures(locale);
 	<section class="bg-base-100 py-16 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mx-auto max-w-6xl">
-				<div class="reveal-stagger space-y-8">
+				<div class="reveal-stagger space-y-12">
 					{
 						categories.map((cat) => {
 							const CatIcon = cat.icon;
 							const catStructures = structures.filter((s) => s.category === cat.id);
 							if (catStructures.length === 0) return null;
+							const isAccommodation = cat.id === 'alloggi';
 							return (
-								<section class="reveal mb-16 last:mb-0">
+								<section id={cat.id} class="reveal mb-16 scroll-mt-24 last:mb-0">
 									<div class="mb-12 text-center">
-										<h3 class="flex items-center justify-center gap-3 text-3xl font-bold">
-											{CatIcon && <CatIcon class="size-6" />}
-											<GradientSpan
-												gradient={gradientMap.get(cat.color ?? 'secondary')}
-												class="char-stagger"
+										<h2 class="group flex items-center justify-center gap-3 text-3xl font-bold">
+											<a
+												href={`#${cat.id}`}
+												class="inline-flex flex-wrap items-center justify-center gap-2.5 no-underline"
 											>
-												{cat.title}
-											</GradientSpan>
-										</h3>
+												{CatIcon && <CatIcon class="size-6 shrink-0" />}
+												<GradientSpan
+													gradient={gradientMap.get(cat.color ?? 'secondary')}
+													class="char-stagger"
+												>
+													{cat.title}
+												</GradientSpan>
+												<Hash class="text-primary/40 size-5 opacity-0 transition-opacity group-hover:opacity-100" />
+											</a>
+										</h2>
 									</div>
 
 									<div class="reveal-stagger space-y-8">
-										{catStructures.map((structure) => (
-											<div
-												id={`struttura-${structure.id}`}
-												class="card card-border border-primary/30 bg-base-100/60 card-interactive overflow-hidden"
-											>
-												<div class="lg:flex">
-													<div class="relative h-56 shrink-0 overflow-hidden lg:h-auto lg:w-80">
-														{structure.image ? (
-															<Image
-																src={resolveImage(structureImages, structure.image)}
-																alt={structure.label ?? ''}
-																class="h-full w-full object-cover"
-															/>
-														) : (
-															<div class="from-success/20 to-primary/20 flex h-full w-full items-center justify-center bg-linear-to-br">
-																<Hotel class="text-success size-12" />
-															</div>
-														)}
-													</div>
-
-													<div class="flex flex-1 flex-col p-6">
-														<h3 class="mb-2 text-xl font-bold">
-															{structure.label ?? structuresData.fallbackName}
-														</h3>
-
-														{structure.description && (
-															<p class="text-base-content/60 mb-4 leading-relaxed">
-																{structure.description}
-															</p>
-														)}
-
-														{structure.address && (
-															<p class="text-base-content/60 mb-5 flex items-center gap-1.5 text-sm">
-																<MapPin class="text-primary size-4 shrink-0" />
-																<a
-																	href={
-																		structure.mapUrl ??
-																		`https://www.google.com/maps?q=${encodeURIComponent(structure.address)}`
-																	}
-																	target="_blank"
-																	rel="noopener noreferrer"
-																	class="hover:text-primary transition-colors"
-																>
-																	{structure.address}
-																</a>
-															</p>
-														)}
-
-														<div class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-															<div class="bg-base-200/60 rounded-xl p-3 text-center">
-																<div class="text-base-content/50 mb-1 text-xs">
-																	{structuresData.distanceLabel}
+										{catStructures.map((structure) => {
+											const featureList = Array.isArray(structure.features)
+												? structure.features
+												: structure.features
+													? Object.values(structure.features)
+													: [];
+											return (
+												<div
+													id={`struttura-${structure.id}`}
+													class="card card-border border-primary/30 bg-base-100/80 card-interactive scroll-mt-28 overflow-hidden"
+												>
+													<div class="lg:flex">
+														<div class="relative h-60 shrink-0 overflow-hidden lg:h-auto lg:w-80">
+															{structure.image ? (
+																<Image
+																	src={resolveImage(structureImages, structure.image)}
+																	alt={structure.label ?? ''}
+																	class="h-full w-full object-cover"
+																/>
+															) : (
+																<div class="from-success/20 to-primary/20 flex h-full w-full items-center justify-center bg-linear-to-br">
+																	<Hotel class="text-success size-12" />
 																</div>
-																<div class="flex items-center justify-center gap-1 text-sm font-semibold">
-																	<MapPin class="text-primary size-3" />
-																	{structure.distance ?? '-'}
-																</div>
-															</div>
-															<div class="bg-base-200/60 rounded-xl p-3 text-center">
-																<div class="text-base-content/50 mb-1 text-xs">
-																	{structuresData.capacityLabel}
-																</div>
-																<div class="text-sm font-semibold">{structure.capacity ?? '-'}</div>
-															</div>
-															<div class="bg-base-200/60 rounded-xl p-3 text-center">
-																<div class="text-base-content/50 mb-1 text-xs">
-																	{structuresData.roomsLabel}
-																</div>
-																<div class="text-sm font-semibold">{structure.rooms ?? '-'}</div>
-															</div>
-															<div class="bg-base-200/60 rounded-xl p-3 text-center">
-																<div class="text-base-content/50 mb-1 text-xs">
-																	{structuresData.priceLabel}
-																</div>
-																<div class="text-success text-sm font-semibold">
-																	{structure.price ?? '-'}
-																</div>
-															</div>
+															)}
 														</div>
 
-														{structure.features && structure.features.length > 0 && (
-															<div class="mb-4 flex flex-wrap gap-2">
-																{structure.features.map((feature) => (
-																	<span class="badge badge-ghost badge-sm gap-1">
-																		<Check class="text-primary size-3 shrink-0" />
-																		{feature}
-																	</span>
-																))}
-															</div>
-														)}
+														<div class="flex flex-1 flex-col p-6 lg:p-8">
+															<h3 class="group mb-2 text-xl font-bold sm:text-2xl">
+																<a
+																	href={`#struttura-${structure.id}`}
+																	class="inline-flex items-center gap-2 no-underline"
+																>
+																	<span>{structure.label ?? structuresData.fallbackName}</span>
+																	<Hash class="text-primary/40 size-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+																</a>
+															</h3>
 
-														{(structure.phone || structure.whatsapp || structure.email) && (
-															<div class="border-base-300/30 mt-auto flex flex-wrap items-center gap-4 border-t pt-4 text-sm">
-																{structure.phone && (
+															{structure.description && (
+																<p class="text-base-content/70 mb-4 leading-relaxed">
+																	{structure.description}
+																</p>
+															)}
+
+															{structure.address && (
+																<p class="text-base-content/65 mb-5 flex items-center gap-1.5 text-sm font-medium">
+																	<MapPin class="text-primary size-4 shrink-0" />
 																	<a
-																		href={`tel:${structure.phone.replace(/\s+/g, '')}`}
-																		class="text-base-content/50 hover:text-primary flex items-center gap-1.5 transition-colors"
-																		title={structuresData.phoneLabel ?? 'Telefono'}
-																	>
-																		<Phone class="size-4" />
-																		{structure.phone}
-																	</a>
-																)}
-																{structure.whatsapp && (
-																	<a
-																		href={`https://wa.me/${structure.whatsapp.replace(/[^0-9]/g, '')}`}
+																		href={
+																			structure.mapUrl ??
+																			`https://www.google.com/maps?q=${encodeURIComponent(structure.address)}`
+																		}
 																		target="_blank"
 																		rel="noopener noreferrer"
-																		class="text-base-content/50 hover:text-success flex items-center gap-1.5 transition-colors"
-																		title={structuresData.whatsappLabel ?? 'WhatsApp'}
+																		class="hover:text-primary transition-colors"
 																	>
-																		<MessageCircle class="text-success size-4" />
-																		<span>WhatsApp {structure.whatsapp}</span>
+																		{structure.address}
 																	</a>
-																)}
-																{structure.email && (
-																	<a
-																		href={`mailto:${structure.email}`}
-																		class="text-base-content/50 hover:text-primary flex items-center gap-1.5 transition-colors"
-																	>
-																		<Mail class="size-4" />
-																		{structure.email}
-																	</a>
-																)}
-															</div>
-														)}
-													</div>
-												</div>
+																</p>
+															)}
 
-												{(structure.mapEmbedUrl || structure.address) && (
-													<div class="border-base-300/30 border-t p-3">
-														<div class="overflow-hidden rounded-xl">
-															<iframe
-																src={
-																	structure.mapEmbedUrl ??
-																	`https://www.google.com/maps?q=${encodeURIComponent(structure.address || '')}&output=embed`
-																}
-																class="h-56 w-full md:h-48"
-																style="border: 0"
-																allowfullscreen=""
-																loading="lazy"
-																referrerpolicy="no-referrer-when-downgrade"
-																title={structure.label ?? ''}
-															/>
+															<div class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+																<div class="bg-base-200/60 rounded-xl p-3 text-center">
+																	<div class="text-base-content/50 mb-1 text-xs">
+																		{structuresData.distanceLabel}
+																	</div>
+																	<div class="flex items-center justify-center gap-1 text-xs font-semibold sm:text-sm">
+																		<MapPin class="text-primary size-3.5 shrink-0" />
+																		<span>{structure.distance ?? '-'}</span>
+																	</div>
+																</div>
+																<div class="bg-base-200/60 rounded-xl p-3 text-center">
+																	<div class="text-base-content/50 mb-1 text-xs">
+																		{structuresData.capacityLabel}
+																	</div>
+																	<div class="text-xs font-semibold sm:text-sm">
+																		{structure.capacity ?? '-'}
+																	</div>
+																</div>
+																<div class="bg-base-200/60 rounded-xl p-3 text-center">
+																	<div class="text-base-content/50 mb-1 text-xs">
+																		{isAccommodation
+																			? structuresData.roomsLabel
+																			: (structuresData.scheduleLabel ?? structuresData.roomsLabel)}
+																	</div>
+																	<div class="flex items-center justify-center gap-1 text-xs font-semibold sm:text-sm">
+																		{!isAccommodation && (
+																			<CalendarDays class="text-secondary size-3.5 shrink-0" />
+																		)}
+																		<span>{structure.rooms ?? '-'}</span>
+																	</div>
+																</div>
+																<div class="bg-base-200/60 rounded-xl p-3 text-center">
+																	<div class="text-base-content/50 mb-1 text-xs">
+																		{structuresData.priceLabel}
+																	</div>
+																	<div class="text-success text-xs font-semibold sm:text-sm">
+																		{structure.price ?? '-'}
+																	</div>
+																</div>
+															</div>
+
+															{featureList.length > 0 && (
+																<div class="mb-4 flex flex-wrap gap-2">
+																	{featureList.map((feature) => (
+																		<span class="badge badge-ghost badge-sm h-auto gap-1 py-1">
+																			<Check class="text-primary size-3 shrink-0" />
+																			<span>{feature}</span>
+																		</span>
+																	))}
+																</div>
+															)}
+
+															{(structure.phone || structure.whatsapp || structure.email) && (
+																<div class="border-base-300/30 mt-auto flex flex-wrap items-center gap-4 border-t pt-4 text-sm">
+																	{structure.phone && (
+																		<a
+																			href={`tel:${structure.phone.replace(/\s+/g, '')}`}
+																			class="text-base-content/50 hover:text-primary flex items-center gap-1.5 transition-colors"
+																			title={structuresData.phoneLabel ?? 'Telefono'}
+																		>
+																			<Phone class="size-4" />
+																			{structure.phone}
+																		</a>
+																	)}
+																	{structure.whatsapp && (
+																		<a
+																			href={`https://wa.me/${structure.whatsapp.replace(/[^0-9]/g, '')}`}
+																			target="_blank"
+																			rel="noopener noreferrer"
+																			class="text-base-content/50 hover:text-success flex items-center gap-1.5 transition-colors"
+																			title={structuresData.whatsappLabel ?? 'WhatsApp'}
+																		>
+																			<MessageCircle class="text-success size-4" />
+																			<span>WhatsApp {structure.whatsapp}</span>
+																		</a>
+																	)}
+																	{structure.email && (
+																		<a
+																			href={`mailto:${structure.email}`}
+																			class="text-base-content/50 hover:text-primary flex items-center gap-1.5 transition-colors"
+																		>
+																			<Mail class="size-4" />
+																			{structure.email}
+																		</a>
+																	)}
+																</div>
+															)}
 														</div>
 													</div>
-												)}
-											</div>
-										))}
+
+													{(structure.mapEmbedUrl || structure.address) && (
+														<div class="border-base-300/30 border-t p-3">
+															<div class="overflow-hidden rounded-xl">
+																<iframe
+																	src={
+																		structure.mapEmbedUrl ??
+																		`https://www.google.com/maps?q=${encodeURIComponent(structure.address || '')}&output=embed`
+																	}
+																	class="h-56 w-full md:h-48"
+																	style="border: 0"
+																	allowfullscreen=""
+																	loading="lazy"
+																	referrerpolicy="no-referrer-when-downgrade"
+																	title={structure.label ?? ''}
+																/>
+															</div>
+														</div>
+													)}
+												</div>
+											);
+										})}
 									</div>
 								</section>
 							);
@@ -296,16 +363,18 @@ const structures = getStructures(locale);
 		</div>
 	</section>
 
-	<!-- Info Box -->
-	<section class="bg-base-200/50 py-16 lg:py-24">
+	<!-- Info Box (#info-utili) -->
+	<section id="info-utili" class="bg-base-200/50 scroll-mt-20 py-16 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mx-auto max-w-4xl">
 				<div
 					class="card card-border border-primary/30 from-success/10 to-primary/10 bg-linear-to-br p-8 lg:p-12"
 				>
 					<div class="mb-6 flex items-center gap-3">
-						<Info class="text-success size-6" />
-						<h2 class="card-title text-2xl">{structuresData.infoHeading}</h2>
+						<Info class="text-success size-6 shrink-0" />
+						<h2 class="card-title text-2xl">
+							<a href="#info-utili" class="no-underline">{structuresData.infoHeading}</a>
+						</h2>
 					</div>
 
 					<div class="grid gap-8 md:grid-cols-2">
@@ -314,7 +383,7 @@ const structures = getStructures(locale);
 								<Clock class="text-primary mt-0.5 size-5 shrink-0" />
 								<div>
 									<h4 class="text-sm font-semibold">{structuresData.checkInHeading}</h4>
-									<p class="text-base-content/60 mt-1 text-sm">
+									<p class="text-base-content/65 mt-1 text-sm leading-relaxed">
 										{structuresData.checkInText}
 									</p>
 								</div>
@@ -323,7 +392,7 @@ const structures = getStructures(locale);
 								<BedDouble class="text-secondary mt-0.5 size-5 shrink-0" />
 								<div>
 									<h4 class="text-sm font-semibold">{structuresData.roomTypeHeading}</h4>
-									<p class="text-base-content/60 mt-1 text-sm">
+									<p class="text-base-content/65 mt-1 text-sm leading-relaxed">
 										{structuresData.roomTypeText}
 									</p>
 								</div>
@@ -334,7 +403,7 @@ const structures = getStructures(locale);
 								<Utensils class="text-primary mt-0.5 size-5 shrink-0" />
 								<div>
 									<h4 class="text-sm font-semibold">{structuresData.mealsHeading}</h4>
-									<p class="text-base-content/60 mt-1 text-sm">
+									<p class="text-base-content/65 mt-1 text-sm leading-relaxed">
 										{structuresData.mealsText}
 									</p>
 								</div>
@@ -343,7 +412,7 @@ const structures = getStructures(locale);
 								<Car class="text-secondary mt-0.5 size-5 shrink-0" />
 								<div>
 									<h4 class="text-sm font-semibold">{structuresData.transportHeading}</h4>
-									<p class="text-base-content/60 mt-1 text-sm">
+									<p class="text-base-content/65 mt-1 text-sm leading-relaxed">
 										{structuresData.transportText}
 									</p>
 								</div>

@@ -1,8 +1,16 @@
 ---
+import { Hash } from '@lucide/astro';
 import { resolveIcon } from '../utils/helpers';
 import SectionBadge from './SectionBadge.astro';
 import GradientSpan from './GradientSpan.astro';
 import { getCmsData, getLocale, themeData as baseTheme } from '../data/cms';
+
+export interface Props {
+	id?: string;
+	bgClass?: string;
+}
+
+const { id = 'tema', bgClass = 'bg-base-100' } = Astro.props;
 
 const locale = getLocale(Astro);
 const { themeData } = getCmsData(locale);
@@ -10,14 +18,19 @@ const { themeData } = getCmsData(locale);
 const SectionIcon = resolveIcon('lightbulb');
 ---
 
-<section class="reveal bg-base-100 py-24">
+<section {id} class:list={['reveal scroll-mt-20 py-24', bgClass]}>
 	<div class="container mx-auto px-4 lg:px-8">
 		<div class="mb-16 text-center">
 			<SectionBadge icon={SectionIcon} label={themeData.badge} badgeClass="badge-primary" />
-			<h2 class="mb-4 text-4xl font-bold md:text-5xl">
-				<GradientSpan gradient="from-primary to-secondary" class="char-stagger"
-					>{themeData.name}</GradientSpan
-				>
+			<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+				<a href={`#${id}`} class="inline-flex items-center gap-2 no-underline">
+					<GradientSpan gradient="from-primary to-secondary" class="char-stagger"
+						>{themeData.name}</GradientSpan
+					>
+					<Hash
+						class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+					/>
+				</a>
 			</h2>
 			<p class="text-base-content/60 mx-auto max-w-3xl text-lg leading-relaxed">
 				{themeData.description}

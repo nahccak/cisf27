@@ -1,5 +1,5 @@
 ---
-import { Icon as LucideIcon } from '@lucide/astro';
+import { Hash, type Icon as LucideIcon } from '@lucide/astro';
 import SectionBadge from './SectionBadge.astro';
 import GradientSpan from './GradientSpan.astro';
 import type { Stat } from '../data/stats.ts';
@@ -13,6 +13,7 @@ export interface Props {
 	paragraphs?: (string | undefined)[];
 	stats: Stat[];
 	id?: string;
+	bgClass?: string;
 }
 
 const {
@@ -24,17 +25,38 @@ const {
 	paragraphs,
 	stats,
 	id,
+	bgClass = 'bg-base-200/50',
 } = Astro.props;
 ---
 
-<section {id} class="reveal bg-base-200/50 py-24">
+<section {id} class:list={['reveal scroll-mt-20 py-24', bgClass]}>
 	<div class="container mx-auto px-4 lg:px-8">
 		<div class="grid items-center gap-16 lg:grid-cols-2">
 			<div>
 				<SectionBadge icon={badgeIcon} label={badgeLabel} />
-				<h2 class="mb-6 text-4xl leading-tight font-bold">
-					{heading}<br />
-					<GradientSpan {gradient} class="char-stagger">{gradientWord}</GradientSpan>
+				<h2 class="group mb-6 text-4xl leading-tight font-bold">
+					{
+						id ? (
+							<a href={`#${id}`} class="inline-block no-underline">
+								{heading}
+								<br />
+								<span class="inline-flex items-center gap-2">
+									<GradientSpan {gradient} class="char-stagger">
+										{gradientWord}
+									</GradientSpan>
+									<Hash class="text-primary/40 size-5 opacity-0 transition-opacity group-hover:opacity-100" />
+								</span>
+							</a>
+						) : (
+							<>
+								{heading}
+								<br />
+								<GradientSpan {gradient} class="char-stagger">
+									{gradientWord}
+								</GradientSpan>
+							</>
+						)
+					}
 				</h2>
 				{
 					(paragraphs ?? []).map((para, i) => (

@@ -24,28 +24,45 @@ export interface PartnerCategory {
 	color: string;
 }
 
+const PARTNER_CATEGORY_ORDER: Record<string, number> = {
+	organizzatore: 1,
+	patrocinio: 2,
+	contributo: 3,
+	sponsor_premium: 4,
+	sponsor_gold: 5,
+	sponsor_silver: 6,
+	sponsor_bronze: 7,
+	sponsor_tecnico: 8,
+	sponsor: 9,
+	collaboration: 10,
+	mobility: 11,
+	sostenibilita: 12,
+};
+
 export function getPartnerCategories(locale?: string): PartnerCategory[] {
-	return Object.entries(partnerCategoryGlob).map(([path, mod]) => {
-		const base = mod.default;
-		const id = base.id ?? crypto.randomUUID();
-		if (!locale || locale === 'it') {
+	return Object.entries(partnerCategoryGlob)
+		.map(([path, mod]) => {
+			const base = mod.default;
+			const id = base.id ?? crypto.randomUUID();
+			if (!locale || locale === 'it') {
+				return {
+					id,
+					title: base.label ?? id,
+					icon: resolveIcon(base.icon),
+					color: base.color ?? 'primary',
+				};
+			}
+			const filename = path.split('/').pop();
+			const localizedKey = `../locales/${locale}/partner-categories/${filename}`;
+			const localizedMod = localizedPartnerCategoryGlob[localizedKey]?.default;
 			return {
 				id,
-				title: base.label ?? id,
+				title: localizedMod?.label ?? base.label ?? id,
 				icon: resolveIcon(base.icon),
 				color: base.color ?? 'primary',
 			};
-		}
-		const filename = path.split('/').pop();
-		const localizedKey = `../locales/${locale}/partner-categories/${filename}`;
-		const localizedMod = localizedPartnerCategoryGlob[localizedKey]?.default;
-		return {
-			id,
-			title: localizedMod?.label ?? base.label ?? id,
-			icon: resolveIcon(base.icon),
-			color: base.color ?? 'primary',
-		};
-	});
+		})
+		.sort((a, b) => (PARTNER_CATEGORY_ORDER[a.id] ?? 99) - (PARTNER_CATEGORY_ORDER[b.id] ?? 99));
 }
 
 export function getPartners(locale?: string): Partner[] {

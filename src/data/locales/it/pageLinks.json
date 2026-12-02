@@ -5,20 +5,20 @@
   "about": {
     "name": "Chi Siamo"
   },
-  "program": {
-    "name": "Programma"
-  },
-  "structures": {
-    "name": "Strutture"
-  },
   "sponsor": {
     "name": "Sponsor"
   },
-  "tesi": {
-    "name": "Tesi"
+  "program": {
+    "name": "Programma"
   },
   "criteri": {
     "name": "Criteri"
+  },
+  "tesi": {
+    "name": "Talk"
+  },
+  "structures": {
+    "name": "Sedi"
   },
   "contact": {
     "name": "Contatto"

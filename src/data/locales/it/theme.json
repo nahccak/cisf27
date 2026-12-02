@@ -1,7 +1,7 @@
 {
   "badge": "Tema",
   "name": "Le Traiettorie della Fisica",
-  "description": "In un panorama scientifico sempre più iperspecializzato, dove i confini tra le discipline si fanno sfumati, la sfida per le nuove generazioni di fisicə non è solo studiare il mondo, ma trovare il proprio posto in esso. CISF27 nasce con l'obiettivo di colmare il vuoto tra l'aula universitaria e le infinite traiettorie professionali possibili. Durante la settimana di CISF27, l'Associazione Italiana degli Studenti di Fisica intende offrire una bussola a chi cerca orientamento, esplorando la fisica oltre i confini accademici. Attraverso quattro pilastri fondamentali — Storia, Energia, Ricerca e Innovazione — verrà tracciata una mappa delle carriere del futuro, a dimostrazione di come una laurea in fisica rappresenti il punto di partenza per infinite direzioni.",
+  "description": "In un panorama scientifico sempre più iperspecializzato, dove i confini tra le discipline si fanno sfumati, la sfida per le nuove generazioni di fisicə non è solo studiare il mondo, ma trovare il proprio posto in esso. CISF27 nasce con l'obiettivo di colmare il vuoto tra l'aula universitaria e le infinite traiettorie professionali possibili. Durante la settimana di CISF27, l'Associazione Italiana Studenti di Fisica intende offrire una bussola a chi cerca orientamento, esplorando la fisica oltre i confini accademici. Attraverso quattro pilastri fondamentali — Storia, Energia, Ricerca e Innovazione — verrà tracciata una mappa delle carriere del futuro, a dimostrazione di come una laurea in fisica rappresenti il punto di partenza per infinite direzioni.",
   "pillars": {
     "0": {
       "title": "Storia",
@@ -13,7 +13,7 @@
     },
     "2": {
       "title": "Ricerca",
-      "description": "Visite ai laboratori dei principali centri di ricerca del territorio: INFN, INGV, INAF, Cineca ecc."
+      "description": "Visite ai laboratori dei principali centri di ricerca del territorio e a strutture ad alto impatto scientifico, storico e divulgativo"
     },
     "3": {
       "title": "Innovazione",

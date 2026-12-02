@@ -12,6 +12,15 @@ content:
       - name: title
         type: string
         label: Titolo
+      - name: seoTitle
+        type: string
+        label: Titolo SEO (Meta Title)
+      - name: seoDescription
+        type: text
+        label: Descrizione SEO (Meta Description)
+      - name: heroSubtitleHeading
+        type: string
+        label: Sottotitolo Principale Hero (H1)
       - name: location
         type: string
         label: Sede
@@ -37,6 +46,24 @@ content:
     path: src/data/cms/home.json
     format: json
     fields:
+      - name: jumpInfo
+        type: string
+        label: Link Rapido Info Rapide
+      - name: jumpAbout
+        type: string
+        label: Link Rapido Cos'è la CISF
+      - name: jumpProgram
+        type: string
+        label: Link Rapido Programma
+      - name: jumpRegister
+        type: string
+        label: Link Rapido Iscrizione
+      - name: jumpSustainability
+        type: string
+        label: Link Rapido Sostenibilità
+      - name: jumpPatronage
+        type: string
+        label: Link Rapido Patrocini
       - name: aboutBadge
         type: string
         label: Badge About
@@ -85,6 +112,24 @@ content:
       - name: registrationNote
         type: string
         label: Nota Iscrizione
+      - name: sustainabilityBadge
+        type: string
+        label: Badge Sostenibilità
+      - name: sustainabilityHeading
+        type: string
+        label: Titolo Sostenibilità
+      - name: sustainabilityGradientWord
+        type: string
+        label: Parola Gradient Sostenibilità
+      - name: sustainabilityText
+        type: text
+        label: Testo Sostenibilità
+      - name: sustainabilityEthicsBtn
+        type: string
+        label: Bottone Codice Etico (Sostenibilità)
+      - name: sustainabilityRegionBtn
+        type: string
+        label: Bottone Strategia Plastic-freER
       - name: ctaHeading
         type: string
         label: Titolo CTA
@@ -143,6 +188,24 @@ content:
       - name: heroSubtitle
         type: string
         label: Sottotitolo Hero
+      - name: jumpCisf
+        type: string
+        label: Link Rapido CISF
+      - name: jumpTheme
+        type: string
+        label: Link Rapido Tema
+      - name: jumpBologna
+        type: string
+        label: Link Rapido Bologna
+      - name: jumpCommittee
+        type: string
+        label: Link Rapido Comitato
+      - name: jumpAisf
+        type: string
+        label: Link Rapido AISF e IAPS
+      - name: jumpHistory
+        type: string
+        label: Link Rapido Edizioni Passate
       - name: aisfBadge
         type: string
         label: Badge AISF
@@ -292,6 +355,12 @@ content:
       - name: name
         type: string
         label: Nome
+      - name: handle
+        type: string
+        label: Nickname / Handle (opzionale)
+      - name: github
+        type: string
+        label: Link GitHub (opzionale)
       - name: role
         type: reference
         label: Ruolo
@@ -299,6 +368,12 @@ content:
           collection: people-roles
           value: '{id}'
           label: '{label}'
+      - name: bio
+        type: text
+        label: Presentazione personale IT (2-3 frasi, opzionale)
+      - name: bioEn
+        type: text
+        label: Presentazione personale EN (2-3 frasi, opzionale)
       - name: image
         type: image
         label: Immagine
@@ -438,6 +513,54 @@ content:
       - name: heroSubtitle
         type: string
         label: Sottotitolo Hero
+      - name: scheduleNotice
+        type: text
+        label: Nota Programma in Perfezionamento
+      - name: jumpLabs
+        type: string
+        label: Link Rapido Laboratori
+      - name: jumpVenues
+        type: string
+        label: Link Rapido Sedi
+      - name: labsBadge
+        type: string
+        label: Badge Laboratori
+      - name: labsHeading
+        type: string
+        label: Titolo Laboratori
+      - name: labsGradientWord
+        type: string
+        label: Parola Gradient Laboratori
+      - name: labsSubtitle
+        type: text
+        label: Sottotitolo Laboratori
+      - name: labsStatusBadge
+        type: string
+        label: Badge Stato Laboratori
+      - name: labsItems
+        type: object
+        label: Percorsi Visite ai Laboratori
+        list: true
+        fields:
+          - name: id
+            type: string
+            label: ID
+          - name: name
+            type: string
+            label: Nome Percorso
+          - name: institution
+            type: string
+            label: Ente / Istituto
+          - name: icon
+            type: reference
+            label: Icona
+            options:
+              collection: icon-options
+              value: '{lucideId}'
+              label: '{label}'
+          - name: description
+            type: text
+            label: Descrizione
       - name: locationBadge
         type: string
         label: Badge Location
@@ -447,6 +570,39 @@ content:
       - name: locationGradientWord
         type: string
         label: Parola Gradient Location
+      - name: locationSubtitle
+        type: text
+        label: Sottotitolo Location
+      - name: locationExploreBtn
+        type: string
+        label: Bottone Esplora Sedi
+      - name: venueSummary
+        type: object
+        label: Sedi in Breve (Fondo Pagina)
+        list: true
+        fields:
+          - name: id
+            type: string
+            label: ID
+          - name: when
+            type: string
+            label: Quando
+          - name: name
+            type: string
+            label: Nome Sede
+          - name: detail
+            type: string
+            label: Dettaglio
+          - name: href
+            type: string
+            label: Link Ancora (/strutture#...)
+          - name: icon
+            type: reference
+            label: Icona
+            options:
+              collection: icon-options
+              value: '{lucideId}'
+              label: '{label}'
       - name: program
         type: object
         label: Giornate
@@ -484,7 +640,7 @@ content:
                   label: '{label}'
 
   - name: structures
-    label: Strutture
+    label: Sedi e Alloggio
     type: file
     path: src/data/cms/structures.json
     format: json
@@ -495,6 +651,18 @@ content:
       - name: heroSubtitle
         type: string
         label: Sottotitolo Hero
+      - name: jumpMainVenue
+        type: string
+        label: Link Rapido Sede Principale
+      - name: jumpVenues
+        type: string
+        label: Link Rapido Altre Sedi
+      - name: jumpAccommodation
+        type: string
+        label: Link Rapido Alloggio
+      - name: jumpInfo
+        type: string
+        label: Link Rapido Info Utili
       - name: infoHeading
         type: string
         label: Titolo Info
@@ -570,6 +738,9 @@ content:
       - name: roomsLabel
         type: string
         label: Etichetta Camere
+      - name: scheduleLabel
+        type: string
+        label: Etichetta Quando nel Programma
       - name: priceLabel
         type: string
         label: Etichetta Prezzo
@@ -615,6 +786,9 @@ content:
       - name: rooms
         type: string
         label: Camere
+      - name: schedule
+        type: string
+        label: Quando nel Programma
       - name: price
         type: string
         label: Prezzo
@@ -736,38 +910,103 @@ content:
       primary: label
 
   - name: thesis
-    label: Tesi e Poster
+    label: Talk e Sessioni
     type: file
     path: src/data/cms/thesis.json
     format: json
     fields:
+      - name: heroBadge
+        type: string
+        label: Badge Hero
       - name: heroHeading
         type: string
         label: Titolo Hero
       - name: heroSubtitle
-        type: string
+        type: text
         label: Sottotitolo Hero
+      - name: jumpPublic
+        type: string
+        label: Link Rapido Eventi Pubblici
+      - name: jumpStudents
+        type: string
+        label: Link Rapido Talk Studenti
+      - name: jumpSponsor
+        type: string
+        label: Link Rapido Breakfast Workshop
+      - name: publicBadge
+        type: string
+        label: Badge Eventi Pubblici
+      - name: publicHeading
+        type: string
+        label: Titolo Eventi Pubblici
+      - name: publicGradientWord
+        type: string
+        label: Parola Gradient Eventi Pubblici
+      - name: publicIntro
+        type: text
+        label: Introduzione Eventi Pubblici
+      - name: publicEvents
+        type: object
+        label: Eventi Aperti al Pubblico
+        list: true
+        fields:
+          - name: id
+            type: string
+            label: ID
+          - name: when
+            type: string
+            label: Quando
+          - name: where
+            type: string
+            label: Dove
+          - name: title
+            type: string
+            label: Titolo
+          - name: speaker
+            type: string
+            label: Relatore / Ospite
+          - name: description
+            type: text
+            label: Descrizione Breve
+          - name: status
+            type: string
+            label: Stato / Risorse
       - name: sectionBadge
         type: string
-        label: Badge Sezione
+        label: Badge Sezione Studenti
       - name: sectionHeading
         type: string
-        label: Titolo Sezione
+        label: Titolo Sezione Studenti
+      - name: sectionGradientWord
+        type: string
+        label: Parola Gradient Sezione Studenti
       - name: presentationDesc
         type: text
-        label: Descrizione Presentazioni
+        label: Descrizione Presentazioni Studenti
+      - name: studentApplyBtn
+        type: string
+        label: Bottone Candidatura Talk
+      - name: studentCriteriaBtn
+        type: string
+        label: Bottone Criteri di Selezione
       - name: posterBadge
         type: string
-        label: Badge Poster
+        label: Badge Breakfast Workshop
       - name: posterHeading
         type: string
-        label: Titolo Poster
+        label: Titolo Breakfast Workshop
+      - name: posterGradientWord
+        type: string
+        label: Parola Gradient Breakfast Workshop
       - name: posterDesc
         type: text
-        label: Descrizione Poster
+        label: Descrizione Breakfast Workshop
       - name: posterStepsHeading
         type: string
-        label: Titolo Passaggi Poster
+        label: Titolo Passaggi Partner
+      - name: posterCTA
+        type: string
+        label: Bottone CTA Sponsorship
       - name: thesisTopics
         type: object
         label: Argomenti Tesi
@@ -825,6 +1064,15 @@ content:
           - name: heroSubtitle
             type: string
             label: Sottotitolo Hero
+          - name: jumpForm
+            type: string
+            label: Link Rapido Modulo
+          - name: jumpContacts
+            type: string
+            label: Link Rapido Contatti Diretti
+          - name: jumpMap
+            type: string
+            label: Link Rapido Mappa
           - name: formHeading
             type: string
             label: Titolo Modulo
@@ -1046,7 +1294,7 @@ content:
             readonly: true
       - name: structures
         type: object
-        label: Strutture
+        label: Sedi e Alloggio
         fields:
           - name: name
             type: string
@@ -1082,7 +1330,7 @@ content:
             readonly: true
       - name: tesi
         type: object
-        label: Tesi
+        label: Talk e Sessioni
         fields:
           - name: name
             type: string
@@ -1186,6 +1434,74 @@ content:
       - name: heroSubtitle
         type: string
         label: Sottotitolo Hero
+      - name: jumpOrganizers
+        type: string
+        label: Link Rapido Organizzatori
+      - name: jumpPatronage
+        type: string
+        label: Link Rapido Patrocini
+      - name: jumpContribution
+        type: string
+        label: Link Rapido Contributi
+      - name: jumpSustainability
+        type: string
+        label: Link Rapido Sostenibilità
+      - name: jumpTiers
+        type: string
+        label: Link Rapido Fasce Sponsorship
+      - name: jumpPressKit
+        type: string
+        label: Link Rapido Press Kit
+      - name: tiersBadge
+        type: string
+        label: Badge Fasce Sponsorship
+      - name: tiersHeading
+        type: string
+        label: Titolo Fasce Sponsorship
+      - name: tiersGradientWord
+        type: string
+        label: Parola Gradient Fasce Sponsorship
+      - name: tiersSubtitle
+        type: text
+        label: Sottotitolo Fasce Sponsorship
+      - name: tiersNote
+        type: text
+        label: Nota Fasce Sponsorship
+      - name: tiersActionBtn
+        type: string
+        label: Bottone Azione Sponsorship
+      - name: tiers
+        type: object
+        label: Fasce di Sponsorship
+        list: true
+        fields:
+          - name: id
+            type: string
+            label: ID
+          - name: name
+            type: string
+            label: Nome Fascia
+          - name: contribution
+            type: string
+            label: Contributo / Modalità
+          - name: color
+            type: reference
+            label: Colore
+            options:
+              collection: color-options
+              value: '{tailwindId}'
+              label: '{label}'
+          - name: icon
+            type: reference
+            label: Icona
+            options:
+              collection: icon-options
+              value: '{lucideId}'
+              label: '{label}'
+          - name: benefits
+            type: string
+            label: Benefici Principali
+            list: true
       - name: ctaHeading
         type: string
         label: Titolo CTA

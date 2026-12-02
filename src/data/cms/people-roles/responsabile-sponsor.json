@@ -1,1 +1,5 @@
-{ "id": "responsabile-sponsor", "label": "Responsabile Sponsor" }
+{
+  "id": "responsabile-sponsor",
+  "label": "Responsabile Sponsor",
+  "description": "Sponsorizzazioni aziendali, enti e partnership territoriali"
+}

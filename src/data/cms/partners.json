@@ -3,7 +3,7 @@
     "aisf": {
       "name": "Associazione Italiana Studenti di Fisica",
       "shortName": "AISF",
-      "description": "Associazione Italiana Studenti di Fisica è un'associazione no-profit con finalità culturali nata nel 2014 con l'obiettivo di creare un network nazionale tra studenti di Fisica e promuovere la scienza e, in particolare, la Fisica. I suoi 1400 membri sono divisi in 16 comitati locali di altrettante università italiane.",
+      "description": "L'Associazione Italiana Studenti di Fisica è un'associazione no-profit con finalità culturali nata nel 2014 con l'obiettivo di creare un network nazionale tra studenti di Fisica e promuovere la scienza e, in particolare, la Fisica. Conta oltre 1000 membri suddivisi in 21 Comitati Locali nelle principali università italiane.",
       "category": "organizzatore",
       "image": "../assets/images/partners/aisf.png",
       "link": "https://ai-sf.it"
@@ -44,12 +44,6 @@
       "link": "https://quartieri.comune.bologna.it/quartieri/navile"
     },
     {
-      "name": "PlasticFreER - Regione Emilia-Romagna",
-      "category": "collaboration",
-      "image": "../assets/images/partners/plasticfreeemiliaromagna.png",
-      "link": "https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1"
-    },
-    {
       "name": "Camera di Commercio di Bologna",
       "category": "patrocinio",
       "image": "../assets/images/partners/camcom.jpg",
@@ -75,22 +69,23 @@
       "link": "https://www.ingv.it"
     },
     {
+      "name": "CINECA",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/logo-cineca.png",
+      "link": "https://www.cineca.it/it"
+    },
+    {
       "name": "Museo del Cielo e della Terra",
       "category": "patrocinio",
       "image": "../assets/images/partners/museocieloterra.png",
       "link": "https://museocieloeterra.org"
     },
     {
-      "name": "AgenTer",
+      "name": "AgenTer - Agenzia Territoriale per la Sostenibilità Alimentare, Agro-Ambientale ed Energetica",
+      "shortName": "AgenTer",
       "category": "patrocinio",
       "image": "../assets/images/partners/logo-agenter-nuovovettoriale.svg",
       "link": "https://www.agenter.it"
-    },
-    {
-      "name": "CINECA",
-      "category": "patrocinio",
-      "image": "../assets/images/partners/logo-cineca.png",
-      "link": "https://www.cineca.it/it"
     },
     {
       "name": "Conservatorio di Bologna \"Giovan Battista Martini\"",
@@ -104,6 +99,13 @@
       "category": "contributo",
       "image": "../assets/images/partners/enea-contributo-logo.png",
       "link": "https://www.enea.it/it/"
+    },
+    {
+      "name": "#Plastic-freER - Regione Emilia-Romagna",
+      "shortName": "#Plastic-freER",
+      "category": "sostenibilita",
+      "image": "../assets/images/partners/plasticfreeemiliaromagna.png",
+      "link": "https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1"
     }
   ]
 }

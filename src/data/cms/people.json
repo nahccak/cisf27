@@ -12,6 +12,8 @@
     "image": "../assets/images/committee/fraserio-1.jpg",
     "email": "francesco.isgro@ai-sf.it",
     "phone": "+39 3345243386",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": true
   },
@@ -21,40 +23,28 @@
     "image": "../assets/images/committee/alessandro.png",
     "email": "alessandro.dagostino@ai-sf.it",
     "phone": "+39 3287727112",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": true
   },
   {
-    "name": "Maria Rosaria Sivo",
-    "role": "responsabile-sponsor",
-    "email": "mariarosaria.sivo@ai-sf.it",
-    "phone": "+39 3930602223",
-    "isCommittee": true,
-    "isContact": true
-  },
-  {
-    "name": "Diego Ficarra",
-    "role": "responsabile-sponsor",
-    "image": "../assets/images/committee/immagine2026-07-17175353408.png",
-    "email": "diego.ficarra@ai-sf.it",
-    "phone": "+39 3393492622",
-    "isCommittee": true,
-    "isContact": true
-  },
-  {
-    "name": "Giulia Provenzale",
-    "role": "responsabile-spazi",
-    "image": "../assets/images/committee/img-20240728-wa0010-1.jpg",
-    "email": "giulia.provenzale@ai-sf.it",
+    "name": "Irene Cunsolo",
+    "role": "responsabile-social-media-e-relazioni-esterne",
+    "image": "../assets/images/committee/whatsapp-image-2026-10-27-at-152445.jpeg",
+    "email": "irene.cunsolo@ai-sf.it",
+    "phone": "+39 348 305 2249",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
   {
-    "name": "Clara Sacchet",
-    "role": "responsabile-spazi",
-    "image": "../assets/images/committee/immagine2026-10-06191732285.png",
-    "email": "clara.sacchet@ai-sf.it",
-    "phone": "+39 333 854 6377",
+    "name": "Marco Carbone",
+    "role": "responsabile-tesoreria",
+    "email": "marco.carbone@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
@@ -64,33 +54,38 @@
     "image": "../assets/images/committee/img8689-1.jpeg",
     "email": "tomislav.vojvodic@ai-sf.it",
     "phone": "+39 3513112448",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
   {
-    "name": "Chiara Luppino",
-    "role": "responsabile-laboratori",
-    "email": "chiara.luppino@ai-sf.it",
+    "name": "Maria Rosaria Sivo",
+    "role": "responsabile-sponsor",
+    "email": "mariarosaria.sivo@ai-sf.it",
+    "phone": "+39 3930602223",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
-    "isContact": false
+    "isContact": true
   },
   {
-    "name": "Marco Carbone",
-    "role": "responsabile-tesoreria",
-    "email": "marco.carbone@ai-sf.it",
+    "name": "Diego Ficarra",
+    "role": "responsabile-sponsor",
+    "image": "../assets/images/committee/immagine2026-07-17175353408.png",
+    "email": "diego.ficarra@ai-sf.it",
+    "phone": "+39 3393492622",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
-    "isContact": false
-  },
-  {
-    "name": "Gaia Gamberini",
-    "role": "responsabile-grafico",
-    "isCommittee": true,
-    "isContact": false
+    "isContact": true
   },
   {
     "name": "Marta Grenno",
     "role": "responsabile-programma",
     "email": "marta.grenno@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
@@ -100,14 +95,58 @@
     "image": "../assets/images/committee/ludovica.jpeg",
     "email": "ludovica.rainero@ai-sf.it",
     "phone": "+39 3289144795",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
   {
-    "name": "Francesca Torelli",
+    "name": "Chiara Luppino",
+    "role": "responsabile-laboratori",
+    "email": "chiara.luppino@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
+    "isCommittee": true,
+    "isContact": false
+  },
+  {
+    "name": "Giulia Provenzale",
+    "role": "responsabile-spazi",
+    "image": "../assets/images/committee/img-20240728-wa0010-1.jpg",
+    "email": "giulia.provenzale@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
+    "isCommittee": true,
+    "isContact": false
+  },
+  {
+    "name": "Clara Sacchet",
+    "role": "responsabile-spazi",
+    "image": "../assets/images/committee/immagine2026-10-06191732285.png",
+    "email": "clara.sacchet@ai-sf.it",
+    "phone": "+39 333 854 6377",
+    "bio": "",
+    "bioEn": "",
+    "isCommittee": true,
+    "isContact": false
+  },
+  {
+    "name": "Martina Ciprini",
+    "role": "responsabile-spazi",
+    "email": "martina.ciprini@ai-sf.it",
+    "phone": "+39 327 939 3715",
+    "bio": "",
+    "bioEn": "",
+    "isCommittee": true,
+    "isContact": false
+  },
+  {
+    "name": "Francesca Teresa Torelli",
     "role": "responsabile-pasti",
     "image": "../assets/images/committee/francescatorelli.jpg",
     "email": "francescateresa.torelli@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
@@ -115,15 +154,20 @@
     "name": "Tommaso Contadini",
     "role": "responsabile-eventi-sociali",
     "image": "../assets/images/committee/immagine2026-09-26125539506.png",
+    "email": "tommaso.contadini@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
   {
     "name": "Alessandro Amalfitani",
-    "role": "collaboratore-organizzativo",
+    "role": "responsabile-webapp-av",
     "image": "../assets/images/committee/aleama.png",
     "email": "alessandro.amalfitani@ai-sf.it",
     "phone": "+39 3917587874",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
@@ -133,23 +177,28 @@
     "image": "../assets/images/committee/vittoria-fedecostante.jpg",
     "email": "vittoria.fedecostante@ai-sf.it",
     "phone": "+39 370 364 8870",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
   {
-    "name": "Irene Cunsolo",
-    "role": "responsabile-social-media-e-relazioni-esterne",
-    "image": "../assets/images/committee/whatsapp-image-2026-10-27-at-152445.jpeg",
-    "email": "irene.cunsolo@ai-sf.it",
-    "phone": "+39 348 305 2249",
+    "name": "Francesco Lombardi",
+    "role": "team-webdev",
+    "email": "francesco.lombardi@ai-sf.it",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   },
   {
-    "name": "Martina Ciprini",
-    "role": "responsabile-spazi",
-    "email": "martina.ciprini@ai-sf.it",
-    "phone": "+39 327 939 3715",
+    "name": "Romeo Vojvodić",
+    "handle": "RolerGit",
+    "github": "https://github.com/RolerGit",
+    "role": "web-developer",
+    "image": "../assets/images/committee/rolergit-rv.png",
+    "bio": "",
+    "bioEn": "",
     "isCommittee": true,
     "isContact": false
   }

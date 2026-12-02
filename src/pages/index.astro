@@ -15,12 +15,19 @@ import {
 	Handshake,
 	ArrowRight,
 	Mail,
+	Leaf,
+	Shield,
+	ShieldCheck,
+	ExternalLink,
+	Hash,
 } from '@lucide/astro';
 import { resolveIcon } from '../utils/helpers';
 import { getPageLink, resolveHref } from '../data/pageLinks.ts';
 import cisfLogo from '../assets/images/logo.png';
 import uniboPhotoImage from '../assets/images/structures/unibo.jpg';
+import plasticFreerLogo from '../assets/images/partners/plasticfreeemiliaromagna.png';
 import SectionBadge from '../components/SectionBadge.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import GradientSpan from '../components/GradientSpan.astro';
 import Image3D from '../components/Image3D.astro';
 import CTASection from '../components/CTASection.astro';
@@ -42,8 +49,21 @@ const uniboPartner = getPartners(locale).find((p) => p.link.includes('unibo.it')
 const aboutLink = getPageLink('about', locale);
 const programLink = getPageLink('program', locale);
 const structuresLink = getPageLink('structures', locale);
+const criteriLink = getPageLink('criteri', locale);
 const contactLink = getPageLink('contact', locale);
 const registerHref = resolveHref('/iscrizione', locale);
+
+const plasticFreerExternalUrl =
+	'https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1';
+
+const homeQuickNav = [
+	{ href: '#info-rapide', label: home.jumpInfo, icon: Info },
+	{ href: '#about', label: home.jumpAbout, icon: Star },
+	{ href: '#programma', label: home.jumpProgram, icon: CalendarDays },
+	{ href: '#registrati', label: home.jumpRegister, icon: Handshake },
+	{ href: '#sostenibilita', label: home.jumpSustainability, icon: Leaf },
+	{ href: '#patrocini', label: home.jumpPatronage, icon: Shield },
+];
 
 interface InfoCard {
 	href: string;
@@ -143,9 +163,17 @@ const aboutCardEntries = [
 
 				<Image
 					src={cisfLogo}
-					alt={conf.title + ' Logo'}
-					class="animate-logo-in mx-auto mb-6 h-fit w-6xl max-w-full"
+					alt={`${conf.title} — ${conf.heroSubtitleHeading ?? 'XI Conferenza Italiana Studenti di Fisica'}`}
+					class="animate-logo-in mx-auto mb-4 h-fit w-6xl max-w-full"
 				/>
+
+				{
+					conf.heroSubtitleHeading && (
+						<h1 class="text-base-content/75 animate-fade-in mx-auto mb-5 max-w-2xl text-sm font-semibold tracking-wider uppercase sm:text-base">
+							{conf.heroSubtitleHeading}
+						</h1>
+					)
+				}
 
 				<div class="animate-fade-in-up mb-4 flex flex-wrap items-center justify-center gap-4">
 					<div
@@ -169,6 +197,13 @@ const aboutCardEntries = [
 						<Sparkles class="size-4 shrink-0" />
 						<span class="font-semibold">{theme.name}</span>
 					</div>
+					<a
+						href="#sostenibilita"
+						class="badge badge-soft badge-success badge-md sm:badge-lg hover:bg-success/20 h-fit max-h-fit gap-1.5 px-3 py-1.5 no-underline transition-colors sm:px-4"
+					>
+						<Leaf class="size-4 shrink-0" />
+						<span class="font-semibold">#Plastic-freER</span>
+					</a>
 				</div>
 
 				<p
@@ -179,7 +214,7 @@ const aboutCardEntries = [
 				</p>
 
 				<div
-					class="animate-fade-in-up-d2 mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row"
+					class="animate-fade-in-up-d2 mb-4 flex flex-col items-center justify-center gap-4 sm:flex-row"
 				>
 					<a
 						href={programLink.href}
@@ -188,6 +223,17 @@ const aboutCardEntries = [
 						<CalendarDays class="size-5" />
 						{home.programButton}
 						<ChevronRight class="size-5" />
+					</a>
+				</div>
+				<div
+					class="animate-fade-in-up-d2 mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row"
+				>
+					<a
+						href={registerHref}
+						class="btn btn-primary btn-lg shadow-primary/25 hover:shadow-primary/40 card-interactive glow-hover gap-2 shadow-xl"
+					>
+						<Handshake class="size-5" />
+						{home.registerButton}
 					</a>
 				</div>
 
@@ -206,6 +252,10 @@ const aboutCardEntries = [
 					}
 				</div>
 
+				<div class="animate-fade-in-up-d3 mt-4">
+					<SectionQuickNav items={homeQuickNav} />
+				</div>
+
 				<div class="relative h-24 w-full">
 					<a href="#info-rapide" class="absolute bottom-2 left-1/2 -translate-x-1/2 animate-bounce">
 						<ChevronDown class="text-base-content/40 size-6" />
@@ -216,18 +266,28 @@ const aboutCardEntries = [
 	</section>
 
 	<!-- Chi? Quando? Dove? -->
-	<section id="info-rapide" class="bg-base-100 py-16">
+	<section id="info-rapide" class="bg-base-100 scroll-mt-20 py-16">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="reveal mb-12 text-center">
 				<SectionBadge icon={Info} label={home.infoBadge} badgeClass="badge-info" />
-				<h2 class="text-4xl font-bold md:text-5xl">
-					<GradientSpan gradient="from-info to-primary" class="char-stagger"
-						>{home.infoTitleChi}</GradientSpan
-					>, <GradientSpan gradient="from-success to-accent" class="char-stagger"
-						>{home.infoTitleQuando}</GradientSpan
-					>, <GradientSpan gradient="from-secondary to-error" class="char-stagger"
-						>{home.infoTitleDove}</GradientSpan
+				<h2 class="group text-4xl font-bold md:text-5xl">
+					<a
+						href="#info-rapide"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
 					>
+						<span>
+							<GradientSpan gradient="from-info to-primary" class="char-stagger"
+								>{home.infoTitleChi}</GradientSpan
+							>, <GradientSpan gradient="from-success to-accent" class="char-stagger"
+								>{home.infoTitleQuando}</GradientSpan
+							>, <GradientSpan gradient="from-secondary to-error" class="char-stagger"
+								>{home.infoTitleDove}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
 				</h2>
 			</div>
 
@@ -257,15 +317,22 @@ const aboutCardEntries = [
 	</section>
 
 	<!-- About Section -->
-	<section id="about" class="reveal bg-base-200/50 py-24">
+	<section id="about" class="reveal bg-base-200/50 scroll-mt-20 py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mb-12">
 				<SectionBadge icon={Info} label={home.aboutBadge} />
-				<h2 class="mb-6 text-4xl leading-tight font-bold md:text-5xl">
-					{home.aboutHeading}
-					<GradientSpan gradient="from-primary to-secondary" class="char-stagger"
-						>{home.aboutGradientWord}</GradientSpan
-					>
+				<h2 class="group mb-6 text-4xl leading-tight font-bold md:text-5xl">
+					<a href="#about" class="inline-flex flex-wrap items-center gap-2 no-underline">
+						<span>
+							{home.aboutHeading}
+							<GradientSpan gradient="from-primary to-secondary" class="char-stagger"
+								>{home.aboutGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
 				</h2>
 			</div>
 			<div class="grid items-start gap-16 lg:grid-cols-2">
@@ -300,16 +367,23 @@ const aboutCardEntries = [
 	</section>
 
 	<!-- Program Preview -->
-	<section class="reveal bg-base-200/50 py-24">
+	<section id="programma" class="reveal bg-base-100 scroll-mt-20 py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="flex flex-col items-center">
 				<div class="w-full max-w-2xl">
 					<SectionBadge icon={CalendarDays} label={home.programBadge} />
-					<h2 class="mb-6 text-4xl leading-tight font-bold md:text-5xl">
-						{home.programHeading}<GradientSpan
-							gradient="from-primary to-secondary"
-							class="char-stagger">{home.programGradientWord}</GradientSpan
-						>
+					<h2 class="group mb-6 text-4xl leading-tight font-bold md:text-5xl">
+						<a href="#programma" class="inline-flex flex-wrap items-center gap-2 no-underline">
+							<span>
+								{home.programHeading}<GradientSpan
+									gradient="from-primary to-secondary"
+									class="char-stagger">{home.programGradientWord}</GradientSpan
+								>
+							</span>
+							<Hash
+								class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+							/>
+						</a>
 					</h2>
 					<p class="text-base-content/70 mb-8 text-lg leading-relaxed">
 						{home.aprilParagraph}
@@ -320,11 +394,13 @@ const aboutCardEntries = [
 							(programData.program ?? []).slice(0, 3).map((day) => (
 								<a
 									href={`${programLink.href}#giorno-${day.id}`}
-									class="card card-border border-primary/30 bg-base-100/80 card-interactive block w-full"
+									class="card card-border border-primary/30 bg-base-200/50 card-interactive block w-full"
 								>
 									<div class="card-body w-full flex-row items-center gap-2 p-4">
-										<div class="flex shrink-0 flex-row items-baseline gap-1 sm:w-16 sm:flex-col sm:items-center sm:gap-0 sm:text-center">
-											<div class="text-base-content/50 text-xs uppercase sm:block">{day.day}</div>
+										<div class="flex shrink-0 flex-row items-baseline gap-1 sm:w-20 sm:flex-col sm:items-center sm:gap-0 sm:text-center">
+											<div class="text-base-content/50 text-xs uppercase sm:block">
+												{(day.day ?? '').split('—')[0].trim()}
+											</div>
 											<div class="text-primary text-lg font-bold">
 												{' '}
 												{(day.date ?? '').split(' ')[0]}
@@ -356,14 +432,25 @@ const aboutCardEntries = [
 	</section>
 
 	<!-- Pricing / Registration -->
-	<section id="registrati" class="reveal bg-base-100 py-24">
+	<section id="registrati" class="reveal bg-base-200/50 scroll-mt-20 py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mb-16 text-center">
 				<SectionBadge icon={Handshake} label={home.pricingBadge} badgeClass="badge-warning" />
-				<h2 class="mb-4 text-4xl font-bold md:text-5xl">
-					{home.pricingHeading}<GradientSpan gradient="from-warning to-primary" class="char-stagger"
-						>{home.pricingGradientWord}</GradientSpan
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#registrati"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
 					>
+						<span>
+							{home.pricingHeading}<GradientSpan
+								gradient="from-warning to-primary"
+								class="char-stagger">{home.pricingGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
 				</h2>
 				<p class="text-base-content/60 mx-auto max-w-xl text-lg">
 					{home.pricingSubtitle}
@@ -373,7 +460,7 @@ const aboutCardEntries = [
 			<div class="reveal-stagger mx-auto mb-12 grid max-w-3xl gap-8 md:grid-cols-2">
 				{
 					(pricing ?? []).map((plan) => (
-						<div class="card card-border border-primary/30 bg-base-200/60 card-interactive">
+						<div class="card card-border border-primary/30 bg-base-100 card-interactive">
 							<div class="card-body items-center p-8 text-center">
 								<h2 class="card-title text-xl">{plan.plan}</h2>
 								<div class="mt-2 flex items-baseline gap-1">
@@ -407,6 +494,74 @@ const aboutCardEntries = [
 				<p class="text-base-content/50 mx-auto mt-4 max-w-2xl text-sm">
 					{home.registrationNote}
 				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Sustainability / #Plastic-freER Highlight -->
+	<section id="sostenibilita" class="reveal bg-base-100 scroll-mt-20 py-20">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto max-w-5xl">
+				<div
+					class="card card-border border-success/35 from-success/10 via-base-100 to-primary/5 overflow-hidden bg-linear-to-br shadow-md"
+				>
+					<div class="card-body flex flex-col items-center gap-8 p-8 sm:p-10 lg:flex-row lg:p-12">
+						<div
+							class="bg-base-100 border-success/25 flex shrink-0 items-center justify-center rounded-2xl border p-5 shadow-xs lg:w-64"
+						>
+							<Image
+								src={plasticFreerLogo}
+								alt="#Plastic-freER — Regione Emilia-Romagna"
+								class="h-24 w-auto object-contain sm:h-28"
+							/>
+						</div>
+
+						<div class="flex-1 text-center lg:text-left">
+							<SectionBadge
+								icon={Leaf}
+								label={home.sustainabilityBadge}
+								badgeClass="badge-success"
+							/>
+							<h2 class="group mb-3 text-2xl font-bold sm:text-3xl md:text-4xl">
+								<a
+									href="#sostenibilita"
+									class="inline-flex flex-wrap items-center justify-center gap-2 no-underline lg:justify-start"
+								>
+									<span>
+										{home.sustainabilityHeading}<GradientSpan
+											gradient="from-success to-primary"
+											class="char-stagger">{home.sustainabilityGradientWord}</GradientSpan
+										>
+									</span>
+									<Hash
+										class="text-success/50 size-5 opacity-0 transition-opacity group-hover:opacity-100"
+									/>
+								</a>
+							</h2>
+							<p class="text-base-content/60 mb-6 leading-relaxed">
+								{home.sustainabilityText}
+							</p>
+							<div class="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+								<a
+									href={`${criteriLink.href}#codice-etico`}
+									class="btn btn-success btn-sm sm:btn-md gap-2"
+								>
+									<ShieldCheck class="size-4 shrink-0" />
+									<span>{home.sustainabilityEthicsBtn}</span>
+								</a>
+								<a
+									href={plasticFreerExternalUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="btn btn-outline btn-success btn-sm sm:btn-md gap-2"
+								>
+									<span>{home.sustainabilityRegionBtn}</span>
+									<ExternalLink class="size-4 shrink-0" />
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>

@@ -2,12 +2,25 @@
 import { getCmsData, getLocale } from '../data/cms';
 import { getCommitteePeople } from '../data/people.ts';
 import { getStats } from '../data/stats.ts';
-import { ExternalLink, Globe, Users, Mail, History, Heart, Star, MapPin } from '@lucide/astro';
+import {
+	ExternalLink,
+	Globe,
+	Users,
+	Mail,
+	History,
+	Heart,
+	Star,
+	MapPin,
+	Lightbulb,
+	Hash,
+	Code,
+} from '@lucide/astro';
 import { resolveIcon } from '../utils/helpers';
 import PageLayout from '../layouts/PageLayout.astro';
 import { getPageLink } from '../data/pageLinks.ts';
 import { getPartners } from '../data/partners.ts';
 import HeroSection from '../components/HeroSection.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import SectionBadge from '../components/SectionBadge.astro';
 import GradientSpan from '../components/GradientSpan.astro';
 import InfoSection from '../components/InfoSection.astro';
@@ -25,6 +38,15 @@ const committeePeople = getCommitteePeople(locale);
 const aboutLink = getPageLink('about', locale);
 const programLink = getPageLink('program', locale);
 const contactLink = getPageLink('contact', locale);
+
+const quickNavItems = [
+	{ href: '#cisf', label: about.jumpCisf, icon: Star },
+	{ href: '#tema', label: about.jumpTheme, icon: Lightbulb },
+	{ href: '#bologna', label: about.jumpBologna, icon: MapPin },
+	{ href: '#comitato', label: about.jumpCommittee, icon: Users },
+	{ href: '#aisf', label: about.jumpAisf, icon: Heart },
+	{ href: '#storia', label: about.jumpHistory, icon: History },
+];
 
 const cisfCardEntries = [
 	{
@@ -50,7 +72,7 @@ const cisfCardEntries = [
 ];
 ---
 
-<PageLayout title={aboutLink.name}>
+<PageLayout title={aboutLink.name} description={about.heroSubtitle}>
 	<HeroSection
 		icon={Users}
 		label={aboutLink.name}
@@ -59,29 +81,12 @@ const cisfCardEntries = [
 		headingClass="from-primary to-secondary"
 		bgClass="from-primary/5 to-secondary/5"
 		subtitle={about.heroSubtitle}
-	/>
+	>
+		<SectionQuickNav items={quickNavItems} />
+	</HeroSection>
 
-	<!-- AISF + IAPS Sections -->
-	<InfoSection
-		badgeIcon={Heart}
-		badgeLabel={about.aisfBadge}
-		heading={about.aisfHeading}
-		gradientWord={about.aisfGradientWord}
-		paragraphs={[aisfPartner.description ?? '', about.aisfRole ?? '']}
-		stats={aisfStats}
-	/>
-
-	<InfoSection
-		badgeIcon={Globe}
-		badgeLabel={iaps.badge}
-		heading={iaps.heading}
-		gradientWord={iaps.gradientWord}
-		paragraphs={[iaps.description ?? '', iaps.details ?? '']}
-		stats={iapsStats}
-	/>
-
-	<!-- CISF Section -->
-	<section class="reveal bg-base-100 py-24">
+	<!-- 1. CISF: Cos'è la CISF -->
+	<section id="cisf" class="reveal bg-base-200/50 scroll-mt-20 py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="grid items-center gap-16 lg:grid-cols-2">
 				<div class="order-2 lg:order-1">
@@ -91,8 +96,8 @@ const cisfCardEntries = [
 						<div class="reveal-stagger space-y-4">
 							{
 								cisfCardEntries.map(({ Icon, title, description }) => (
-									<div class="card card-border border-primary/30 bg-base-100/60 card-interactive flex-row items-center gap-4 p-4">
-										{Icon && <Icon class="text-primary size-6" />}
+									<div class="card card-border border-primary/30 bg-base-100/80 card-interactive flex-row items-center gap-4 p-4">
+										{Icon && <Icon class="text-primary size-6 shrink-0" />}
 										<div>
 											<div class="text-sm font-bold">{title}</div>
 											<div class="text-base-content/50 text-xs">{description}</div>
@@ -105,11 +110,18 @@ const cisfCardEntries = [
 				</div>
 				<div class="order-1 lg:order-2">
 					<SectionBadge icon={Star} label={about.cisfBadge} badgeClass="badge-secondary" />
-					<h2 class="mb-6 text-4xl leading-tight font-bold">
-						{about.cisfHeading}<GradientSpan
-							gradient="from-secondary to-primary"
-							class="char-stagger">{about.cisfGradientWord}</GradientSpan
-						>
+					<h2 class="group mb-6 text-4xl leading-tight font-bold">
+						<a href="#cisf" class="inline-flex flex-wrap items-center gap-2 no-underline">
+							<span>
+								{about.cisfHeading}<GradientSpan
+									gradient="from-secondary to-primary"
+									class="char-stagger">{about.cisfGradientWord}</GradientSpan
+								>
+							</span>
+							<Hash
+								class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+							/>
+						</a>
 					</h2>
 					<p class="text-base-content/70 mb-6 text-lg leading-relaxed">
 						{conf.description}
@@ -122,20 +134,140 @@ const cisfCardEntries = [
 		</div>
 	</section>
 
-	<ThemeSection />
+	<!-- 1b. CISF: Tema -->
+	<ThemeSection id="tema" bgClass="bg-base-100" />
 
-	<BolognaSection />
+	<!-- 1c. CISF: Bologna (Passato, Presente, Futuro) -->
+	<BolognaSection id="bologna" bgClass="bg-base-200/50" />
 
-	<!-- History Timeline -->
-	<section class="reveal bg-base-200/50 py-24">
+	<!-- 2. Comitato Organizzatore -->
+	<section id="comitato" class="reveal bg-base-100 scroll-mt-20 py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mb-16 text-center">
+				<SectionBadge icon={Users} label={about.committeeBadge} />
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#comitato"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
+					>
+						<span>
+							{about.committeeHeading}<GradientSpan
+								gradient="from-primary to-secondary"
+								class="char-stagger">{about.committeeGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
+				</h2>
+				<p class="text-base-content/60 mx-auto max-w-2xl text-lg">
+					{about.committeeSubtitle}
+				</p>
+			</div>
+
+			<div
+				class="reveal-stagger mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+			>
+				{
+					committeePeople.map((member) => (
+						<div class="card card-border border-primary/30 bg-base-200/60 card-interactive h-full">
+							<div class="card-body items-center p-6 text-center">
+								<div class="from-primary/20 to-secondary/20 mb-3 flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br shadow-xs">
+									{member.image ? (
+										<Image
+											src={member.image}
+											alt={`${member.name} ${about.photoAlt ?? 'foto'}`}
+											class="size-full object-cover"
+										/>
+									) : (
+										<span class="from-primary to-secondary bg-linear-to-r bg-clip-text text-2xl font-bold text-transparent">
+											{member.name
+												.split(' ')
+												.filter(Boolean)
+												.slice(0, 2)
+												.map((n) => n[0])
+												.join('')}
+										</span>
+									)}
+								</div>
+								<h3 class="text-base-content/90 font-bold">{member.name}</h3>
+								{member.handle &&
+									(member.github ? (
+										<a
+											href={member.github}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="badge badge-ghost badge-xs hover:border-primary/40 hover:text-primary mt-0.5 gap-1 font-mono transition-colors"
+										>
+											<Code class="size-3 shrink-0" />
+											<span>@{member.handle}</span>
+											<ExternalLink class="size-2.5 shrink-0 opacity-60" />
+										</a>
+									) : (
+										<span class="badge badge-ghost badge-xs mt-0.5 font-mono">
+											@{member.handle}
+										</span>
+									))}
+								<p class="text-secondary mt-1 text-xs leading-snug font-medium sm:text-sm">
+									{member.role}
+								</p>
+								{member.bio && (
+									<p class="border-base-300/60 text-base-content/65 mt-3 w-full border-t pt-3 text-xs leading-relaxed">
+										{member.bio}
+									</p>
+								)}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<!-- 3. AISF + IAPS Sections -->
+	<InfoSection
+		id="aisf"
+		bgClass="bg-base-200/50"
+		badgeIcon={Heart}
+		badgeLabel={about.aisfBadge}
+		heading={about.aisfHeading}
+		gradientWord={about.aisfGradientWord}
+		paragraphs={[aisfPartner.description ?? '', about.aisfRole ?? '']}
+		stats={aisfStats}
+	/>
+
+	<InfoSection
+		id="iaps"
+		bgClass="bg-base-100"
+		badgeIcon={Globe}
+		badgeLabel={iaps.badge}
+		heading={iaps.heading}
+		gradientWord={iaps.gradientWord}
+		paragraphs={[iaps.description ?? '', iaps.details ?? '']}
+		stats={iapsStats}
+	/>
+
+	<!-- 4. Edizioni Passate (History Timeline) -->
+	<section id="storia" class="reveal bg-base-200/50 scroll-mt-20 py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mb-16 text-center">
 				<SectionBadge icon={History} label={about.historyBadge} badgeClass="badge-warning" />
-				<h2 class="text-4xl font-bold md:text-5xl">
-					{about.historyHeading}<GradientSpan
-						gradient="from-warning to-primary"
-						class="char-stagger">{about.historyGradientWord}</GradientSpan
+				<h2 class="group text-4xl font-bold md:text-5xl">
+					<a
+						href="#storia"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
 					>
+						<span>
+							{about.historyHeading}<GradientSpan
+								gradient="from-warning to-primary"
+								class="char-stagger">{about.historyGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-primary/40 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
 				</h2>
 			</div>
 
@@ -175,7 +307,7 @@ const cisfCardEntries = [
 									</div>
 									<div
 										class={[
-											'timeline-end timeline-box bg-base-100/60 w-full p-4 transition-all sm:p-6',
+											'timeline-end timeline-box bg-base-100/80 w-full p-4 transition-all sm:p-6',
 											item.current
 												? 'border-primary/30 shadow-primary/5 shadow-lg'
 												: 'hover:border-primary/20',
@@ -242,55 +374,6 @@ const cisfCardEntries = [
 						))
 					}
 				</ul>
-			</div>
-		</div>
-	</section>
-
-	<!-- Committee -->
-	<section class="reveal bg-base-100 py-24">
-		<div class="container mx-auto px-4 lg:px-8">
-			<div class="mb-16 text-center">
-				<SectionBadge icon={Users} label={about.committeeBadge} />
-				<h2 class="mb-4 text-4xl font-bold md:text-5xl">
-					{about.committeeHeading}<GradientSpan
-						gradient="from-primary to-secondary"
-						class="char-stagger">{about.committeeGradientWord}</GradientSpan
-					>
-				</h2>
-				<p class="text-base-content/60 mx-auto max-w-xl text-lg">
-					{about.committeeSubtitle}
-				</p>
-			</div>
-
-			<div
-				class="reveal-stagger mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
-			>
-				{
-					committeePeople.map((member) => (
-						<div class="card card-border border-primary/30 bg-base-200/60 card-interactive">
-							<div class="card-body items-center p-6 text-center">
-								<div class="from-primary/20 to-secondary/20 mb-3 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-linear-to-br">
-									{member.image ? (
-										<Image
-											src={member.image}
-											alt={`${member.name} ${about.photoAlt ?? 'foto'}`}
-											class="size-full object-cover"
-										/>
-									) : (
-										<span class="from-primary to-secondary bg-linear-to-r bg-clip-text text-2xl font-bold text-transparent">
-											{member.name
-												.split(' ')
-												.map((n) => n[0])
-												.join('')}
-										</span>
-									)}
-								</div>
-								<h3 class="text-base-content/90 font-bold">{member.name}</h3>
-								<p class="text-secondary text-sm">{member.role}</p>
-							</div>
-						</div>
-					))
-				}
 			</div>
 		</div>
 	</section>

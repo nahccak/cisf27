@@ -1,5 +1,11 @@
 {
-  "heroSubtitle": "Discover the history and mission of the Italian Conference of Physics Students",
+  "heroSubtitle": "Discover the vision behind CISF27, the Bologna Organising Committee, the AISF & IAPS network, and the history of past editions",
+  "jumpCisf": "What is CISF",
+  "jumpTheme": "The Theme",
+  "jumpBologna": "Bologna: Past, Present, Future",
+  "jumpCommittee": "Organising Committee",
+  "jumpAisf": "AISF & IAPS",
+  "jumpHistory": "Past Editions",
   "aisfBadge": "AISF",
   "aisfHeading": "Italian Association of",
   "aisfGradientWord": "Physics Students",
@@ -17,10 +23,10 @@
   "committeeBadge": "Committee",
   "committeeHeading": "The ",
   "committeeGradientWord": "Organising Committee",
-  "committeeSubtitle": "The people making CISF27 possible",
+  "committeeSubtitle": "The people behind the scenes making CISF27 happen in Bologna",
   "ctaHeading": "Have ",
   "ctaGradientWord": "Questions?",
-  "ctaText": "Do not hesitate to reach out for any information regarding CISF27",
+  "ctaText": "Do not hesitate to reach out for any information regarding CISF27!",
   "ctaButton": "Send us a Message",
   "cisfFeatures": {
     "seminari": {

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { Hash } from '@lucide/astro';
 import { getPartners, getPartnerCategories } from '../data/partners.ts';
 import type { Partner } from '../data/partners.ts';
 import GradientSpan from './GradientSpan.astro';
@@ -20,21 +21,35 @@ const displayCategories = partnerCategories.filter(
 );
 
 const hasPartners = displayCategories.filter((cat) => partners.some((p) => p.category === cat.id));
+
+const sectionIdMap: Record<string, string> = {
+	organizzatore: 'organizzatori',
+	patrocinio: 'patrocini',
+	contributo: 'contributi',
+	sostenibilita: 'sostenibilita',
+};
 ---
 
 {
 	hasPartners.map((cat) => {
 		const catPartners = partners.filter((p) => p.category === cat.id);
 		const CatIcon = cat.icon;
+		const sectionId = sectionIdMap[cat.id] ?? cat.id;
 		return (
-			<section class="reveal bg-base-200/50 py-16 sm:py-24">
+			<section id={sectionId} class="reveal bg-base-200/50 scroll-mt-20 py-16 sm:py-24">
 				<div class="container mx-auto px-4 lg:px-8">
 					<div class="mb-8 text-center sm:mb-12">
-						<h2 class="flex flex-col items-center justify-center gap-2 text-2xl font-bold text-balance sm:flex-row sm:gap-3 sm:text-3xl md:text-4xl">
-							{CatIcon && <CatIcon class="inline-block size-6 shrink-0" />}
-							<GradientSpan gradient={gradientMap.get(cat.color)} class="char-stagger">
-								{cat.title}
-							</GradientSpan>
+						<h2 class="group flex flex-col items-center justify-center gap-2 text-2xl font-bold text-balance sm:flex-row sm:gap-3 sm:text-3xl md:text-4xl">
+							<a
+								href={`#${sectionId}`}
+								class="inline-flex flex-wrap items-center justify-center gap-2.5 no-underline"
+							>
+								{CatIcon && <CatIcon class="inline-block size-6 shrink-0" />}
+								<GradientSpan gradient={gradientMap.get(cat.color)} class="char-stagger">
+									{cat.title}
+								</GradientSpan>
+								<Hash class="text-primary/40 size-5 opacity-0 transition-opacity group-hover:opacity-100" />
+							</a>
 						</h2>
 					</div>
 

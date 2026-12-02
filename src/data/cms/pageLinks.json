@@ -1,10 +1,10 @@
 {
   "home": { "name": "Home", "icon": "house", "href": "/" },
   "about": { "name": "Chi Siamo", "icon": "users", "href": "/chi-siamo" },
-  "program": { "name": "Programma", "icon": "calendar", "href": "/programma" },
-  "structures": { "name": "Strutture", "icon": "hotel", "href": "/strutture" },
   "sponsor": { "name": "Sponsor", "icon": "handshake", "href": "/sponsor" },
-  "tesi": { "name": "Tesi", "icon": "book-open", "href": "/tesi" },
+  "program": { "name": "Programma", "icon": "calendar", "href": "/programma" },
   "criteri": { "name": "Criteri", "icon": "shield", "href": "/criteri" },
+  "tesi": { "name": "Talk", "icon": "book-open", "href": "/tesi" },
+  "structures": { "name": "Sedi", "icon": "hotel", "href": "/strutture" },
   "contact": { "name": "Contatto", "icon": "mail", "href": "/contatto" }
 }

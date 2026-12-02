@@ -1,0 +1,43 @@
+---
+import { Hash, type Icon as LucideIcon } from '@lucide/astro';
+
+export interface QuickNavItem {
+	href: string;
+	label?: string;
+	icon?: typeof LucideIcon;
+}
+
+export interface Props {
+	items: QuickNavItem[];
+	class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+const validItems = items.filter((item) => item.label && item.href);
+---
+
+{
+	validItems.length > 0 && (
+		<nav
+			aria-label="Section navigation"
+			class:list={['flex flex-wrap items-center justify-center gap-2', className]}
+		>
+			{validItems.map((item) => {
+				const Icon = item.icon;
+				return (
+					<a
+						href={item.href}
+						class="btn btn-xs sm:btn-sm btn-ghost border-base-300/80 bg-base-100/85 text-base-content/80 hover:border-primary/40 hover:bg-primary/10 hover:text-primary h-auto min-h-8 gap-1.5 rounded-full border px-3 py-1.5 font-medium shadow-xs backdrop-blur-sm transition-all"
+					>
+						{Icon ? (
+							<Icon class="text-primary size-3.5 shrink-0" />
+						) : (
+							<Hash class="text-primary/70 size-3 shrink-0" />
+						)}
+						<span>{item.label}</span>
+					</a>
+				);
+			})}
+		</nav>
+	)
+}

@@ -1,13 +1,28 @@
 ---
-import { Download, Handshake, Heart, ArrowRight, ExternalLink } from '@lucide/astro';
+import {
+	Download,
+	Handshake,
+	Heart,
+	ArrowRight,
+	ExternalLink,
+	Shield,
+	Leaf,
+	Star,
+	Building2,
+	CircleCheck,
+	Hash,
+} from '@lucide/astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import SectionQuickNav from '../components/SectionQuickNav.astro';
 import CTASection from '../components/CTASection.astro';
 import PartnerGrid from '../components/PartnerGrid.astro';
 import SectionBadge from '../components/SectionBadge.astro';
 import GradientSpan from '../components/GradientSpan.astro';
-import { getCmsData, getLocale } from '../data/cms';
+import { getCmsData, getLocale, sponsor as baseSponsor } from '../data/cms';
 import { getPageLink } from '../data/pageLinks.ts';
+import { getPartnerCategories, getPartners } from '../data/partners.ts';
+import { resolveIcon } from '../utils/helpers.ts';
 
 const locale = getLocale(Astro);
 const { sponsor } = getCmsData(locale);
@@ -16,9 +31,9 @@ const sponsorLink = getPageLink('sponsor', locale);
 const contactLink = getPageLink('contact', locale);
 
 const rawDownloadUrl =
+	baseSponsor.downloadUrl ||
 	sponsor.downloadUrl ||
-	sponsor.downloadFile ||
-	'https://drive.google.com/file/d/1ImYv6E8Z18eyEF2xdC08fq-WMh1O_kTi/view?usp=sharing';
+	'https://drive.google.com/file/d/1tqVC2QiGexBU7hYTcbpCb-25yHwogM7P/view?usp=sharing';
 const isExternal = rawDownloadUrl.startsWith('http://') || rawDownloadUrl.startsWith('https://');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const downloadHref = isExternal
@@ -26,9 +41,74 @@ const downloadHref = isExternal
 	: rawDownloadUrl.startsWith(base)
 		? rawDownloadUrl
 		: `${base}${rawDownloadUrl.startsWith('/') ? '' : '/'}${rawDownloadUrl}`;
+
+const allPartners = getPartners(locale);
+const extraSponsorCategories = getPartnerCategories(locale).filter(
+	(cat) =>
+		!['organizzatore', 'patrocinio', 'contributo', 'sostenibilita'].includes(cat.id) &&
+		allPartners.some((p) => p.category === cat.id)
+);
+
+const quickNavItems = [
+	{ href: '#organizzatori', label: sponsor.jumpOrganizers, icon: Building2 },
+	{ href: '#patrocini', label: sponsor.jumpPatronage, icon: Shield },
+	{ href: '#contributi', label: sponsor.jumpContribution, icon: Heart },
+	...extraSponsorCategories.map((cat) => ({
+		href: `#${cat.id}`,
+		label: cat.title,
+		icon: cat.icon,
+	})),
+	{ href: '#sostenibilita', label: sponsor.jumpSustainability, icon: Leaf },
+	{ href: '#diventa-sponsor', label: sponsor.jumpTiers, icon: Star },
+	{ href: '#press-kit', label: sponsor.jumpPressKit, icon: Download },
+];
+
+const tierStyleMap: Record<
+	string,
+	{ border: string; badge: string; iconBg: string; iconColor: string }
+> = {
+	primary: {
+		border: 'border-primary/40',
+		badge: 'badge-primary badge-soft',
+		iconBg: 'from-primary/20 to-secondary/20',
+		iconColor: 'text-primary',
+	},
+	warning: {
+		border: 'border-warning/45',
+		badge: 'badge-warning badge-soft',
+		iconBg: 'from-warning/25 to-primary/15',
+		iconColor: 'text-warning',
+	},
+	info: {
+		border: 'border-info/35',
+		badge: 'badge-info badge-soft',
+		iconBg: 'from-info/20 to-primary/15',
+		iconColor: 'text-info',
+	},
+	accent: {
+		border: 'border-accent/35',
+		badge: 'badge-accent badge-soft',
+		iconBg: 'from-accent/20 to-warning/15',
+		iconColor: 'text-accent',
+	},
+	secondary: {
+		border: 'border-secondary/35',
+		badge: 'badge-secondary badge-soft',
+		iconBg: 'from-secondary/20 to-primary/15',
+		iconColor: 'text-secondary',
+	},
+	success: {
+		border: 'border-success/35',
+		badge: 'badge-success badge-soft',
+		iconBg: 'from-success/20 to-info/15',
+		iconColor: 'text-success',
+	},
+};
+
+const baseTiers = baseSponsor.tiers ?? [];
 ---
 
-<PageLayout title={sponsorLink.name}>
+<PageLayout title={sponsorLink.name} description={sponsor.heroSubtitle}>
 	<HeroSection
 		icon={Handshake}
 		label={sponsorLink.name}
@@ -37,12 +117,113 @@ const downloadHref = isExternal
 		headingClass="from-warning to-primary"
 		bgClass="from-warning/5 to-primary/5"
 		subtitle={sponsor.heroSubtitle}
-	/>
+	>
+		<SectionQuickNav items={quickNavItems} />
+	</HeroSection>
 
 	<PartnerGrid />
 
-	<!-- Download Press Kit -->
-	<section class="reveal bg-base-100 py-24">
+	<!-- Sponsorship Tiers & Packages (#diventa-sponsor) -->
+	<section id="diventa-sponsor" class="reveal bg-base-100 scroll-mt-20 py-20 lg:py-24">
+		<div class="container mx-auto px-4 lg:px-8">
+			<div class="mx-auto mb-14 max-w-3xl text-center">
+				<SectionBadge icon={Star} label={sponsor.tiersBadge} badgeClass="badge-warning" />
+				<h2 class="group mb-4 text-4xl font-bold md:text-5xl">
+					<a
+						href="#diventa-sponsor"
+						class="inline-flex flex-wrap items-center justify-center gap-2 no-underline"
+					>
+						<span>
+							{sponsor.tiersHeading}<GradientSpan
+								gradient="from-warning to-primary"
+								class="char-stagger">{sponsor.tiersGradientWord}</GradientSpan
+							>
+						</span>
+						<Hash
+							class="text-warning/50 size-6 opacity-0 transition-opacity group-hover:opacity-100"
+						/>
+					</a>
+				</h2>
+				<p class="text-base-content/60 text-lg leading-relaxed">
+					{sponsor.tiersSubtitle}
+				</p>
+			</div>
+
+			<div class="reveal-stagger mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{
+					(sponsor.tiers ?? []).map((tier, idx) => {
+						const baseTier = baseTiers[idx];
+						const colorKey = baseTier?.color ?? tier.color ?? 'primary';
+						const style = tierStyleMap[colorKey] ?? tierStyleMap.primary;
+						const TierIcon = resolveIcon(baseTier?.icon ?? tier.icon) ?? Star;
+						const benefitList = Array.isArray(tier.benefits)
+							? tier.benefits
+							: tier.benefits
+								? Object.values(tier.benefits)
+								: [];
+
+						return (
+							<article
+								class:list={[
+									'card card-border bg-base-200/50 card-interactive flex h-full flex-col',
+									style.border,
+								]}
+							>
+								<div class="card-body flex flex-1 flex-col p-6 sm:p-7">
+									<div class="mb-4 flex items-start justify-between gap-3">
+										<div
+											class:list={[
+												'flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br',
+												style.iconBg,
+											]}
+										>
+											<TierIcon class:list={['size-6', style.iconColor]} />
+										</div>
+										<span class:list={['badge badge-sm font-semibold', style.badge]}>
+											{tier.contribution}
+										</span>
+									</div>
+
+									<h3 class="text-base-content/90 mb-3 text-xl font-bold">{tier.name}</h3>
+
+									<ul class="border-base-300/60 mt-auto space-y-2.5 border-t pt-4 text-sm">
+										{benefitList.map((benefit) => (
+											<li class="text-base-content/60 flex items-start gap-2 leading-relaxed">
+												<CircleCheck class:list={['mt-0.5 size-4 shrink-0', style.iconColor]} />
+												<span>{benefit}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+							</article>
+						);
+					})
+				}
+			</div>
+
+			{
+				sponsor.tiersNote && (
+					<p class="text-base-content/55 mx-auto mt-8 max-w-2xl text-center text-xs sm:text-sm">
+						{sponsor.tiersNote}
+					</p>
+				)
+			}
+
+			<div class="mt-8 text-center">
+				<a
+					href={`${contactLink.href}?tipo=sponsor`}
+					class="btn btn-warning shadow-warning/25 hover:shadow-warning/40 card-interactive glow-hover inline-flex h-auto min-h-12 max-w-full items-center justify-center gap-2 px-5 py-3 text-center text-base leading-snug shadow-xl sm:px-8 sm:text-lg"
+				>
+					<Handshake class="size-5 shrink-0" />
+					<span>{sponsor.tiersActionBtn ?? sponsor.ctaButton}</span>
+					<ArrowRight class="size-4 shrink-0" />
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Download Press Kit (#press-kit) -->
+	<section id="press-kit" class="reveal bg-base-200/50 scroll-mt-20 py-20 lg:py-24">
 		<div class="container mx-auto px-4 lg:px-8">
 			<div class="mx-auto max-w-2xl">
 				<div
@@ -61,7 +242,7 @@ const downloadHref = isExternal
 						/>
 					</div>
 					<h2 class="mt-4 mb-4 text-3xl font-bold">
-						{sponsor.downloadHeading}
+						<a href="#press-kit" class="no-underline">{sponsor.downloadHeading}</a>
 					</h2>
 					<p class="text-base-content/60 mb-8 text-lg leading-relaxed">
 						{sponsor.downloadDescription}

@@ -1,47 +1,82 @@
 {
-  "heroHeading": "Tesi & Poster",
-  "heroSubtitle": "I lavori di ricerca presentati durante la CISF27",
-  "sectionBadge": "Thesis Presentations",
-  "sectionHeading": "Presentazioni delle Tesi",
-  "presentationDesc": "La call per la sottomissione di contributi NON è ancora aperta. I contenuti definitivi delle tesi e dei poster saranno annunciati dopo la chiusura delle iscrizioni...",
-  "posterBadge": "Sponsor Session",
-  "posterHeading": "Poster & Stand-Up Sponsor",
-  "posterDesc": "I vari sponsor avranno l'opportunità di presentarsi ai partecipanti durante i breakfast workshop e con stand e poster dedicati. Maggiori dettagli su programma, orari e aziende partecipanti saranno comunicati a breve (TBA).",
-  "posterStepsHeading": "Opportunità per Sponsor",
+  "heroBadge": "Talk & Sessioni",
+  "heroHeading": "Conferenze Pubbliche & Talk Studenti",
+  "heroSubtitle": "Lo spazio dove raccoglieremo i relatori, le descrizioni brevi, le foto e le risorse sia degli eventi divulgativi aperti alla cittadinanza sia delle Parallel Sessions degli studenti.",
+  "jumpPublic": "Conferenze Aperte al Pubblico",
+  "jumpStudents": "Talk & Parallel Studenti",
+  "jumpSponsor": "Breakfast Workshop & Partner",
+  "publicBadge": "Aperti alla Cittadinanza",
+  "publicHeading": "Eventi Pubblici & ",
+  "publicGradientWord": "Keynote",
+  "publicIntro": "CISF27 apre le porte alla città di Bologna e al territorio con due pomeriggi gratuiti di alta divulgazione scientifica, oltre alle sessioni plenarie e tematiche riservate agli iscritti. Qui saranno pubblicati nomi degli ospiti, abstract, foto e materiali.",
+  "publicEvents": [
+    {
+      "id": "pubblico-martedi",
+      "when": "Martedì 20 aprile · 18:00 – 20:00",
+      "where": "San Giovanni in Persiceto · Museo del Cielo e della Terra",
+      "title": "Pomeriggio Divulgativo — Storia e Orizzonti della Fisica",
+      "speaker": "Ospite in via di annuncio (TBA)",
+      "description": "Conferenza pomeridiana gratuita aperta a tutta la cittadinanza, organizzata in collaborazione con il Museo del Cielo e della Terra e AgenTer al termine della giornata dedicata alla storia della fisica e alle visite scientifiche.",
+      "status": "Ingresso gratuito · Dettagli e relatore a breve"
+    },
+    {
+      "id": "pubblico-giovedi",
+      "when": "Giovedì 22 aprile · 14:30 – 18:00",
+      "where": "Bologna · Area Territoriale di Ricerca del CNR",
+      "title": "Pomeriggio Aperto al Pubblico — Musica, Scienza e Futuro",
+      "speaker": "Ospite d'Onore & Conservatorio \"G.B. Martini\" (TBA)",
+      "description": "Un pomeriggio speciale aperto al pubblico bolognese con un momento musicale inaugurale curato in sinergia con il Conservatorio di Bologna, seguito dalla keynote lecture dell'ospite principale e dagli interventi dei Main Partner.",
+      "status": "Ingresso gratuito · Programma dettagliato e risorse post-evento qui"
+    }
+  ],
+  "sectionBadge": "Parallel Sessions · Mercoledì 21 Aprile",
+  "sectionHeading": "Talk e Presentazioni degli ",
+  "sectionGradientWord": "Studenti",
+  "presentationDesc": "Durante la mattinata di mercoledì 21 aprile presso il CNR, studentesse, studenti e dottorandi selezionati presenteranno ai colleghi i propri lavori di tesi triennale, magistrale o progetti di ricerca. Puoi proporre un tuo contributo direttamente nel modulo di candidatura a CISF27!",
+  "studentApplyBtn": "Candidati e Proponi un Talk",
+  "studentCriteriaBtn": "Leggi i Criteri di Selezione",
   "thesisTopics": [
     {
-      "title": "Titolo Tesi - Da Definire",
-      "author": "Relatore - Da Definire",
-      "affiliation": "Affiliazione - Da Definire",
-      "abstract": "Abstract in fase di definizione. I dettagli definitivi delle tesi presentate saranno comunicati prossimamente.",
+      "title": "Elenco dei Talk Studenti — In Pubblicazione dopo le Selezioni",
+      "author": "Partecipanti selezionati CISF27",
+      "affiliation": "Atenei italiani (Laurea Triennale, Magistrale e Dottorato)",
+      "abstract": "I titoli, gli autori, i brevi abstract e le slide/risorse delle presentazioni selezionate per le Parallel Sessions verranno pubblicati in questa sezione al termine della procedura di selezione e valutazione dei contributi.",
       "tags": [
-        "Da Definire"
+        "Parallel Sessions",
+        "Tesi & Ricerca",
+        "Slide & Risorse (TBA)"
       ]
     }
   ],
+  "posterBadge": "Spazio Partner & Enti",
+  "posterHeading": "Breakfast Workshop & ",
+  "posterGradientWord": "Incontro con i Partner",
+  "posterDesc": "Accanto alle sessioni scientifiche, enti di ricerca e aziende sostenitrici incontreranno direttamente i 170 partecipanti durante il Breakfast Workshop di mercoledì 21 aprile e nella Sessione Plenaria sul Lavoro di venerdì 23 aprile.",
+  "posterStepsHeading": "Come Partecipano Enti e Aziende",
+  "posterCTA": "Scopri le Formule di Sponsorship",
   "posterInfo": [
     {
-      "text": "Presentazioni durante i breakfast workshop"
+      "text": "Tavoli dedicati e stand interattivi durante il Breakfast Workshop al CNR"
     },
     {
-      "text": "Stand e sessioni interattive con gli studenti"
+      "text": "Interventi e testimonianze di carriera nella Plenaria Tema Lavoro"
     },
     {
-      "text": "Dettagli e scaletta: TBA (To Be Announced)"
+      "text": "Condivisione di opportunità di tesi, dottorato, stage e posizioni aperte"
     }
   ],
   "posterSteps": [
     {
       "step": 1,
-      "text": "Presentazione dell'azienda al pubblico"
+      "text": "Presentazione diretta delle attività di ricerca e R&D"
     },
     {
       "step": 2,
-      "text": "Incontro diretto con oltre 170 studenti di fisica"
+      "text": "Dialogo informale con 170 talenti STEM da tutta Italia"
     },
     {
       "step": 3,
-      "text": "Workshop e networking dedicato"
+      "text": "Pubblicazione di materiali informativi e clip di orientamento"
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "id": "difa",
+  "label": "DIFA — Aula Magna (Dipartimento di Fisica e Astronomia \"Augusto Righi\")",
+  "category": "universita",
+  "address": "Via Irnerio, 46 – 40126 Bologna (BO)",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dipartimento+di+Fisica+e+Astronomia+Augusto+Righi+Via+Irnerio+46+Bologna",
+  "description": "Sede storica del Dipartimento di Fisica e Astronomia dell'Alma Mater Studiorum – Università di Bologna nel cuore della zona universitaria. L'Aula Magna ospiterà l'intera giornata inaugurale di lunedì 19 aprile (accoglienza pomeridiana, Cerimonia di Apertura, Coffee Break e Sessione Plenaria sulla storia della fisica a Bologna), mentre i plessi del Dipartimento accoglieranno anche gruppi durante le visite ai laboratori di martedì 20 aprile.",
+  "distance": "~15–20 min a piedi da Bologna Centrale / 25 min da Combo",
+  "capacity": "~300 posti (Aula Magna)",
+  "rooms": "Lunedì 19 aprile (Apertura) e Martedì 20 (Lab)",
+  "price": "Riservato ai partecipanti registrati",
+  "features": [
+    "Cerimonia di Apertura",
+    "Sessione Plenaria Inaugurale",
+    "Zona Universitaria (Via Irnerio)",
+    "Collezione Storica di Fisica",
+    "Comodo da Bologna Centrale"
+  ],
+  "image": "../assets/images/structures/viairnerio.jpeg"
+}

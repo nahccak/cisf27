@@ -1,4 +1,10 @@
 {
+  "jumpInfo": "Quick Info",
+  "jumpAbout": "What is CISF",
+  "jumpProgram": "Programme",
+  "jumpRegister": "Registration",
+  "jumpSustainability": "#Plastic-freER",
+  "jumpPatronage": "Patronage",
   "aboutBadge": "What is CISF?",
   "aboutHeading": "The Italian Conference",
   "aboutGradientWord": "of Physics Students",
@@ -15,6 +21,12 @@
   "pricingSubtitle": "Choose the participation package that best fits your needs",
   "registerButton": "Register for CISF27!",
   "registrationNote": "In the application form you may also select the 'Flexible' option (€120 or €70). The conference is held in Italian for participants aged 18+; AISF membership is required (and may be completed upon acceptance).",
+  "sustainabilityBadge": "Sustainable Event",
+  "sustainabilityHeading": "Concrete Action with ",
+  "sustainabilityGradientWord": "#Plastic-freER",
+  "sustainabilityText": "CISF27 officially adheres to the Emilia-Romagna Region's #Plastic-freER strategy: we are committed to eliminating single-use plastic throughout all five days of the conference by prioritising refillable bottles, water dispensers, reusable or compostable tableware, and sustainable welcome kits.",
+  "sustainabilityEthicsBtn": "Our Code of Ethics",
+  "sustainabilityRegionBtn": "#Plastic-freER Strategy",
   "ctaHeading": "We look forward to seeing you in ",
   "ctaGradientWord": "Bologna!",
   "ctaText": "Join us for an unforgettable week of science, culture, and friendship.",
@@ -29,6 +41,6 @@
   "infoWhenText": "19–23 April 2027",
   "infoTitleDove": "Where",
   "infoWhere": "Where?",
-  "infoWhereText": "National Research Council - Bologna Research Area\nVia Piero Gobetti, 101 - 40129 Bologna",
+  "infoWhereText": "CNR Bologna Research Area, DIFA Aula Magna (Unibo), and Museum of Sky and Earth (San Giovanni in Persiceto)",
   "editionSuffix": " Edition · "
 }

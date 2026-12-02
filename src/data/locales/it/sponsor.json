@@ -1,10 +1,81 @@
 {
-  "heroHeading": "Sponsor & Partners",
-  "heroSubtitle": "Grazie a chi sostiene la CISF27 e la comunità degli studenti di fisica!",
+  "heroHeading": "Patrocini, Sponsor & Partner",
+  "heroSubtitle": "Le istituzioni, gli enti di ricerca e le aziende che rendono possibile CISF27 e sostengono 170 giovani talenti di fisica da tutta Italia",
+  "jumpOrganizers": "Organizzato da",
+  "jumpPatronage": "Patrocini",
+  "jumpContribution": "Con il Contributo di",
+  "jumpSustainability": "Nel Rispetto di",
+  "jumpTiers": "Fasce di Sponsorship",
+  "jumpPressKit": "Press Kit",
+  "tiersBadge": "Opportunità per Aziende ed Enti",
+  "tiersHeading": "Formule di ",
+  "tiersGradientWord": "Sponsorship",
+  "tiersSubtitle": "Sei modalità flessibili per incontrare oltre 170 studentə e dottorandə in fisica da 21 atenei italiani durante 5 giorni a Bologna.",
+  "tiersNote": "Tutte le formule sono modulabili sulle esigenze del partner. I loghi degli sponsor aziendali ed enti sostenitori vengono pubblicati progressivamente alla perfezione degli accordi.",
+  "tiersActionBtn": "Richiedi una Proposta Dedicata",
+  "tiers": {
+    "0": {
+      "name": "Main Sponsor",
+      "contribution": "Da €10.000",
+      "benefits": {
+        "0": "Intervento dedicato nel pomeriggio aperto al pubblico e/o nella Plenaria Tema Lavoro",
+        "1": "Stand espositivo di primo piano al Breakfast Workshop e durante i break delle plenarie",
+        "2": "Logo in massima evidenza su sito, locandine, roll-up e materiali ufficiali",
+        "3": "Pubblicazione di short/clip di testimonianza aziendale su sito, social e in plenaria"
+      }
+    },
+    "1": {
+      "name": "Gold Sponsor",
+      "contribution": "€5.000 – €10.000",
+      "benefits": {
+        "0": "Spazio stand durante il Breakfast Workshop al CNR e nei break delle plenarie",
+        "1": "Menzioni dedicate sui canali social e nelle cerimonie ufficiali",
+        "2": "Logo in evidenza su locandine, programma di sala e sito web",
+        "3": "Pubblicazione di short/clip di testimonianza dei propri professionisti"
+      }
+    },
+    "2": {
+      "name": "Silver Sponsor",
+      "contribution": "€1.000 – €5.000",
+      "benefits": {
+        "0": "Postazione dedicata durante il Breakfast Workshop per incontrare i 170 partecipanti",
+        "1": "Inserimento di gadget e materiale informativo nel Welcome Kit",
+        "2": "Logo sul sito ufficiale e sul materiale pubblicitario dell'evento",
+        "3": "Possibilità di diffusione di clip di testimonianza prima della Plenaria Lavoro"
+      }
+    },
+    "3": {
+      "name": "Bronze Sponsor",
+      "contribution": "€200 – €1.000",
+      "benefits": {
+        "0": "Distribuzione di gadget e brochure nei Welcome Kit consegnati a tuttə lə iscrittə",
+        "1": "Presenza del logo sul sito web e sui materiali ufficiali della Conferenza",
+        "2": "Ringraziamento istituzionale e menzione sui canali dell'evento"
+      }
+    },
+    "4": {
+      "name": "Sponsor Tecnico & Convenzioni",
+      "contribution": "Fornitura / Servizi",
+      "benefits": {
+        "0": "Fornitura di prodotti Food & Beverage, catering, gadget sostenibili, software o licenze",
+        "1": "Convenzioni dedicate per bar, ristoranti e attività del territorio bolognese",
+        "2": "Product placement, logo su sito e inserimento nella guida ufficiale per i partecipanti"
+      }
+    },
+    "5": {
+      "name": "Collaborazione Scientifica",
+      "contribution": "Spazi / Relatori",
+      "benefits": {
+        "0": "Supporto attivo con aule, visite ai laboratori, relatori o risorse organizzative",
+        "1": "Coinvolgimento diretto nelle sessioni tematiche e divulgative di CISF27",
+        "2": "Riconoscimento ufficiale nei materiali istituzionali della conferenza"
+      }
+    }
+  },
   "ctaHeading": "Diventa ",
   "ctaGradientWord": "Sponsor",
-  "ctaSupport": "Supporta la comunità degli studenti di fisica e ottieni visibilità con oltre 170 studenti da tutta Italia.",
-  "ctaDossier": "Contattaci per ricevere informazioni ulteriori sulle opzioni di sponsorizzazione e prenotare una riunione con dei membri del comitato organizzatore.",
+  "ctaSupport": "Supporta la comunità degli studenti di fisica e ottieni visibilità con oltre 170 studentə da tutta Italia.",
+  "ctaDossier": "Contattaci per ricevere informazioni ulteriori sulle opzioni di sponsorizzazione e prenotare una riunione con dei membri del Comitato Organizzatore.",
   "ctaButton": "Sponsorizza CISF27",
   "ctaContact": "Contattaci",
   "downloadBadge": "Press Kit",
