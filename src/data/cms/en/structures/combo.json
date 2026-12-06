@@ -1,0 +1,31 @@
+{
+  "id": "combo",
+  "label": "Combo Bologna",
+  "category": "alloggi",
+  "address": "Via de’ Carracci, 69/14 – 40129 Bologna",
+  "mapUrl": "https://maps.app.goo.gl/pySu5SGHEAxJXuwi7",
+  "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13603.605889936942!2d11.335373!3d44.511085!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477fd37d77b4f5df%3A0x9ec86af8b0b45518!2sCombo%2C%20Bologna!5e1!3m2!1sit!2sit!4v1790287966363!5m2!1sit!2sit",
+  "description": "Accommodation venue for conference attendees",
+  "distance": "900 m walk from Central Station (High-Speed Terminal)",
+  "capacity": "150 guests",
+  "rooms": "Quadruple (18), Triple (10), and Twin (24)",
+  "price": "Included in the registration fee!",
+  "phone": "+39 0510397900",
+  "whatsapp": "+39 3314015159",
+  "email": "hello.bologna@thisiscombo.com",
+  "features": [
+    "Wi-Fi",
+    "Luggage storage",
+    "Shared kitchen",
+    "Laundry",
+    "Private bathrooms",
+    "Gym",
+    "24/7 Reception",
+    "Buffet breakfast",
+    "Towel set",
+    "Air conditioning",
+    "Garden",
+    "Bar"
+  ],
+  "image": "../assets/images/structures/combo.jpg"
+}

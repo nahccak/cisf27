@@ -12,13 +12,17 @@ export interface LanguageInfo {
 export const defaultLocale = 'it';
 
 // Auto-discover language folders dynamically from CMS files
-const cmsModules = import.meta.glob('../data/cms/*/*.json', { eager: true });
+const cmsModules = import.meta.glob(
+	['../data/cms/*/*.json', '!../data/cms/colors/*.json', '!../data/cms/icons/*.json'],
+	{ eager: true }
+);
 const discoveredCodes = new Set<string>();
 
 for (const path of Object.keys(cmsModules)) {
 	const match = path.match(/\/data\/cms\/([^/]+)\/([^/]+)\.json$/);
 	if (match) {
 		const folder = match[1];
+		if (folder === 'colors' || folder === 'icons') continue;
 		// A valid translation folder has conference.json and home.json
 		if (
 			path.endsWith(`/${folder}/conference.json`) &&

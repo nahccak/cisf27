@@ -2,12 +2,26 @@ settings:
   commit:
     identity: user
 
+i18n:
+  default: it
+  locales:
+    - code: it
+      label: Italiano
+    - code: en
+      label: English
+
 content:
   - name: conference
     label: Conferenza
     type: file
     path: src/data/cms/conference.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: title
         type: string
@@ -45,6 +59,12 @@ content:
     type: file
     path: src/data/cms/home.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: jumpInfo
         type: string
@@ -184,6 +204,12 @@ content:
     type: file
     path: src/data/cms/about.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: heroSubtitle
         type: string
@@ -398,10 +424,18 @@ content:
     path: src/data/cms/people-roles
     format: json
     filename: '{id}.json'
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: custom
+        after: src/data/cms
+        default: explicit
     fields:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Etichetta
@@ -442,6 +476,12 @@ content:
     type: file
     path: src/data/cms/stats.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: conferenceStats
         type: object
@@ -451,6 +491,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: number
             type: string
             label: Numero
@@ -465,6 +506,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: number
             type: string
             label: Numero
@@ -487,6 +529,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: number
             type: string
             label: Numero
@@ -506,6 +549,12 @@ content:
     type: file
     path: src/data/cms/program.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: heroHeading
         type: string
@@ -545,6 +594,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: name
             type: string
             label: Nome Percorso
@@ -584,6 +634,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: when
             type: string
             label: Quando
@@ -611,6 +662,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: day
             type: string
             label: Giorno
@@ -644,6 +696,12 @@ content:
     type: file
     path: src/data/cms/structures.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: heroHeading
         type: string
@@ -751,10 +809,18 @@ content:
     path: src/data/cms/structures
     format: json
     filename: '{id}.json'
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: custom
+        after: src/data/cms
+        default: explicit
     fields:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Nome
@@ -855,10 +921,18 @@ content:
     path: src/data/cms/partner-categories
     format: json
     filename: '{id}.json'
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: custom
+        after: src/data/cms
+        default: explicit
     fields:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Etichetta
@@ -885,10 +959,18 @@ content:
     path: src/data/cms/structure-categories
     format: json
     filename: '{id}.json'
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: custom
+        after: src/data/cms
+        default: explicit
     fields:
       - name: id
         type: string
         label: ID
+        description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
       - name: label
         type: string
         label: Etichetta
@@ -914,6 +996,12 @@ content:
     type: file
     path: src/data/cms/thesis.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: heroBadge
         type: string
@@ -953,6 +1041,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: when
             type: string
             label: Quando
@@ -1053,6 +1142,12 @@ content:
     type: file
     path: src/data/cms/contacts.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: form
         type: object
@@ -1144,6 +1239,12 @@ content:
     type: file
     path: src/data/cms/partners.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: organizzatore
         type: object
@@ -1237,6 +1338,12 @@ content:
     type: file
     path: src/data/cms/pageLinks.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: home
         type: object
@@ -1388,6 +1495,12 @@ content:
     type: file
     path: src/data/cms/nav.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: more
         type: string
@@ -1427,6 +1540,12 @@ content:
     type: file
     path: src/data/cms/sponsor.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: heroHeading
         type: string
@@ -1478,6 +1597,7 @@ content:
           - name: id
             type: string
             label: ID
+            description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
           - name: name
             type: string
             label: Nome Fascia
@@ -1541,6 +1661,12 @@ content:
     type: file
     path: src/data/cms/iaps.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: badge
         type: string
@@ -1563,6 +1689,12 @@ content:
     type: file
     path: src/data/cms/bologna.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: badge
         type: string
@@ -1601,6 +1733,12 @@ content:
     type: file
     path: src/data/cms/theme.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: badge
         type: string
@@ -1636,6 +1774,12 @@ content:
     path: src/data/cms/pricing.json
     format: json
     list: true
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: plan
         type: string
@@ -1653,6 +1797,12 @@ content:
     type: file
     path: src/data/cms/footer.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: rights
         type: string
@@ -1678,6 +1828,12 @@ content:
     type: file
     path: src/data/cms/error.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: error404Message
         type: string
@@ -1700,6 +1856,12 @@ content:
     type: file
     path: src/data/cms/criteria.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: pageTitle
         type: string
@@ -1782,6 +1944,7 @@ content:
               - name: id
                 type: string
                 label: ID
+                description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
               - name: statValue
                 type: string
                 label: Valore
@@ -2103,6 +2266,7 @@ content:
               - name: id
                 type: string
                 label: ID
+                description: Identificativo tecnico — non tradurre (lasciare identico all'italiano)
               - name: icon
                 type: reference
                 label: Icona
@@ -2183,6 +2347,12 @@ content:
     type: file
     path: src/data/cms/registration.json
     format: json
+    i18n:
+      scheme: files
+      path:
+        type: folder
+        position: parent
+        default: explicit
     fields:
       - name: pageTitle
         type: string

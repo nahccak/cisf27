@@ -1,0 +1,76 @@
+{
+  "conferenceStats": [
+    {
+      "id": "studenti",
+      "number": "170",
+      "label": "Students"
+    },
+    {
+      "id": "ospiti",
+      "number": "26",
+      "label": "Guests"
+    },
+    {
+      "id": "edizione",
+      "number": "XI",
+      "label": "Edition"
+    },
+    {
+      "id": "giorni",
+      "number": "5",
+      "label": "Days"
+    }
+  ],
+  "aisfStats": [
+    {
+      "id": "membri",
+      "number": "1000+",
+      "label": "Members",
+      "icon": "users"
+    },
+    {
+      "id": "comitati_locali",
+      "number": "21",
+      "label": "Local Committees",
+      "icon": "map"
+    },
+    {
+      "id": "iaps",
+      "number": "1",
+      "label": "IAPS",
+      "icon": "globe"
+    },
+    {
+      "id": "passione",
+      "number": "∞",
+      "label": "Passion",
+      "icon": "heart"
+    }
+  ],
+  "iapsStats": [
+    {
+      "id": "comitati_nazionali",
+      "number": "34",
+      "label": "Territorial Committees",
+      "icon": "map"
+    },
+    {
+      "id": "comitati_locali_iaps",
+      "number": "14",
+      "label": "Local Committees",
+      "icon": "map"
+    },
+    {
+      "id": "paesi",
+      "number": "50+",
+      "label": "Countries",
+      "icon": "globe"
+    },
+    {
+      "id": "studenti_iaps",
+      "number": "90000+",
+      "label": "Students",
+      "icon": "users"
+    }
+  ]
+}

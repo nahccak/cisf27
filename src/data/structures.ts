@@ -1,13 +1,7 @@
 import { resolveIcon } from '../utils/helpers';
-import {
-	structureGlob,
-	localizedStructureGlob,
-	structureCategoryGlob,
-	localizedStructureCategoryGlob,
-	deepMerge,
-} from './cms';
+import { structureGlob, structureCategoryGlob, deepMerge } from './cms';
 
-export type Structure = (typeof structureGlob)[number]['default'];
+export type Structure = (typeof structureGlob)[string]['default'];
 
 export interface StructureCategory {
 	id: string;
@@ -25,6 +19,7 @@ const STRUCTURE_CATEGORY_ORDER: Record<string, number> = {
 
 export function getStructureCategories(locale?: string): StructureCategory[] {
 	return Object.entries(structureCategoryGlob)
+		.filter(([path]) => path.startsWith('./it/structure-categories/'))
 		.map(([path, mod]) => {
 			const base = mod.default;
 			const id = base.id ?? '';
@@ -37,11 +32,11 @@ export function getStructureCategories(locale?: string): StructureCategory[] {
 				};
 			}
 			const filename = path.split('/').pop();
-			const localizedKey = `../locales/${locale}/structure-categories/${filename}`;
-			const localizedMod = localizedStructureCategoryGlob[localizedKey]?.default;
+			const localizedKey = `./${locale}/structure-categories/${filename}`;
+			const localizedMod = structureCategoryGlob[localizedKey]?.default;
 			return {
 				id,
-				title: localizedMod?.label ?? base.label ?? id,
+				title: localizedMod?.label || base.label || id,
 				icon: resolveIcon(base.icon),
 				color: base.color ?? 'primary',
 			};
@@ -52,22 +47,23 @@ export function getStructureCategories(locale?: string): StructureCategory[] {
 }
 
 export function getStructures(locale?: string): Structure[] {
-	return Object.entries(structureGlob).map(([path, mod]) => {
-		const base = mod.default;
-		if (!locale || locale === 'it') {
-			return base;
-		}
+	return Object.entries(structureGlob)
+		.filter(([path]) => path.startsWith('./it/structures/'))
+		.map(([path, mod]) => {
+			const base = mod.default;
+			if (!locale || locale === 'it') {
+				return base;
+			}
 
-		// Look for localized file: e.g. ./en/structures/combo.json
-		const filename = path.split('/').pop();
-		const localizedKey = `../locales/${locale}/structures/${filename}`;
-		const localizedMod = localizedStructureGlob[localizedKey]?.default;
-		if (!localizedMod) {
-			return base;
-		}
+			const filename = path.split('/').pop();
+			const localizedKey = `./${locale}/structures/${filename}`;
+			const localizedMod = structureGlob[localizedKey]?.default;
+			if (!localizedMod) {
+				return base;
+			}
 
-		return deepMerge(base, localizedMod);
-	});
+			return deepMerge(base, localizedMod);
+		});
 }
 
 export function getStructureById(id: string, locale?: string): Structure | undefined {

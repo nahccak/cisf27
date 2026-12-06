@@ -1,0 +1,111 @@
+{
+  "organizzatore": {
+    "aisf": {
+      "name": "Associazione Italiana Studenti di Fisica",
+      "shortName": "AISF",
+      "description": "The Italian Association of Physics Students is a non-profit cultural organisation founded in 2014 with the goal of creating a national network among physics students and promoting science, especially physics. It brings together over 1,000 members across 21 Local Committees in leading Italian universities.",
+      "category": "organizzatore",
+      "image": "../assets/images/partners/aisf.png",
+      "link": "https://ai-sf.it"
+    },
+    "aisfBolo": {
+      "name": "Associazione Italiana Studenti di Fisica - Bologna",
+      "shortName": "AISF Bologna",
+      "category": "organizzatore",
+      "image": "../assets/images/partners/aisf-bolo.png",
+      "link": "https://ai-sf.it/bo"
+    }
+  },
+  "partners": [
+    {
+      "name": "Dipartimento di Fisica ed Astronomia \"Augusto Righi\" - Università di Bologna",
+      "shortName": "DIFA",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/unibo.png",
+      "link": "https://fisica-astronomia.unibo.it/it/index.html"
+    },
+    {
+      "name": "Regione Emilia-Romagna",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/press-kit-cisf27-aziende.png",
+      "link": "https://www.regione.emilia-romagna.it"
+    },
+    {
+      "name": "Città metropolitana di Bologna",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/cittametrobo.png",
+      "link": "https://www.cittametropolitana.bo.it/portale/"
+    },
+    {
+      "name": "Comune di Bologna - Quartiere Navile",
+      "shortName": "Comune di Bologna",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/42-quartiere-navile-bn-rgb-1.png",
+      "link": "https://quartieri.comune.bologna.it/quartieri/navile"
+    },
+    {
+      "name": "Camera di Commercio di Bologna",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/camcom.jpg",
+      "link": "https://www.bo.camcom.gov.it"
+    },
+    {
+      "name": "CNR - Area territoriale di Ricerca di Bologna",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/logocnrboaffiancato.png",
+      "link": "https://www.bo.cnr.it"
+    },
+    {
+      "name": "INFN - Istituto Nazionale di Fisica Nucleare",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/2logoinfnconnomeesteso.png",
+      "link": "https://www.infn.it"
+    },
+    {
+      "name": "INGV - Istituto Nazionale di Geofisica e Vulcanologia",
+      "shortName": "INGV",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/ingvlogoprimario.png",
+      "link": "https://www.ingv.it"
+    },
+    {
+      "name": "CINECA",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/logo-cineca.png",
+      "link": "https://www.cineca.it/it"
+    },
+    {
+      "name": "Museo del Cielo e della Terra",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/museocieloterra.png",
+      "link": "https://museocieloeterra.org"
+    },
+    {
+      "name": "AgenTer - Agenzia Territoriale per la Sostenibilità Alimentare, Agro-Ambientale ed Energetica",
+      "shortName": "AgenTer",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/logo-agenter-nuovovettoriale.svg",
+      "link": "https://www.agenter.it"
+    },
+    {
+      "name": "Conservatorio di Bologna \"Giovan Battista Martini\"",
+      "category": "patrocinio",
+      "image": "../assets/images/partners/logo-consbo.png",
+      "link": "https://consbo.it"
+    },
+    {
+      "name": "ENEA - Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile",
+      "shortName": "ENEA",
+      "category": "contributo",
+      "image": "../assets/images/partners/enea-contributo-logo.png",
+      "link": "https://www.enea.it/it/"
+    },
+    {
+      "name": "#Plastic-freER - Regione Emilia-Romagna",
+      "shortName": "#Plastic-freER",
+      "category": "sostenibilita",
+      "image": "../assets/images/partners/plasticfreeemiliaromagna.png",
+      "link": "https://ambiente.regione.emilia-romagna.it/it/rifiuti/rifiuti/economia-circolare/strategia-plasticfreer-1"
+    }
+  ]
+}

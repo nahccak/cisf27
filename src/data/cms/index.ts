@@ -1,87 +1,149 @@
 import type { CmsData } from '../../types/cms';
 
 // Base types defining the content schema
-import type conferenceBase from './conference.json';
-import type homeBase from './home.json';
-import type aboutBase from './about.json';
-import type structuresBase from './structures.json';
-import type programBase from './program.json';
-import type pricingBase from './pricing.json';
-import type contactsBase from './contacts.json';
-import type errorBase from './error.json';
-import type sponsorBase from './sponsor.json';
-import type themeBase from './theme.json';
-import type bolognaBase from './bologna.json';
-import type thesisBase from './thesis.json';
+import type conferenceBase from './it/conference.json';
+import type homeBase from './it/home.json';
+import type aboutBase from './it/about.json';
+import type structuresBase from './it/structures.json';
+import type programBase from './it/program.json';
+import type pricingBase from './it/pricing.json';
+import type contactsBase from './it/contacts.json';
+import type errorBase from './it/error.json';
+import type sponsorBase from './it/sponsor.json';
+import type themeBase from './it/theme.json';
+import type bolognaBase from './it/bologna.json';
+import type thesisBase from './it/thesis.json';
 import type historyBase from './history.json';
-import type iapsBase from './iaps.json';
-import type footerBase from './footer.json';
-import type navBase from './nav.json';
-import type partnersBase from './partners.json';
+import type iapsBase from './it/iaps.json';
+import type footerBase from './it/footer.json';
+import type navBase from './it/nav.json';
+import type partnersBase from './it/partners.json';
 import type peopleBase from './people.json';
-import type pageLinksBase from './pageLinks.json';
-import type statsBase from './stats.json';
-import type criteriaBase from './criteria.json';
-import type registrationBase from './registration.json';
+import type pageLinksBase from './it/pageLinks.json';
+import type statsBase from './it/stats.json';
+import type criteriaBase from './it/criteria.json';
+import type registrationBase from './it/registration.json';
 
-// Eagerly import base CMS json files (Italian source of truth)
-const baseModules = import.meta.glob<Record<string, unknown>>('./*.json', {
+// Canonical single-language CMS catalogs (shared across all locales)
+const canonicalModules = import.meta.glob<Record<string, unknown>>('./*.json', {
 	eager: true,
 	import: 'default',
 });
 
-// Eagerly import localized overrides from src/data/locales/
-const localizedModules = import.meta.glob<Record<string, unknown>>('../locales/*/*.json', {
-	eager: true,
-	import: 'default',
-});
+// Localized CMS catalogs organized per locale folder (src/data/cms/<locale>/*.json)
+const localizedModules = import.meta.glob<Record<string, unknown>>(
+	['./*/*.json', '!./colors/*.json', '!./icons/*.json'],
+	{
+		eager: true,
+		import: 'default',
+	}
+);
+
+const TECHNICAL_FALLBACK_KEYS = new Set([
+	'id',
+	'icon',
+	'sponsorIcon',
+	'registerIcon',
+	'color',
+	'image',
+	'logo',
+	'href',
+	'link',
+	'mapUrl',
+	'mapEmbedUrl',
+	'embedSrc',
+	'mapLink',
+	'downloadUrl',
+	'category',
+	'structureId',
+	'role',
+]);
 
 export function deepMerge<T>(base: T, override: unknown): T {
 	if (!override) return base;
 	if (typeof base !== 'object' || base === null) return (override ?? base) as T;
 	if (Array.isArray(base)) {
-		if (override && typeof override === 'object') {
-			return base.map((baseItem, idx) => {
-				const overItem = Array.isArray(override)
-					? (override as unknown[])[idx]
-					: ((override as Record<string, unknown>)[idx] ??
-						(override as Record<string, unknown>)[String(idx)]);
-				if (overItem === undefined) return baseItem;
-				if (
-					typeof baseItem === 'object' &&
-					baseItem !== null &&
-					typeof overItem === 'object' &&
-					overItem !== null &&
-					!Array.isArray(overItem)
-				) {
-					return deepMerge(baseItem, overItem as Partial<typeof baseItem>);
-				}
-				return overItem as typeof baseItem;
-			}) as unknown as T;
+		if (!Array.isArray(override) || override.length === 0) return base;
+		const hasObjectItems =
+			base.some((item) => typeof item === 'object' && item !== null && !Array.isArray(item)) ||
+			override.some((item) => typeof item === 'object' && item !== null && !Array.isArray(item));
+		if (!hasObjectItems) {
+			return override as unknown as T;
 		}
-		return base;
+		const baseIds = new Set<string>();
+		for (const item of base) {
+			if (item && typeof item === 'object' && !Array.isArray(item)) {
+				const id = (item as Record<string, unknown>).id;
+				if (typeof id === 'string' && id) baseIds.add(id);
+			}
+		}
+		const overrideById = new Map<string, { item: Record<string, unknown>; index: number }>();
+		const matchedOverrideIndices = new Set<number>();
+		override.forEach((item, idx) => {
+			if (item && typeof item === 'object' && !Array.isArray(item)) {
+				const id = (item as Record<string, unknown>).id;
+				if (typeof id === 'string' && id && !overrideById.has(id)) {
+					overrideById.set(id, { item: item as Record<string, unknown>, index: idx });
+					if (baseIds.has(id)) {
+						matchedOverrideIndices.add(idx);
+					}
+				}
+			}
+		});
+		const merged = base.map((baseItem, idx) => {
+			if (baseItem && typeof baseItem === 'object' && !Array.isArray(baseItem)) {
+				const baseId = (baseItem as Record<string, unknown>).id;
+				const byId = typeof baseId === 'string' && baseId ? overrideById.get(baseId) : undefined;
+				if (byId) {
+					return deepMerge(baseItem, byId.item);
+				}
+			}
+			const overAtIdx = override[idx];
+			if (overAtIdx === undefined || matchedOverrideIndices.has(idx)) {
+				return baseItem;
+			}
+			matchedOverrideIndices.add(idx);
+			if (
+				baseItem &&
+				typeof baseItem === 'object' &&
+				!Array.isArray(baseItem) &&
+				overAtIdx &&
+				typeof overAtIdx === 'object' &&
+				!Array.isArray(overAtIdx)
+			) {
+				return deepMerge(baseItem, overAtIdx);
+			}
+			return overAtIdx;
+		});
+		const extras = override.filter((_, idx) => !matchedOverrideIndices.has(idx));
+		return [...merged, ...extras] as unknown as T;
 	}
 	const result = { ...base } as Record<string, unknown>;
 	for (const [key, val] of Object.entries(override as Record<string, unknown>)) {
-		if (val !== undefined && val !== null) {
-			if (typeof val === 'object' && typeof result[key] === 'object' && result[key] !== null) {
+		if (val === undefined || val === null) continue;
+		if (key === 'id' && typeof result.id === 'string' && result.id !== '') continue;
+		if (val === '' && TECHNICAL_FALLBACK_KEYS.has(key)) continue;
+		if (typeof result[key] === 'object' && result[key] !== null) {
+			if (typeof val === 'object' && Array.isArray(val) === Array.isArray(result[key])) {
 				result[key] = deepMerge(result[key], val);
-			} else {
-				result[key] = val;
 			}
+			continue;
 		}
+		result[key] = val;
 	}
 	return result as T;
 }
 
 /**
- * Retrieves a single catalog for a given locale, falling back to base Italian CMS
+ * Retrieves a single catalog for a given locale, falling back to canonical or Italian CMS
  */
 export function getCatalog(name: string, locale: string = 'it'): unknown {
-	const base = baseModules[`./${name}.json`];
+	const canonical = canonicalModules[`./${name}.json`];
+	if (canonical) return canonical;
+	const base = localizedModules[`./it/${name}.json`];
 	if (!base) return {};
 	if (locale === 'it' || !locale) return base;
-	const override = localizedModules[`../locales/${locale}/${name}.json`];
+	const override = localizedModules[`./${locale}/${name}.json`];
 	if (!override) return base;
 	return deepMerge(base, override);
 }
@@ -179,25 +241,13 @@ export const registrationData = base.registrationData;
 
 export const partnerCategoryGlob = import.meta.glob<{
 	default: { id?: string; label?: string; icon?: string; color?: string };
-}>('./partner-categories/*.json', {
-	eager: true,
-});
-
-export const localizedPartnerCategoryGlob = import.meta.glob<{
-	default: { id?: string; label?: string; icon?: string; color?: string };
-}>('../locales/*/partner-categories/*.json', {
+}>('./*/partner-categories/*.json', {
 	eager: true,
 });
 
 export const committeeRoleGlob = import.meta.glob<{
 	default: { id?: string; label?: string; description?: string };
-}>('./people-roles/*.json', {
-	eager: true,
-});
-
-export const localizedCommitteeRoleGlob = import.meta.glob<{
-	default: { id?: string; label?: string; description?: string };
-}>('../locales/*/people-roles/*.json', {
+}>('./*/people-roles/*.json', {
 	eager: true,
 });
 
@@ -213,6 +263,7 @@ export const structureGlob = import.meta.glob<{
 		distance?: string;
 		capacity?: string;
 		rooms?: string;
+		schedule?: string;
 		price?: string;
 		phone?: string;
 		whatsapp?: string;
@@ -220,42 +271,13 @@ export const structureGlob = import.meta.glob<{
 		features?: string[];
 		image?: string;
 	};
-}>('./structures/*.json', {
-	eager: true,
-});
-
-export const localizedStructureGlob = import.meta.glob<{
-	default: {
-		id?: string;
-		label?: string;
-		category?: string;
-		address?: string;
-		mapUrl?: string;
-		mapEmbedUrl?: string;
-		description?: string;
-		distance?: string;
-		capacity?: string;
-		rooms?: string;
-		price?: string;
-		phone?: string;
-		whatsapp?: string;
-		email?: string;
-		features?: string[] | Record<string, string>;
-		image?: string;
-	};
-}>('../locales/*/structures/*.json', {
+}>('./*/structures/*.json', {
 	eager: true,
 });
 
 export const structureCategoryGlob = import.meta.glob<{
 	default: { id?: string; label?: string; icon?: string; color?: string };
-}>('./structure-categories/*.json', {
-	eager: true,
-});
-
-export const localizedStructureCategoryGlob = import.meta.glob<{
-	default: { id?: string; label?: string; icon?: string; color?: string };
-}>('../locales/*/structure-categories/*.json', {
+}>('./*/structure-categories/*.json', {
 	eager: true,
 });
 

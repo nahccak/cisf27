@@ -1,0 +1,104 @@
+{
+  "heroHeading": "Patronage, Sponsors & Partners",
+  "heroSubtitle": "The institutions, research bodies, and companies making CISF27 possible and supporting 170 young physics talents from across Italy",
+  "jumpOrganizers": "Organised by",
+  "jumpPatronage": "Patronage",
+  "jumpContribution": "With the Contribution of",
+  "jumpSustainability": "In Adherence to",
+  "jumpTiers": "Sponsorship Tiers",
+  "jumpPressKit": "Press Kit",
+  "tiersBadge": "Opportunities for Companies & Institutions",
+  "tiersHeading": "Sponsorship ",
+  "tiersGradientWord": "Packages",
+  "tiersSubtitle": "Six flexible formulas to connect with over 170 Bachelor's, Master's, and PhD physics students from 21 Italian universities across 5 days in Bologna.",
+  "tiersNote": "All packages can be tailored to each partner's goals. Corporate sponsor and institutional supporter logos are published progressively as agreements are finalised.",
+  "tiersActionBtn": "Request a Tailored Proposal",
+  "tiers": [
+    {
+      "id": "main",
+      "name": "Main Sponsor",
+      "contribution": "From €10,000",
+      "color": "primary",
+      "icon": "star",
+      "benefits": [
+        "Dedicated talk during the public afternoon session and/or the Career Plenary",
+        "Premier exhibition booth at the Breakfast Workshop and during plenary breaks",
+        "Top-tier logo placement on website, posters, roll-ups, and official materials",
+        "Publication of employee testimonial clips on website, social media, and before the Career Plenary"
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Gold Sponsor",
+      "contribution": "€5,000 – €10,000",
+      "color": "warning",
+      "icon": "star",
+      "benefits": [
+        "Exhibition booth during the Breakfast Workshop at CNR and plenary breaks",
+        "Dedicated mentions across social channels and official ceremonies",
+        "Prominent logo on posters, conference programme, and official website",
+        "Publication of short career testimonial clips from company professionals"
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "Silver Sponsor",
+      "contribution": "€1,000 – €5,000",
+      "color": "info",
+      "icon": "handshake",
+      "benefits": [
+        "Dedicated desk during the Breakfast Workshop to meet all 170 participants",
+        "Inclusion of branded gadgets and brochures in the Welcome Kit",
+        "Logo featured on the official website and promotional materials",
+        "Option to screen short career testimonial clips ahead of the Career Plenary"
+      ]
+    },
+    {
+      "id": "bronze",
+      "name": "Bronze Sponsor",
+      "contribution": "€200 – €1,000",
+      "color": "accent",
+      "icon": "heart",
+      "benefits": [
+        "Distribution of gadgets and informational material in all 170 Welcome Kits",
+        "Logo displayed on the official website and conference materials",
+        "Official acknowledgement and mention on conference channels"
+      ]
+    },
+    {
+      "id": "technical",
+      "name": "Technical Sponsor & Local Partners",
+      "contribution": "In-Kind / Services",
+      "color": "secondary",
+      "icon": "zap",
+      "benefits": [
+        "Provision of Food & Beverage products, catering, sustainable gadgets, software, or licences",
+        "Dedicated discounts and agreements with cafés, restaurants, and local venues in Bologna",
+        "Product placement, website logo, and listing in the official participant guide"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "name": "Scientific Collaboration",
+      "contribution": "Venues / Speakers",
+      "color": "success",
+      "icon": "building-2",
+      "benefits": [
+        "Active support through lecture halls, laboratory tours, speakers, or organisational resources",
+        "Direct involvement in thematic and public outreach sessions of CISF27",
+        "Official recognition across institutional conference materials"
+      ]
+    }
+  ],
+  "ctaHeading": "Become a ",
+  "ctaGradientWord": "Sponsor",
+  "ctaSupport": "Support the physics student community and gain visibility with over 170 students from across Italy.",
+  "ctaDossier": "Contact us for further details on sponsorship packages and to schedule a meeting with members of the Organising Committee.",
+  "ctaButton": "Sponsor CISF27",
+  "ctaContact": "Contact Us",
+  "downloadBadge": "Press Kit",
+  "downloadHeading": "Download Press Kit",
+  "downloadDescription": "All information about CISF27 for partners and sponsors: programme, visibility opportunities, and event stats.",
+  "downloadButton": "Download PDF",
+  "downloadUrl": "https://drive.google.com/file/d/1tqVC2QiGexBU7hYTcbpCb-25yHwogM7P/view?usp=sharing"
+}

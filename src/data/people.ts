@@ -1,5 +1,5 @@
 import { committeeImages, resolveImage } from '../utils/helpers';
-import { committeeRoleGlob, localizedCommitteeRoleGlob, peopleJson, getCmsData } from './cms';
+import { committeeRoleGlob, peopleJson, getCmsData } from './cms';
 
 export interface Person {
 	name: string;
@@ -27,6 +27,7 @@ export function getPeople(locale?: string): Person[] {
 	// Build role lookup from localized people-roles
 	const roleLookup: Record<string, RoleInfo> = {};
 	for (const [path, mod] of Object.entries(committeeRoleGlob)) {
+		if (!path.startsWith('./it/people-roles/')) continue;
 		const base = mod.default;
 		if (!base.id) continue;
 		if (!locale || locale === 'it') {
@@ -36,11 +37,11 @@ export function getPeople(locale?: string): Person[] {
 			};
 		} else {
 			const filename = path.split('/').pop();
-			const localizedKey = `../locales/${locale}/people-roles/${filename}`;
-			const localizedMod = localizedCommitteeRoleGlob[localizedKey]?.default;
+			const localizedKey = `./${locale}/people-roles/${filename}`;
+			const localizedMod = committeeRoleGlob[localizedKey]?.default;
 			roleLookup[base.id] = {
-				label: localizedMod?.label ?? base.label ?? base.id,
-				description: localizedMod?.description ?? base.description,
+				label: localizedMod?.label || base.label || base.id,
+				description: localizedMod?.description || base.description,
 			};
 		}
 	}

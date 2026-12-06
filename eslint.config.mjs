@@ -86,6 +86,6 @@ export default [
 
 	{
 		name: 'global-ignores',
-		ignores: ['*', '!src/', 'src/data/locales/**', 'project.inlang/**', 'dist/**', '.astro/**'],
+		ignores: ['*', '!src/', 'dist/**', '.astro/**'],
 	},
 ];

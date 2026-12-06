@@ -1,10 +1,5 @@
 import { resolveIcon, resolveImage, partnerImages } from '../utils/helpers';
-import {
-	partnerCategoryGlob,
-	localizedPartnerCategoryGlob,
-	partnersData as cmsPartners,
-	getCmsData,
-} from './cms';
+import { partnerCategoryGlob, partnersData as cmsPartners, getCmsData } from './cms';
 
 import type { ImageMetadata } from '../types/astro';
 
@@ -41,6 +36,7 @@ const PARTNER_CATEGORY_ORDER: Record<string, number> = {
 
 export function getPartnerCategories(locale?: string): PartnerCategory[] {
 	return Object.entries(partnerCategoryGlob)
+		.filter(([path]) => path.startsWith('./it/partner-categories/'))
 		.map(([path, mod]) => {
 			const base = mod.default;
 			const id = base.id ?? crypto.randomUUID();
@@ -53,11 +49,11 @@ export function getPartnerCategories(locale?: string): PartnerCategory[] {
 				};
 			}
 			const filename = path.split('/').pop();
-			const localizedKey = `../locales/${locale}/partner-categories/${filename}`;
-			const localizedMod = localizedPartnerCategoryGlob[localizedKey]?.default;
+			const localizedKey = `./${locale}/partner-categories/${filename}`;
+			const localizedMod = partnerCategoryGlob[localizedKey]?.default;
 			return {
 				id,
-				title: localizedMod?.label ?? base.label ?? id,
+				title: localizedMod?.label || base.label || id,
 				icon: resolveIcon(base.icon),
 				color: base.color ?? 'primary',
 			};

@@ -1,0 +1,40 @@
+{
+  "form": {
+    "heroHeading": "Contact Us",
+    "heroSubtitle": "Interested in sponsoring CISF27 or have questions about the conference? Get in touch — we will be glad to explore every opportunity together!",
+    "jumpForm": "Message Form",
+    "jumpContacts": "Direct Contacts",
+    "jumpMap": "Venue Map",
+    "formHeading": "Send Us a Message",
+    "nameLabel": "Full Name *",
+    "namePlaceholder": "Your full name",
+    "emailLabel": "Email *",
+    "emailPlaceholder": "your.email@example.com",
+    "subjectLabel": "Subject *",
+    "subjectDefault": "Select a topic",
+    "subjects": [
+      "Registration",
+      "Sponsorship",
+      "Logistics",
+      "Scientific Programme",
+      "Other"
+    ],
+    "messageLabel": "Message *",
+    "messagePlaceholder": "Write your message here...",
+    "nameValidationHint": "Please enter a valid name",
+    "emailValidationHint": "Please enter a valid email address",
+    "subjectValidationHint": "Please select a topic",
+    "messageValidationHint": "Message cannot be empty",
+    "successHeading": "Message sent!",
+    "successMessage": "We will reply as soon as possible.",
+    "errorHeading": "Something went wrong",
+    "resetButton": "Send another message",
+    "submitButton": "Send Message",
+    "submittingButton": "Sending...",
+    "mapHeading": "CISF27 Main Venue (CNR Bologna)",
+    "mapDept": "CNR Bologna Research Area",
+    "endpointError": "Form endpoint not configured.",
+    "sendError": "An error occurred while sending the message.",
+    "timeoutError": "The server is taking longer than expected. If you have already submitted, please check your inbox before trying again."
+  }
+}

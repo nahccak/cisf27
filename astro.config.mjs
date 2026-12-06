@@ -15,16 +15,17 @@ const configuredLanguages = JSON.parse(
 	fs.readFileSync(new URL('./src/config/languages.json', import.meta.url), 'utf8')
 );
 
-// 2. Auto-discover any additional language directories in src/data/locales/
-const localesDir = path.resolve('src/data/locales');
+// 2. Auto-discover any additional language directories in src/data/cms/
+const cmsDir = path.resolve('src/data/cms');
+const ignoredCmsDirs = new Set([defaultLocale, 'colors', 'icons']);
 
-const discoveredLocales = fs.existsSync(localesDir)
+const discoveredLocales = fs.existsSync(cmsDir)
 	? fs
-			.readdirSync(localesDir, { withFileTypes: true })
-			.filter((dirent) => dirent.isDirectory() && dirent.name !== defaultLocale)
+			.readdirSync(cmsDir, { withFileTypes: true })
+			.filter((dirent) => dirent.isDirectory() && !ignoredCmsDirs.has(dirent.name))
 			.map((dirent) => dirent.name)
 			.filter((dir) => {
-				const dirPath = path.join(localesDir, dir);
+				const dirPath = path.join(cmsDir, dir);
 				return (
 					fs.existsSync(path.join(dirPath, 'conference.json')) &&
 					fs.existsSync(path.join(dirPath, 'home.json'))

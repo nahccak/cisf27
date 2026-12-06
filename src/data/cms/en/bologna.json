@@ -1,0 +1,31 @@
+{
+  "badge": "Bologna",
+  "heading": "Past, Present, ",
+  "gradientWord": "Future",
+  "eras": [
+    {
+      "era": "Past",
+      "title": "The Past",
+      "icon": "history",
+      "paragraphs": [
+        "Bologna physics boasts legendary figures such as Laura Bassi, Guglielmo Marconi, and Luigi Galvani. Landmark historical experiments were achieved in our city: Marconi transmitted radio signals over natural barriers in 1895, and in 1974 Merli, Missiroli, and Pozzi performed the groundbreaking single-electron interference experiment. We honour their legacy to inspire future scientific pioneers."
+      ]
+    },
+    {
+      "era": "Present",
+      "title": "The Present",
+      "icon": "zap",
+      "paragraphs": [
+        "Bologna is a premier international hub for physics: world-class research institutes, a top-ranked university department, and cutting-edge supercomputing centres form leaders and provide exceptional research and career opportunities. Our goal is to highlight these opportunities for both students and partners."
+      ]
+    },
+    {
+      "era": "Future",
+      "title": "The Future",
+      "icon": "lightbulb",
+      "paragraphs": [
+        "The Organising Committee strives to create optimal conditions for ambitious students and visionary partners to power the next generation of key figures for our society and science. We view CISF as the launchpad for interconnected trajectories for all involved."
+      ]
+    }
+  ]
+}

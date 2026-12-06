@@ -21,12 +21,8 @@ pnpm-debug.log*
 .env
 .env.production
 
-src/data/cms/*
-!src/data/cms/index.ts
-
-# Localization files
-src/data/locales/**
-project.inlang/**
+# PagesCMS-managed JSON files (keep src/data/cms/index.ts formatted)
+src/data/cms/**/*.json
 
 # LaTeX
 docs/tex-src/

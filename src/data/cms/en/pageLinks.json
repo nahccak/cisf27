@@ -1,0 +1,42 @@
+{
+  "home": {
+    "name": "Home",
+    "icon": "house",
+    "href": "/"
+  },
+  "about": {
+    "name": "About Us",
+    "icon": "users",
+    "href": "/chi-siamo"
+  },
+  "sponsor": {
+    "name": "Sponsors",
+    "icon": "handshake",
+    "href": "/sponsor"
+  },
+  "program": {
+    "name": "Programme",
+    "icon": "calendar",
+    "href": "/programma"
+  },
+  "criteri": {
+    "name": "Criteria",
+    "icon": "shield",
+    "href": "/criteri"
+  },
+  "tesi": {
+    "name": "Talks",
+    "icon": "book-open",
+    "href": "/tesi"
+  },
+  "structures": {
+    "name": "Venues",
+    "icon": "hotel",
+    "href": "/strutture"
+  },
+  "contact": {
+    "name": "Contact",
+    "icon": "mail",
+    "href": "/contatto"
+  }
+}

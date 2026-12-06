@@ -1,0 +1,22 @@
+[
+  {
+    "plan": "With accommodation",
+    "price": "€120",
+    "features": [
+      "4 nights at Combo Bologna (19–23 April, 150 places) in en-suite double, triple, or quadruple rooms",
+      "Bed linen, towels, 24-hour reception, and complimentary luggage storage included",
+      "Full access to lectures, round tables, parallel sessions, AGM, and laboratory visits",
+      "Coffee breaks, scheduled packed lunches, evening social events, and official CISF27 welcome kit"
+    ]
+  },
+  {
+    "plan": "Without accommodation",
+    "price": "€70",
+    "features": [
+      "Self-arranged accommodation in Bologna (20 places at a reduced fee)",
+      "Full access to lectures, round tables, parallel sessions, AGM, and laboratory visits",
+      "Coffee breaks, scheduled packed lunches, and evening social events included",
+      "Official CISF27 conference welcome kit 👀"
+    ]
+  }
+]

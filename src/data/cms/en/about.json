@@ -1,0 +1,54 @@
+{
+  "heroSubtitle": "Discover the vision behind CISF27, the Bologna Organising Committee, the AISF & IAPS network, and the history of past editions",
+  "jumpCisf": "What is CISF",
+  "jumpTheme": "The Theme",
+  "jumpBologna": "Bologna: Past, Present, Future",
+  "jumpCommittee": "Organising Committee",
+  "jumpAisf": "AISF & IAPS",
+  "jumpHistory": "Past Editions",
+  "aisfBadge": "AISF",
+  "aisfHeading": "Italian Association of",
+  "aisfGradientWord": "Physics Students",
+  "aisfRole": "AISF represents a central hub for physics students in Italy, fostering collaboration and scientific exchange across Italian universities.",
+  "cisfBadge": "CISF",
+  "cisfHeading": "What is ",
+  "cisfGradientWord": "CISF",
+  "cisfEditions": "Each edition brings students to a new Italian city, offering them the opportunity to immerse themselves in local culture and the host committee while engaging in high-level scientific sessions.",
+  "historyBadge": "History",
+  "historyHeading": "Past ",
+  "historyGradientWord": "Editions",
+  "currentBadge": "Now",
+  "historyPauseYears": "2021 – 2022",
+  "historyPauseLabel": "Editions hiatus",
+  "committeeBadge": "Committee",
+  "committeeHeading": "The ",
+  "committeeGradientWord": "Organising Committee",
+  "committeeSubtitle": "The people behind the scenes making CISF27 happen in Bologna",
+  "ctaHeading": "Have ",
+  "ctaGradientWord": "Questions?",
+  "ctaText": "Do not hesitate to reach out for any information regarding CISF27!",
+  "ctaButton": "Send us a Message",
+  "cisfFeatures": {
+    "seminari": {
+      "title": "Scientific Seminars",
+      "description": "Led by national and international experts",
+      "icon": "graduation-cap"
+    },
+    "laboratori": {
+      "title": "Laboratory Tours",
+      "description": "Visit centres of scientific excellence",
+      "icon": "building-2"
+    },
+    "sociali": {
+      "title": "Social Events",
+      "description": "Evenings and cultural activities in the city",
+      "icon": "users"
+    },
+    "aga": {
+      "title": "AISF AGM",
+      "description": "Annual General Meeting",
+      "icon": "book-open"
+    }
+  },
+  "photoAlt": "photo"
+}

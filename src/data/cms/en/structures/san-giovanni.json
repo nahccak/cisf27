@@ -1,0 +1,21 @@
+{
+  "id": "san-giovanni",
+  "label": "Museum of Sky and Earth — Fisica Experience (San Giovanni in Persiceto)",
+  "category": "universita",
+  "address": "Piazza Giosuè Carducci, 9 – 40017 San Giovanni in Persiceto (BO)",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fisica+Experience+Piazza+Carducci+9+San+Giovanni+in+Persiceto",
+  "description": "Science outreach and physics history museum run in collaboration with AgenTer (scientific director Prof. Nicola Semprini Cesari), featuring exhibitions on the evolution of space and time and an interactive experiment hall. On Tuesday 20 April it will host museum tours, the afternoon Plenary Session, and a free evening outreach lecture open to citizens.",
+  "distance": "~20 min by regional train from Bologna Centrale + 10 min walk",
+  "capacity": "Museum spaces, experiment hall & municipal lecture venue",
+  "rooms": "Tuesday 20 April (Visits, Plenary & Public Afternoon)",
+  "price": "Train/shuttle for attendees · Free public lecture",
+  "email": "segreteria@agenter.it",
+  "features": [
+    "Fisica Experience & Experiment Hall",
+    "Afternoon Plenary Session",
+    "Public Outreach Lecture",
+    "10 min walk from train station",
+    "Evening return by train (~20:00–20:30)"
+  ],
+  "image": "../assets/images/structures/san-giovanni.jpg"
+}

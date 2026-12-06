@@ -1,6 +1,6 @@
 # CISF 27
 
-Sito web statico della **XI Conferenza Italiana Studenti di Fisica**, realizzato con [Astro](https://astro.build) + [Svelte](https://svelte.dev/), stili con [Tailwind CSS](https://tailwindcss.com/) e [daisyUI](https://daisyui.com/). La compilazione del modulo contatti è gestita tramite **Google Apps Script**. Traduzioni gestite tramite **[Fink](https://fink.inlang.com/) (inlang)**.
+Sito web statico della **XI Conferenza Italiana Studenti di Fisica**, realizzato con [Astro](https://astro.build) + [Svelte](https://svelte.dev/), stili con [Tailwind CSS](https://tailwindcss.com/) e [daisyUI](https://daisyui.com/). La compilazione del modulo contatti e delle candidature è gestita tramite **Google Apps Script**. Contenuti e traduzioni gestiti nativamente tramite **[PagesCMS](https://pagescms.org/)**.
 
 **URL:** <https://ai-sf.it/cisf27>
 
@@ -22,18 +22,18 @@ pnpm install
 
 ## Stack
 
-| Strato               | Tecnologia                                                                     |
-| -------------------- | ------------------------------------------------------------------------------ |
-| Framework            | [Astro 6](https://astro.build) + [Svelte 5](https://svelte.dev/)               |
-| Stili                | [Tailwind CSS 4](https://tailwindcss.com/) + [daisyUI 5](https://daisyui.com/) |
-| Icone                | [Lucide](https://lucide.dev/)                                                  |
-| Font                 | Nunito, Playfair Display (via Fontsource)                                      |
-| Traduzioni / i18n    | [Fink](https://fink.inlang.com/) / inlang (file JSON in `src/data/locales/`)   |
-| CMS                  | [PagesCMS](https://pagescms.org/) / file JSON                                  |
-| Backend contatti     | Google Apps Script                                                             |
-| Package manager      | pnpm 11                                                                        |
-| Linguaggio           | TypeScript 6                                                                   |
-| Linting / formatting | ESLint 10 + Prettier 3                                                         |
+| Strato               | Tecnologia                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| Framework            | [Astro 6](https://astro.build) + [Svelte 5](https://svelte.dev/)                          |
+| Stili                | [Tailwind CSS 4](https://tailwindcss.com/) + [daisyUI 5](https://daisyui.com/)            |
+| Icone                | [Lucide](https://lucide.dev/)                                                             |
+| Font                 | Nunito, Playfair Display (via Fontsource)                                                 |
+| Traduzioni / i18n    | [PagesCMS](https://pagescms.org/docs/configuration/localization/) (localizzazione nativa) |
+| CMS                  | [PagesCMS](https://pagescms.org/) / file JSON (`src/data/cms/`)                           |
+| Backend contatti     | Google Apps Script                                                                        |
+| Package manager      | pnpm 11                                                                                   |
+| Linguaggio           | TypeScript 6                                                                              |
+| Linting / formatting | ESLint 10 + Prettier 3                                                                    |
 
 ---
 
@@ -43,8 +43,7 @@ pnpm install
 /
 ├── .env                        # Variabili d'ambiente (gitignorato)
 ├── .env.example                # Template delle variabili d'ambiente
-├── .pages.yml                  # Schema CMS PagesCMS (punta a src/data/cms/)
-├── project.inlang/             # Configurazione inlang / Fink
+├── .pages.yml                  # Schema CMS & i18n PagesCMS (punta a src/data/cms/)
 ├── astro.config.mjs            # Configurazione Astro (routing i18n it/en)
 ├── svelte.config.js            # Configurazione Svelte
 ├── tsconfig.json               # Configurazione TypeScript
@@ -54,15 +53,14 @@ pnpm install
 ├── package.json
 │
 ├── docs/                       # Documentazione di dettaglio
-│   └── fink-inlang-setup.md    # Guida architettura e flusso traduzioni Fink
+│   └── pagescms-localization.md # Guida architettura e flusso traduzioni native PagesCMS
 │
 ├── public/
 │   ├── favicon.ico
 │   └── robots.txt
 │
 ├── scripts/
-│   ├── check-i18n.js           # Validazione parità chiavi e sintassi JSON i18n
-│   └── sync-subcatalogs.js     # Generazione automatica locales/it da CMS e update inlang
+│   └── check-i18n.js           # Validazione parità chiavi, array nativi, sintassi JSON e .pages.yml
 │
 ├── src/
 │   ├── assets/
@@ -71,19 +69,18 @@ pnpm install
 │   ├── config/
 │   │   └── languages.json      # Configurazione lingue attive
 │   ├── data/
-│   │   ├── cms/                # Dati CMS sorgente (modificabili via PagesCMS)
-│   │   │   ├── structures/
-│   │   │   ├── structure-categories/
-│   │   │   ├── partner-categories/
-│   │   │   └── people-roles/
+│   │   ├── cms/                # Dati CMS sorgente e traduzioni (modificabili via PagesCMS)
+│   │   │   ├── it/             # Lingua predefinita (Italiano)
+│   │   │   ├── en/             # Traduzioni in lingua inglese
+│   │   │   ├── colors/         # Opzioni tecniche colori
+│   │   │   ├── icons/          # Opzioni tecniche icone Lucide
+│   │   │   ├── history.json    # Catalogo canonico condiviso
+│   │   │   ├── people.json     # Catalogo canonico condiviso
+│   │   │   └── index.ts        # Loader unificato Astro/Vite
 │   │   ├── pageLinks.ts
 │   │   ├── partners.ts
 │   │   ├── people.ts
-│   │   ├── stats.ts
-│   │   └── structures.ts
-│   │   ├── locales/            # Traduzioni e cataloghi per Fink                # Traduzioni e cataloghi per Fink
-│   │   ├── it/                 # Generato automaticamente da sync-subcatalogs.js (baseLocale)
-│   │   └── en/                 # Traduzioni in lingua inglese (gestite da Fink)
+│   │   ├── registrationData.ts
 │   │   ├── stats.ts
 │   │   └── structures.ts
 │   ├── layouts/                # Layout Astro
@@ -93,7 +90,7 @@ pnpm install
 │   └── utils/
 │
 ├── .github/workflows/
-│   ├── ci.yml                  # CI: validazione i18n, formato + lint + typecheck
+│   ├── ci.yml                  # CI: validazione i18n, formato + lint + typecheck + build
 │   └── deploy.yml              # Deployment automatico
 │
 └── dist/                       # Output di build (gitignorato)
@@ -117,38 +114,34 @@ pnpm install
 
 Tutti i comandi vanno eseguiti dalla **root del progetto**.
 
-| Comando                     | Azione                                                                      |
-| --------------------------- | --------------------------------------------------------------------------- |
-| `pnpm install`              | Installa le dipendenze del progetto                                         |
-| `pnpm run dev`              | Avvia il server di sviluppo su `localhost:4321`                             |
-| `pnpm run build`            | Compila il sito statico di produzione in `./dist/`                          |
-| `pnpm run preview`          | Anteprima locale della build di produzione                                  |
-| `pnpm run astro`            | Esegue un comando Astro CLI (`astro add`, …)                                |
-| `pnpm run sync:subcatalogs` | Sincronizza i file delle lingue target da `it/` e aggiorna `project.inlang` |
-| `pnpm run check:i18n`       | Controlla la validità JSON e la parità delle chiavi i18n                    |
-| `pnpm run inlang:check`     | Valida le traduzioni con inlang CLI (sintassi, markup, variabili)           |
-| `pnpm run typecheck`        | Controlla i tipi con `astro check` e `svelte-check`                         |
-| `pnpm run check`            | `check:i18n` + `format:check` + `lint` + `typecheck` (sola verifica)        |
-| `pnpm run check:fix`        | `flint` + `check:i18n` + `typecheck` (corregge e poi verifica)              |
-| `pnpm run lint`             | Controlla il codice con ESLint                                              |
-| `pnpm run lint:fix`         | Corregge automaticamente i problemi ESLint                                  |
-| `pnpm run format`           | Controlla la formattazione con Prettier                                     |
-| `pnpm run format:write`     | Formatta tutti i file con Prettier                                          |
-| `pnpm run flint`            | `format:write` + `lint:fix` in sequenza                                     |
+| Comando                 | Azione                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm install`          | Installa le dipendenze del progetto                                                 |
+| `pnpm run dev`          | Avvia il server di sviluppo su `localhost:4321`                                     |
+| `pnpm run build`        | Compila il sito statico di produzione in `./dist/`                                  |
+| `pnpm run preview`      | Anteprima locale della build di produzione                                          |
+| `pnpm run astro`        | Esegue un comando Astro CLI (`astro add`, …)                                        |
+| `pnpm run check:i18n`   | Controlla la validità JSON, i tipi nativi e la parità delle chiavi i18n (`it`/`en`) |
+| `pnpm run typecheck`    | Controlla i tipi con `astro check` e `svelte-check`                                 |
+| `pnpm run check`        | `check:i18n` + `format:check` + `lint` + `typecheck` (sola verifica)                |
+| `pnpm run check:fix`    | `flint` + `check:i18n` + `typecheck` (corregge e poi verifica)                      |
+| `pnpm run lint`         | Controlla il codice con ESLint                                                      |
+| `pnpm run lint:fix`     | Corregge automaticamente i problemi ESLint                                          |
+| `pnpm run format`       | Controlla la formattazione con Prettier                                             |
+| `pnpm run format:write` | Formatta tutti i file con Prettier                                                  |
+| `pnpm run flint`        | `format:write` + `lint:fix` in sequenza                                             |
 
 ---
 
-## Traduzioni & Fink (inlang)
+## Localizzazione & Traduzioni (PagesCMS)
 
-I testi dell'interfaccia e i contenuti della conferenza sono organizzati tra sorgente CMS e cataloghi di traduzione:
+Tutti i testi dell'interfaccia e i contenuti della conferenza sono gestiti direttamente con la **localizzazione integrata di PagesCMS** (`scheme: files`, `type: folder`, `default: explicit`):
 
-- `src/data/cms/`: lingua sorgente e fonte di verità autorevole, modificata direttamente tramite **PagesCMS** (senza cartelle per-lingua, con array JSON completi, ID e metadati).
-- `src/data/locales/it/`: catalogo di riferimento per **Fink**, generato automaticamente dallo script di sincronizzazione a partire da `src/data/cms/` (array convertiti in oggetti indicizzati per compatibilità totale con plugin-json).
-- `src/data/locales/en/`: traduzioni in lingua inglese, tradotte collaborativamente su **Fink**.
+- `src/data/cms/it/`: lingua sorgente predefinita (Italiano), con schema JSON nativo (`list: true`, array completi, ID, icone, ecc.).
+- `src/data/cms/en/`: traduzioni in lingua inglese speculari a `it/`, editabili direttamente dal selettore lingua di PagesCMS (incluso _"Copy from…"_).
+- `src/data/cms/people.json` e `src/data/cms/history.json`: cataloghi canonici condivisi a livello root (`people.json` include `bio` e `bioEn`).
 
-La traduzione visiva collaborativa è gestita tramite **Fink** ([https://fink.inlang.com/github.com/ai-sf/cisf27](https://fink.inlang.com/github.com/ai-sf/cisf27)).
-
-Per la guida completa sull'architettura, sincronizzazione automatica dei sottocataloghi e aggiunta di nuove lingue, consulta [`docs/fink-inlang-setup.md`](./docs/fink-inlang-setup.md).
+Per la guida completa sull'architettura, configurazione `.pages.yml` e aggiunta di nuove lingue, consulta [`docs/pagescms-localization.md`](./docs/pagescms-localization.md).
 
 ---
 
@@ -182,14 +175,14 @@ I backend serverless del **Modulo Contatti** (`PUBLIC_GOOGLE_SCRIPT_URL`) e del 
 
 ## CMS
 
-I contenuti editoriali sono gestiti tramite **PagesCMS**, configurato in `.pages.yml`.
+I contenuti editoriali e le traduzioni sono gestiti tramite **PagesCMS**, configurato in `.pages.yml`.
 
-- I dati risiedono direttamente in `src/data/cms/` (file JSON editabili sia tramite interfaccia che a mano).
+- I dati risiedono in `src/data/cms/{it,en}/` (file JSON nativi editabili sia tramite interfaccia PagesCMS che a mano) oltre ai cataloghi canonici/tecnici nella root `src/data/cms/`.
 - Ogni file o cartella JSON corrisponde a una collezione o catalogo:
-  - Cataloghi principali di pagina: `home.json`, `about.json`, `program.json`, `contacts.json`, `structures.json`, …
-  - Sottocataloghi modulari: `structures/` (alloggi e sedi), `partner-categories/`, `people-roles/`, `structure-categories/`.
+  - Cataloghi principali di pagina (`it/` ed `en/`): `home.json`, `about.json`, `program.json`, `contacts.json`, `structures.json`, `criteria.json`, …
+  - Sottocataloghi modulari (`it/` ed `en/`): `structures/` (alloggi e sedi), `partner-categories/`, `people-roles/`, `structure-categories/`.
+  - Cataloghi condivisi (`src/data/cms/`): `people.json`, `history.json`, `colors/`, `icons/`.
 - Le immagini caricate tramite CMS vengono salvate in `src/assets/images/` e ottimizzate in fase di build.
-- In PagesCMS la modifica agisce direttamente sui contenuti in `src/data/cms/`. Lo script `pnpm run sync:subcatalogs` genera la versione per Fink in `src/data/locales/it/`.
 
 ---
 
