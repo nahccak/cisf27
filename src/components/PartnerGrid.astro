@@ -26,17 +26,19 @@ const sectionIdMap: Record<string, string> = {
 	organizzatore: 'organizzatori',
 	patrocinio: 'patrocini',
 	contributo: 'contributi',
+	collaboration: 'collaboration',
 	sostenibilita: 'sostenibilita',
 };
 ---
 
 {
-	hasPartners.map((cat) => {
+	hasPartners.map((cat, idx) => {
 		const catPartners = partners.filter((p) => p.category === cat.id);
 		const CatIcon = cat.icon;
 		const sectionId = sectionIdMap[cat.id] ?? cat.id;
+		const bgClass = idx % 2 === 0 ? 'bg-base-200/50' : 'bg-base-100';
 		return (
-			<section id={sectionId} class="reveal bg-base-200/50 scroll-mt-20 py-16 sm:py-24">
+			<section id={sectionId} class={`reveal ${bgClass} scroll-mt-20 py-16 sm:py-24`}>
 				<div class="container mx-auto px-4 lg:px-8">
 					<div class="mb-8 text-center sm:mb-12">
 						<h2 class="group flex flex-col items-center justify-center gap-2 text-2xl font-bold text-balance sm:flex-row sm:gap-3 sm:text-3xl md:text-4xl">

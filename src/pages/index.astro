@@ -5,6 +5,7 @@ import { getCmsData, getLocale } from '../data/cms';
 import { getStats } from '../data/stats.ts';
 import {
 	CalendarDays,
+	Clock,
 	MapPin,
 	ChevronDown,
 	ChevronRight,
@@ -32,6 +33,7 @@ import GradientSpan from '../components/GradientSpan.astro';
 import Image3D from '../components/Image3D.astro';
 import CTASection from '../components/CTASection.astro';
 import PartnerGrid from '../components/PartnerGrid.astro';
+import RegistrationCountdown from '../components/RegistrationCountdown.astro';
 import { getPartners } from '../data/partners.ts';
 
 const locale = getLocale(Astro);
@@ -62,7 +64,7 @@ const homeQuickNav = [
 	{ href: '#programma', label: home.jumpProgram, icon: CalendarDays },
 	{ href: '#registrati', label: home.jumpRegister, icon: Handshake },
 	{ href: '#sostenibilita', label: home.jumpSustainability, icon: Leaf },
-	{ href: '#patrocini', label: home.jumpPatronage, icon: Shield },
+	{ href: '#collaboration', label: home.jumpPatronage, icon: Shield },
 ];
 
 interface InfoCard {
@@ -226,7 +228,7 @@ const aboutCardEntries = [
 					</a>
 				</div>
 				<div
-					class="animate-fade-in-up-d2 mb-16 flex flex-col items-center justify-center gap-4 sm:flex-row"
+					class="animate-fade-in-up-d2 mb-6 flex flex-col items-center justify-center gap-4 sm:flex-row"
 				>
 					<a
 						href={registerHref}
@@ -235,6 +237,22 @@ const aboutCardEntries = [
 						<Handshake class="size-5" />
 						{home.registerButton}
 					</a>
+				</div>
+
+				<div class="animate-fade-in-up-d2 mb-14 px-2">
+					<RegistrationCountdown
+						deadlineIso={home.registrationDeadlineIso}
+						badgeLabel={home.deadlineBadge}
+						urgentBadgeLabel={home.deadlineUrgentBadge}
+						dateLabel={home.deadlineDate}
+						timeLabel={home.deadlineTime}
+						closedBadgeLabel={home.deadlineClosedBadge}
+						closedText={home.deadlineClosedText}
+						daysLabel={home.countdownDays}
+						hoursLabel={home.countdownHours}
+						minutesLabel={home.countdownMinutes}
+						secondsLabel={home.countdownSeconds}
+					/>
 				</div>
 
 				<div
@@ -491,6 +509,19 @@ const aboutCardEntries = [
 					<Handshake class="size-5 shrink-0" />
 					<span>{home.registerButton}</span>
 				</a>
+				<div
+					class="border-primary/30 bg-base-100 mx-auto mt-5 flex w-fit max-w-full flex-col items-center gap-1 rounded-xl border px-4 py-2.5 shadow-xs sm:flex-row sm:gap-2"
+				>
+					<span
+						class="text-primary inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wider uppercase sm:text-sm"
+					>
+						<Clock class="size-4 shrink-0" />
+						{home.deadlineBadge}:
+					</span>
+					<span class="text-secondary font-mono text-sm font-extrabold sm:text-base">
+						{home.deadlineDate} · {home.deadlineTime}
+					</span>
+				</div>
 				<p class="text-base-content/50 mx-auto mt-4 max-w-2xl text-sm">
 					{home.registrationNote}
 				</p>
@@ -566,7 +597,7 @@ const aboutCardEntries = [
 		</div>
 	</section>
 
-	<PartnerGrid categories={['patrocinio']} />
+	<PartnerGrid categories={['collaboration', 'contributo', 'patrocinio']} />
 
 	<!-- Footer CTA -->
 	<CTASection bgClass="from-primary/10 via-base-100 to-secondary/10">

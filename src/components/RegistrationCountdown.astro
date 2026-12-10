@@ -1,0 +1,269 @@
+---
+import { Clock } from '@lucide/astro';
+
+export interface Props {
+	deadlineIso?: string;
+	badgeLabel?: string;
+	urgentBadgeLabel?: string;
+	dateLabel?: string;
+	timeLabel?: string;
+	closedBadgeLabel?: string;
+	closedText?: string;
+	daysLabel?: string;
+	hoursLabel?: string;
+	minutesLabel?: string;
+	secondsLabel?: string;
+}
+
+const {
+	deadlineIso = '2026-12-22T23:59:59+01:00',
+	badgeLabel = 'Chiusura Iscrizioni',
+	urgentBadgeLabel = 'Ultimi giorni per iscriversi!',
+	dateLabel = '22/12/2026',
+	timeLabel = '23:59:59',
+	closedBadgeLabel = 'Candidature Chiuse',
+	closedText = 'Il termine per inviare la candidatura si è chiuso il 22/12/2026 alle 23:59:59 (ora italiana).',
+	daysLabel = 'Giorni',
+	hoursLabel = 'Ore',
+	minutesLabel = 'Minuti',
+	secondsLabel = 'Secondi',
+} = Astro.props;
+---
+
+<div
+	data-countdown-root
+	data-deadline-iso={deadlineIso}
+	data-badge-default={badgeLabel}
+	data-badge-urgent={urgentBadgeLabel}
+	class="border-primary/35 bg-base-100/90 shadow-primary/10 mx-auto w-full max-w-xl rounded-2xl border-2 px-4 py-5 text-center shadow-xl backdrop-blur-md sm:px-7 sm:py-6"
+>
+	<div data-cd-open>
+		<div
+			data-cd-badge
+			class="badge badge-primary badge-soft gap-2 px-3.5 py-1.5 text-xs font-extrabold tracking-wider uppercase sm:text-sm"
+		>
+			<span class="relative flex size-2.5" aria-hidden="true">
+				<span class="bg-primary/75 absolute inline-flex h-full w-full animate-ping rounded-full"
+				></span>
+				<span class="bg-primary relative inline-flex size-2.5 rounded-full"></span>
+			</span>
+			<Clock class="size-4 shrink-0" />
+			<span data-cd-badge-text>{badgeLabel}</span>
+		</div>
+
+		<div class="mt-3 leading-tight">
+			<p
+				class="from-primary to-secondary bg-linear-to-r bg-clip-text font-mono text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl md:text-4xl"
+			>
+				{dateLabel}
+			</p>
+			<p
+				class="from-primary to-secondary mt-0.5 bg-linear-to-r bg-clip-text font-mono text-xl font-extrabold tracking-tight text-transparent sm:text-2xl md:text-3xl"
+			>
+				{timeLabel}
+			</p>
+		</div>
+
+		<div class="mt-4 grid grid-cols-4 gap-2 sm:gap-3.5" aria-hidden="true">
+			<div
+				class="border-primary/25 bg-base-200/75 rounded-xl border px-2 py-2.5 shadow-2xs sm:px-3 sm:py-3.5"
+			>
+				<div
+					data-cd-days
+					class="text-secondary font-mono text-2xl leading-none font-extrabold tabular-nums sm:text-4xl"
+				>
+					--
+				</div>
+				<div
+					class="text-base-content/70 mt-1.5 text-[10px] font-bold tracking-wider uppercase sm:text-xs"
+				>
+					{daysLabel}
+				</div>
+			</div>
+			<div
+				class="border-primary/25 bg-base-200/75 rounded-xl border px-2 py-2.5 shadow-2xs sm:px-3 sm:py-3.5"
+			>
+				<div
+					data-cd-hours
+					class="text-secondary font-mono text-2xl leading-none font-extrabold tabular-nums sm:text-4xl"
+				>
+					--
+				</div>
+				<div
+					class="text-base-content/70 mt-1.5 text-[10px] font-bold tracking-wider uppercase sm:text-xs"
+				>
+					{hoursLabel}
+				</div>
+			</div>
+			<div
+				class="border-primary/25 bg-base-200/75 rounded-xl border px-2 py-2.5 shadow-2xs sm:px-3 sm:py-3.5"
+			>
+				<div
+					data-cd-minutes
+					class="text-secondary font-mono text-2xl leading-none font-extrabold tabular-nums sm:text-4xl"
+				>
+					--
+				</div>
+				<div
+					class="text-base-content/70 mt-1.5 text-[10px] font-bold tracking-wider uppercase sm:text-xs"
+				>
+					{minutesLabel}
+				</div>
+			</div>
+			<div
+				class="border-primary/25 bg-base-200/75 rounded-xl border px-2 py-2.5 shadow-2xs sm:px-3 sm:py-3.5"
+			>
+				<div
+					data-cd-seconds
+					class="text-primary font-mono text-2xl leading-none font-extrabold tabular-nums sm:text-4xl"
+				>
+					--
+				</div>
+				<div
+					class="text-base-content/70 mt-1.5 text-[10px] font-bold tracking-wider uppercase sm:text-xs"
+				>
+					{secondsLabel}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div data-cd-closed class="hidden">
+		<div
+			class="badge badge-error badge-soft gap-2 px-3.5 py-1.5 text-xs font-extrabold tracking-wider uppercase sm:text-sm"
+		>
+			<Clock class="size-4 shrink-0" />
+			<span>{closedBadgeLabel}</span>
+		</div>
+		<div class="text-secondary mt-2.5 font-mono leading-tight font-extrabold">
+			<p class="text-xl sm:text-2xl">{dateLabel}</p>
+			<p class="text-lg sm:text-xl">{timeLabel}</p>
+		</div>
+		<p class="text-base-content/75 mt-1.5 text-sm font-medium">
+			{closedText}
+		</p>
+	</div>
+</div>
+
+<script is:inline>
+	(function () {
+		var roots = document.querySelectorAll('[data-countdown-root]');
+		var now = Date.now();
+		var fiveDaysMs = 5 * 86400 * 1000;
+		for (var i = 0; i < roots.length; i++) {
+			var root = roots[i];
+			var iso = root.getAttribute('data-deadline-iso') || '2026-12-22T23:59:59+01:00';
+			var target = Date.parse(iso);
+			if (isNaN(target)) continue;
+			var diff = target - now;
+			var openEl = root.querySelector('[data-cd-open]');
+			var closedEl = root.querySelector('[data-cd-closed]');
+			if (diff <= 0) {
+				if (openEl) openEl.classList.add('hidden');
+				if (closedEl) closedEl.classList.remove('hidden');
+				continue;
+			}
+			var totalSec = Math.floor(diff / 1000);
+			var d = String(Math.floor(totalSec / 86400)).padStart(2, '0');
+			var h = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+			var m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+			var s = String(totalSec % 60).padStart(2, '0');
+			var dEl = root.querySelector('[data-cd-days]');
+			var hEl = root.querySelector('[data-cd-hours]');
+			var mEl = root.querySelector('[data-cd-minutes]');
+			var sEl = root.querySelector('[data-cd-seconds]');
+			if (dEl) dEl.textContent = d;
+			if (hEl) hEl.textContent = h;
+			if (mEl) mEl.textContent = m;
+			if (sEl) sEl.textContent = s;
+			var badgeTextEl = root.querySelector('[data-cd-badge-text]');
+			if (badgeTextEl) {
+				var urgentLabel = root.getAttribute('data-badge-urgent');
+				var defaultLabel = root.getAttribute('data-badge-default');
+				badgeTextEl.textContent =
+					diff <= fiveDaysMs && urgentLabel ? urgentLabel : defaultLabel || '';
+			}
+		}
+	})();
+</script>
+
+<script>
+	const FIVE_DAYS_MS = 5 * 86400 * 1000;
+	let timerId: ReturnType<typeof setInterval> | null = null;
+
+	function updateCountdowns(): boolean {
+		const roots = document.querySelectorAll<HTMLElement>('[data-countdown-root]');
+		if (!roots.length) return false;
+
+		const now = Date.now();
+		let anyActive = false;
+
+		for (const root of roots) {
+			const iso = root.dataset.deadlineIso || '2026-12-22T23:59:59+01:00';
+			const target = Date.parse(iso);
+			if (Number.isNaN(target)) continue;
+
+			const diff = target - now;
+			const openEl = root.querySelector<HTMLElement>('[data-cd-open]');
+			const closedEl = root.querySelector<HTMLElement>('[data-cd-closed]');
+
+			if (diff <= 0) {
+				openEl?.classList.add('hidden');
+				closedEl?.classList.remove('hidden');
+				continue;
+			}
+
+			anyActive = true;
+			openEl?.classList.remove('hidden');
+			closedEl?.classList.add('hidden');
+
+			const totalSec = Math.floor(diff / 1000);
+			const days = String(Math.floor(totalSec / 86400)).padStart(2, '0');
+			const hours = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+			const minutes = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+			const seconds = String(totalSec % 60).padStart(2, '0');
+
+			const dEl = root.querySelector<HTMLElement>('[data-cd-days]');
+			const hEl = root.querySelector<HTMLElement>('[data-cd-hours]');
+			const mEl = root.querySelector<HTMLElement>('[data-cd-minutes]');
+			const sEl = root.querySelector<HTMLElement>('[data-cd-seconds]');
+
+			if (dEl) dEl.textContent = days;
+			if (hEl) hEl.textContent = hours;
+			if (mEl) mEl.textContent = minutes;
+			if (sEl) sEl.textContent = seconds;
+
+			const badgeTextEl = root.querySelector<HTMLElement>('[data-cd-badge-text]');
+			if (badgeTextEl) {
+				badgeTextEl.textContent =
+					diff <= FIVE_DAYS_MS && root.dataset.badgeUrgent
+						? root.dataset.badgeUrgent
+						: (root.dataset.badgeDefault ?? '');
+			}
+		}
+
+		return anyActive;
+	}
+
+	function stopCountdown(): void {
+		if (timerId !== null) {
+			clearInterval(timerId);
+			timerId = null;
+		}
+	}
+
+	function startCountdown(): void {
+		stopCountdown();
+		if (updateCountdowns()) {
+			timerId = setInterval(() => {
+				if (!updateCountdowns()) {
+					stopCountdown();
+				}
+			}, 1000);
+		}
+	}
+
+	startCountdown();
+	document.addEventListener('astro:page-load', startCountdown);
+	document.addEventListener('astro:before-swap', stopCountdown);
+</script>

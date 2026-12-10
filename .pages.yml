@@ -84,6 +84,40 @@ content:
       - name: jumpPatronage
         type: string
         label: Link Rapido Patrocini
+      - name: registrationDeadlineIso
+        type: string
+        label: Data/Ora Chiusura Iscrizioni (ISO)
+        description: Formato ISO con fuso orario italiano (es. 2026-12-22T23:59:59+01:00)
+      - name: deadlineBadge
+        type: string
+        label: Badge Chiusura Iscrizioni
+      - name: deadlineUrgentBadge
+        type: string
+        label: Badge Urgente (Ultimi 5 Giorni)
+      - name: deadlineDate
+        type: string
+        label: Data Chiusura Iscrizioni (es. 22/12/2026)
+      - name: deadlineTime
+        type: string
+        label: Ora Chiusura Iscrizioni (es. 23:59:59)
+      - name: deadlineClosedBadge
+        type: string
+        label: Badge Iscrizioni Chiuse
+      - name: deadlineClosedText
+        type: string
+        label: Testo Iscrizioni Chiuse
+      - name: countdownDays
+        type: string
+        label: Etichetta Countdown Giorni
+      - name: countdownHours
+        type: string
+        label: Etichetta Countdown Ore
+      - name: countdownMinutes
+        type: string
+        label: Etichetta Countdown Minuti
+      - name: countdownSeconds
+        type: string
+        label: Etichetta Countdown Secondi
       - name: aboutBadge
         type: string
         label: Badge About

@@ -18,13 +18,6 @@
   },
   "partners": [
     {
-      "name": "Dipartimento di Fisica ed Astronomia \"Augusto Righi\" - Università di Bologna",
-      "shortName": "DIFA",
-      "category": "patrocinio",
-      "image": "../assets/images/partners/unibo.png",
-      "link": "https://fisica-astronomia.unibo.it/it/index.html"
-    },
-    {
       "name": "Regione Emilia-Romagna",
       "category": "patrocinio",
       "image": "../assets/images/partners/press-kit-cisf27-aziende.png",
@@ -50,35 +43,16 @@
       "link": "https://www.bo.camcom.gov.it"
     },
     {
-      "name": "CNR - Area territoriale di Ricerca di Bologna",
-      "category": "patrocinio",
-      "image": "../assets/images/partners/logocnrboaffiancato.png",
-      "link": "https://www.bo.cnr.it"
-    },
-    {
       "name": "INFN - Istituto Nazionale di Fisica Nucleare",
       "category": "patrocinio",
       "image": "../assets/images/partners/2logoinfnconnomeesteso.png",
       "link": "https://www.infn.it"
     },
     {
-      "name": "INGV - Istituto Nazionale di Geofisica e Vulcanologia",
-      "shortName": "INGV",
-      "category": "patrocinio",
-      "image": "../assets/images/partners/ingvlogoprimario.png",
-      "link": "https://www.ingv.it"
-    },
-    {
       "name": "CINECA",
       "category": "patrocinio",
       "image": "../assets/images/partners/logo-cineca.png",
       "link": "https://www.cineca.it/it"
-    },
-    {
-      "name": "Museo del Cielo e della Terra",
-      "category": "patrocinio",
-      "image": "../assets/images/partners/museocieloterra.png",
-      "link": "https://museocieloeterra.org"
     },
     {
       "name": "AgenTer - Agenzia Territoriale per la Sostenibilità Alimentare, Agro-Ambientale ed Energetica",
@@ -99,6 +73,32 @@
       "category": "contributo",
       "image": "../assets/images/partners/enea-contributo-logo.png",
       "link": "https://www.enea.it/it/"
+    },
+    {
+      "name": "INGV - Istituto Nazionale di Geofisica e Vulcanologia",
+      "shortName": "INGV",
+      "category": "contributo",
+      "image": "../assets/images/partners/ingvlogoprimario.png",
+      "link": "https://www.ingv.it"
+    },
+    {
+      "name": "CNR - Area territoriale di Ricerca di Bologna",
+      "category": "collaboration",
+      "image": "../assets/images/partners/logocnrboaffiancato.png",
+      "link": "https://www.bo.cnr.it"
+    },
+    {
+      "name": "Dipartimento di Fisica ed Astronomia \"Augusto Righi\" - Università di Bologna",
+      "shortName": "DIFA",
+      "category": "collaboration",
+      "image": "../assets/images/partners/unibo.png",
+      "link": "https://fisica-astronomia.unibo.it/it/index.html"
+    },
+    {
+      "name": "Museo del Cielo e della Terra",
+      "category": "collaboration",
+      "image": "../assets/images/partners/museocieloterra.png",
+      "link": "https://museocieloeterra.org"
     },
     {
       "name": "#Plastic-freER - Regione Emilia-Romagna",

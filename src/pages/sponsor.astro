@@ -43,22 +43,36 @@ const downloadHref = isExternal
 		: `${base}${rawDownloadUrl.startsWith('/') ? '' : '/'}${rawDownloadUrl}`;
 
 const allPartners = getPartners(locale);
-const extraSponsorCategories = getPartnerCategories(locale).filter(
+const partnerCategories = getPartnerCategories(locale);
+const collaborationCategory = partnerCategories.find(
+	(cat) => cat.id === 'collaboration' && allPartners.some((p) => p.category === cat.id)
+);
+const extraSponsorCategories = partnerCategories.filter(
 	(cat) =>
-		!['organizzatore', 'patrocinio', 'contributo', 'sostenibilita'].includes(cat.id) &&
-		allPartners.some((p) => p.category === cat.id)
+		!['organizzatore', 'collaboration', 'contributo', 'sostenibilita', 'patrocinio'].includes(
+			cat.id
+		) && allPartners.some((p) => p.category === cat.id)
 );
 
 const quickNavItems = [
 	{ href: '#organizzatori', label: sponsor.jumpOrganizers, icon: Building2 },
-	{ href: '#patrocini', label: sponsor.jumpPatronage, icon: Shield },
+	...(collaborationCategory
+		? [
+				{
+					href: `#${collaborationCategory.id}`,
+					label: collaborationCategory.title,
+					icon: collaborationCategory.icon,
+				},
+			]
+		: []),
 	{ href: '#contributi', label: sponsor.jumpContribution, icon: Heart },
+	{ href: '#sostenibilita', label: sponsor.jumpSustainability, icon: Leaf },
+	{ href: '#patrocini', label: sponsor.jumpPatronage, icon: Shield },
 	...extraSponsorCategories.map((cat) => ({
 		href: `#${cat.id}`,
 		label: cat.title,
 		icon: cat.icon,
 	})),
-	{ href: '#sostenibilita', label: sponsor.jumpSustainability, icon: Leaf },
 	{ href: '#diventa-sponsor', label: sponsor.jumpTiers, icon: Star },
 	{ href: '#press-kit', label: sponsor.jumpPressKit, icon: Download },
 ];

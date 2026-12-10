@@ -21,17 +21,17 @@ export interface PartnerCategory {
 
 const PARTNER_CATEGORY_ORDER: Record<string, number> = {
 	organizzatore: 1,
-	patrocinio: 2,
+	collaboration: 2,
 	contributo: 3,
-	sponsor_premium: 4,
-	sponsor_gold: 5,
-	sponsor_silver: 6,
-	sponsor_bronze: 7,
-	sponsor_tecnico: 8,
-	sponsor: 9,
-	collaboration: 10,
-	mobility: 11,
-	sostenibilita: 12,
+	sostenibilita: 4,
+	patrocinio: 5,
+	sponsor_premium: 6,
+	sponsor_gold: 7,
+	sponsor_silver: 8,
+	sponsor_bronze: 9,
+	sponsor_tecnico: 10,
+	sponsor: 11,
+	mobility: 12,
 };
 
 export function getPartnerCategories(locale?: string): PartnerCategory[] {
