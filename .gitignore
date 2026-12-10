@@ -33,3 +33,6 @@ pnpm-debug.log*
 *.log
 *.out
 *.synctex.gz
+
+#Per local ai Cline
+.clinerules
