@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="it" data-theme="cisf27">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>CISF27 Bologna — Form Iscrizione Ausiliari (Bozza v1)</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://cdn.jsdelivr.net/npm/daisyui@4.12.23/dist/full.min.css"
+			rel="stylesheet"
+			type="text/css"
+		/>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						colors: {
+							brand: {
+								red: '#9e2a2b',
+								burgundy: '#540b0e',
+								terracotta: '#c95d3b',
+								amber: '#e09f3e',
+								sand: '#f7f4ee',
+								navy: '#1f2430',
+								accent: '#335c67',
+							},
+						},
+						fontFamily: { sans: ['Nunito', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+					},
+				},
+				daisyui: {
+					themes: [
+						{
+							cisf27: {
+								primary: '#9e2a2b',
+								secondary: '#540b0e',
+								accent: '#d97706',
+								neutral: '#1f2430',
+								'base-100': '#ffffff',
+								'base-200': '#faf7f2',
+								'base-300': '#ede6d8',
+								info: '#335c67',
+								success: '#15803d',
+								warning: '#d97706',
+								error: '#b91c1c',
+							},
+						},
+					],
+				},
+			};
+		</script>
+		<style>
+			:root {
+				--bg-cream: #faf7f2;
+				--bg-card: rgba(255, 255, 255, 0.95);
+				--border-cisf: rgba(158, 42, 43, 0.22);
+			}
+			body {
+				background-color: var(--bg-cream);
+				color: #1e2530;
+				font-family: 'Nunito', sans-serif;
+				min-height: 100vh;
+				background-image:
+					radial-gradient(at 0% 0%, rgba(158, 42, 43, 0.05) 0, transparent 50%),
+					radial-gradient(at 100% 100%, rgba(224, 159, 62, 0.06) 0, transparent 50%);
+			}
+			h1,
+			h2,
+			h3 {
+				font-family: 'Playfair Display', serif;
+			}
+			.cisf-card {
+				background: var(--bg-card);
+				border: 1px solid var(--border-cisf);
+				border-radius: 1.25rem;
+				box-shadow: 0 10px 30px -10px rgba(84, 11, 14, 0.07);
+			}
+			.badge-bologna {
+				background: linear-gradient(135deg, rgba(158, 42, 43, 0.12), rgba(224, 159, 62, 0.15));
+				border: 1px solid rgba(158, 42, 43, 0.25);
+				color: #540b0e;
+			}
+			.inp {
+				width: 100%;
+				font-size: 0.75rem;
+				padding: 0.625rem;
+				border-radius: 0.75rem;
+				border: 1px solid #d1d5db;
+				background: #fff;
+			}
+			.inp:focus {
+				outline: none;
+				border-color: #9e2a2b;
+			}
+			.lbl {
+				display: block;
+				font-size: 0.75rem;
+				font-weight: 700;
+				color: #1f2937;
+				margin-bottom: 0.25rem;
+			}
+			.opt {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				padding: 0.625rem;
+				border-radius: 0.75rem;
+				border: 1px solid #e5e7eb;
+				background: #fff;
+				cursor: pointer;
+				font-size: 0.75rem;
+				transition: border-color 0.15s;
+			}
+			.opt:hover {
+				border-color: #9e2a2b;
+			}
+			.opt:has(:checked) {
+				border-color: #9e2a2b;
+				background: rgba(254, 242, 242, 0.6);
+				font-weight: 700;
+				color: #540b0e;
+			}
+			.sec-title {
+				font-size: 0.875rem;
+				font-weight: 700;
+				color: #540b0e;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				margin-bottom: 0.75rem;
+			}
+		</style>
+	</head>
+	<body class="antialiased selection:bg-red-900 selection:text-white">
+		<header class="sticky top-0 z-40 border-b border-amber-900/15 bg-white/95 backdrop-blur-md">
+			<div
+				class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6"
+			>
+				<div class="flex items-center gap-3">
+					<div
+						class="from-brand-red to-brand-burgundy flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br font-serif text-lg font-black text-white shadow-sm"
+					>
+						C27
+					</div>
+					<div>
+						<div class="flex items-center gap-2">
+							<span class="text-brand-burgundy font-serif text-base font-bold tracking-wide"
+								>CISF27 BOLOGNA</span
+							>
+							<span
+								class="rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800"
+								>BOZZA AUSILIARI v1 — REVISIONE CO</span
+							>
+						</div>
+						<p class="text-[11px] font-medium text-gray-500">
+							Form iscrizione Ausiliari — bozza per l'approvazione del Comitato Organizzatore
+						</p>
+					</div>
+				</div>
+				<button
+					type="button"
+					onclick="toggleModal('modal-ruolo', true)"
+					class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 transition hover:bg-amber-100"
+				>
+					📋 Cosa fa un ausiliario
+				</button>
+			</div>
+		</header>
+
+		<section class="mx-auto max-w-4xl px-4 pt-8 pb-3 text-center">
+			<div
+				class="badge-bologna mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold tracking-wider uppercase"
+			>
+				📅 Bologna • 19 - 23 Aprile 2027
+			</div>
+			<h1 class="text-brand-burgundy text-3xl font-extrabold tracking-tight sm:text-5xl">
+				Iscrizione
+				<span
+					class="from-brand-red via-brand-terracotta to-brand-amber bg-gradient-to-r bg-clip-text text-transparent"
+					>Ausiliari</span
+				>
+				CISF27
+			</h1>
+			<p class="mx-auto mt-2 max-w-2xl text-base font-medium text-gray-600 sm:text-lg">
+				Conferenza Italiana degli Studenti di Fisica —
+				<span class="font-bold text-gray-800">AISF</span>
+			</p>
+			<div
+				class="mt-3 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 px-4 py-1.5 text-xs text-gray-600"
+			>
+				<span class="text-brand-red font-bold">🇮🇹 Lingua ufficiale: Italiano</span
+				><span class="text-gray-300">|</span>
+				<span
+					>La Conferenza è interamente in italiano:
+					<strong>è essenziale un'ottima padronanza</strong> almeno passiva.</span
+				>
+			</div>
+
+			<div id="wizard-stepper" class="mx-auto mt-7 max-w-3xl">
+				<div class="relative flex items-center justify-between">
+					<div
+						class="absolute top-1/2 left-0 -z-10 h-1 w-full -translate-y-1/2 rounded bg-gray-200"
+					></div>
+					<div
+						id="stepper-progress"
+						class="bg-brand-red absolute top-1/2 left-0 -z-10 h-1 -translate-y-1/2 rounded transition-all duration-300"
+						style="width: 0%"
+					></div>
+				</div>
+			</div>
+		</section>
+
+		<main class="mx-auto max-w-4xl px-4 pt-4 pb-24">
+			<!-- STEP 0: RUOLO & QUOTA -->
+			<div id="step-panel-0" class="form-step">
+				<div class="cisf-card mb-8 p-6 sm:p-10">
+					<div class="mb-6 flex items-center gap-3">
+						<div
+							class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-sm font-bold text-amber-800"
+						>
+							01
+						</div>
+						<div>
+							<h2 class="text-brand-burgundy text-2xl font-bold sm:text-3xl">
+								Il Ruolo & la Quota
+							</h2>
+							<p class="text-xs text-gray-600 sm:text-sm">
+								Leggi cosa significa essere Ausiliario prima di candidarti
+							</p>
+						</div>
+					</div>
+
+					<div
+						class="mb-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm leading-relaxed text-amber-950"
+					>
+						Gli <strong>Ausiliari</strong> sono persone che affiancano il Comitato Organizzatore
+						come <strong>supporto operativo durante la conferenza</strong>: accoglienza, logistica,
+						allestimenti, sicurezza e stewarding, spostamenti. In cambio hanno il
+						<strong>posto garantito, al di fuori del numero limite di partecipanti</strong>, e
+						partecipano alla conferenza.
+					</div>
+
+					<div class="sec-title">Quota di partecipazione</div>
+					<label
+						class="relative flex flex-col gap-4 rounded-2xl border-2 border-amber-600 bg-amber-50/20 p-5 shadow-xs sm:flex-row sm:items-center"
+					>
+						<input type="radio" name="quota" value="senza_letto" checked class="sr-only" />
+						<div class="flex-1">
+							<span
+								class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold tracking-wider text-amber-800 uppercase"
+								>Posto garantito</span
+							>
+							<div class="text-brand-burgundy mt-2 text-xl font-bold">
+								Senza Alloggio — Quota Agevolata Ausiliari
+							</div>
+							<p class="mt-1 text-xs text-gray-600">
+								Partecipazione a tutti gli eventi, conferenze e kit. Pernottamento in piena
+								autonomia a Bologna (a carico tuo). È l'<strong>unica formula</strong> prevista per
+								gli Ausiliari.
+							</p>
+						</div>
+						<div class="text-3xl font-extrabold text-amber-700">€50</div>
+					</label>
+
+					<div
+						class="mt-4 flex items-start gap-2.5 rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-950"
+					>
+						<span class="shrink-0 text-sm">🚗</span>
+						<div>
+							<strong>Rimborso spese per chi mette a disposizione l'auto:</strong> chi ci mette a
+							disposizione il proprio mezzo vedrà rimborsate le spese (carburante, pedaggi,
+							parcheggi). Le modalità e i massimali verranno comunicati dal CO.
+						</div>
+					</div>
+
+					<label
+						class="mt-6 flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 hover:bg-gray-50/60"
+					>
+						<input type="checkbox" id="check-ruolo" class="text-brand-red mt-0.5 rounded" />
+						<span class="text-xs text-gray-700"
+							>Ho letto la descrizione del ruolo e sono consapevole che l'Ausiliario
+							<strong>lavora attivamente per il CO</strong> durante la conferenza, con turni e
+							compiti assegnati dal CO, e che il posto è garantito
+							<strong>solo a fronte dell'impegno effettivo</strong>.</span
+						>
+					</label>
+
+					<div
+						class="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50/80 p-3.5 text-xs text-amber-950"
+					>
+						<span class="shrink-0 text-sm font-black text-amber-700">❗</span>
+						<div>
+							<strong>Avvertenza:</strong>
+							<em>qualsiasi dichiarazione non veritiera comporterà il rigetto della candidatura</em
+							>. Se commetti un errore, scrivi subito al CO:
+							<a href="mailto:cisf27@ai-sf.it" class="text-brand-burgundy font-bold underline"
+								>cisf27@ai-sf.it</a
+							>.
+						</div>
+					</div>
+
+					<div class="mt-8 flex justify-end">
+						<button type="button" onclick="goToStep(1)" class="btn-next">
+							Continua: Chi sei? →
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- STEP 1: ANAGRAFICA -->
+			<div id="step-panel-1" class="form-step hidden">
+				<div class="cisf-card mb-8 p-6 sm:p-10">
+					<div class="mb-6 flex items-center gap-3">
+						<div
+							class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-sm font-bold text-blue-900"
+						>
+							02
+						</div>
+						<div>
+							<h2 class="text-brand-burgundy text-2xl font-bold sm:text-3xl">
+								Dati Anagrafici & AISF
+							</h2>
+							<p class="text-xs text-gray-600 sm:text-sm">Chi sei e da dove vieni</p>
+						</div>
+					</div>
+
+					<div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Nome (da documento)</label
+							><input id="in-nome" type="text" class="inp" placeholder="Es. Laura" />
+						</div>
+						<div>
+							<label class="lbl">Cognome (da documento)</label
+							><input id="in-cognome" type="text" class="inp" placeholder="Es. Bassi" />
+						</div>
+						<div>
+							<label class="lbl">Email per comunicazioni CISF27</label
+							><input type="email" class="inp" placeholder="nome.cognome@studio.unibo.it" />
+						</div>
+						<div>
+							<label class="lbl">Numero di telefono (per contatto durante l'evento)</label
+							><input type="tel" class="inp" placeholder="+39 ..." />
+						</div>
+						<div>
+							<label class="lbl">Soprannome per il Badge (Facoltativo)</label
+							><input type="text" class="inp" placeholder="Come vuoi essere chiamatə?" />
+						</div>
+						<div>
+							<label class="lbl">Pronomi (Facoltativo)</label
+							><input type="text" class="inp" placeholder="Es. lui, lei, lə, they/them..." />
+						</div>
+					</div>
+
+					<div class="mb-6">
+						<label class="lbl">Genere (Facoltativo)</label>
+						<div class="grid grid-cols-2 gap-2 sm:grid-cols-5" id="genere-opts"></div>
+						<div id="box-genere-altro" class="mt-2 hidden">
+							<input type="text" class="inp" placeholder="Specifica (facoltativo)..." />
+						</div>
+					</div>
+
+					<div class="sec-title">Percorso di studi / lavoro</div>
+					<div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Ateneo / Università</label
+							><input type="text" class="inp" placeholder="Es. Università di Bologna" />
+						</div>
+						<div>
+							<label class="lbl">Corso di Laurea</label
+							><input type="text" class="inp" placeholder="Es. Laurea in Fisica..." />
+						</div>
+						<div>
+							<label class="lbl">Livello di studio attuale</label>
+							<select class="inp">
+								<option>Seleziona...</option>
+								<option>Triennale</option>
+								<option>Magistrale</option>
+								<option>Ciclo unico</option>
+								<option>Dottorato</option>
+								<option>Laureatə / Altro</option>
+							</select>
+						</div>
+						<div>
+							<label class="lbl">Città di residenza / domicilio durante l'evento</label
+							><input type="text" class="inp" placeholder="Es. Bologna (zona Navile)" />
+						</div>
+					</div>
+
+					<div class="sec-title">Associazione AISF</div>
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Sei iscrittə ad AISF?</label>
+							<select id="sel-aisf" class="inp" onchange="toggleAisf(this.value)">
+								<option value="">Seleziona...</option>
+								<option value="si">Sì</option>
+								<option value="no">No</option>
+							</select>
+						</div>
+						<div id="box-lc" class="hidden">
+							<label class="lbl">Comitato Locale di appartenenza</label
+							><input type="text" class="inp" placeholder="Es. LC Bologna" />
+						</div>
+					</div>
+
+					<div class="mt-8 flex justify-between">
+						<button type="button" onclick="goToStep(0)" class="btn-back">← Indietro</button>
+						<button type="button" onclick="goToStep(2)" class="btn-next">
+							Continua: Disponibilità →
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- STEP 2: DISPONIBILITA -->
+			<div id="step-panel-2" class="form-step hidden">
+				<div class="cisf-card mb-8 p-6 sm:p-10">
+					<div class="mb-6 flex items-center gap-3">
+						<div
+							class="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-100 text-sm font-bold text-purple-900"
+						>
+							03
+						</div>
+						<div>
+							<h2 class="text-brand-burgundy text-2xl font-bold sm:text-3xl">
+								Disponibilità di Tempo
+							</h2>
+							<p class="text-xs text-gray-600 sm:text-sm">
+								Serve per costruire i turni: sii realista, preferiamo saperlo ora
+							</p>
+						</div>
+					</div>
+
+					<label class="lbl"
+						>Hai <strong>completa disponibilità</strong> dal 19 al 23 aprile 2027 (mattina,
+						pomeriggio e sera)?</label
+					>
+					<div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+						<label class="opt"
+							><input
+								type="radio"
+								name="disp"
+								value="piena"
+								class="text-brand-red"
+								onchange="toggleDisp(this.value)"
+							/>
+							Sì, completa disponibilità per tutta la conferenza</label
+						>
+						<label class="opt"
+							><input
+								type="radio"
+								name="disp"
+								value="parziale"
+								class="text-brand-red"
+								onchange="toggleDisp(this.value)"
+							/>
+							No, ho disponibilità parziale</label
+						>
+					</div>
+
+					<div
+						id="box-disp"
+						class="hidden space-y-4 rounded-2xl border border-purple-200 bg-purple-50/40 p-4"
+					>
+						<div>
+							<label class="lbl"
+								>In quali giorni e fasce orarie sei disponibile? (spunta tutto ciò che vale)</label
+							>
+							<div class="overflow-x-auto">
+								<table
+									class="w-full border-separate border-spacing-1 text-center text-xs"
+									id="tab-disp"
+								></table>
+							</div>
+						</div>
+						<div>
+							<label class="lbl"
+								>Quali sono i tuoi vincoli? (lezioni, esami, lavoro, treni di ritorno...)</label
+							>
+							<textarea
+								rows="3"
+								class="inp"
+								placeholder="Es. Giovedì ho un esame al mattino, devo ripartire venerdì alle 18..."
+							></textarea>
+						</div>
+					</div>
+
+					<div class="sec-title mt-6">Prima e dopo l'evento</div>
+					<div class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+						<label class="opt"
+							><input type="checkbox" class="text-brand-red rounded" /> Disponibile per
+							<strong>allestimento</strong> nei giorni precedenti</label
+						>
+						<label class="opt"
+							><input type="checkbox" class="text-brand-red rounded" /> Disponibile per
+							<strong>smontaggio</strong> a fine evento</label
+						>
+						<label class="opt"
+							><input type="checkbox" class="text-brand-red rounded" /> Disponibile a
+							<strong>turni serali / notturni</strong> (evento sociale)</label
+						>
+						<label class="opt"
+							><input type="checkbox" class="text-brand-red rounded" /> Disponibile a
+							<strong>turni molto presto</strong> la mattina (prima delle 7:30)</label
+						>
+					</div>
+
+					<div class="mb-2">
+						<label class="lbl"
+							>Disponibilità a riunioni (online) di preparazione prima dell'evento</label
+						>
+						<select class="inp">
+							<option>Seleziona...</option>
+							<option>Sì, anche settimanali</option>
+							<option>Sì, ma poche (mensili)</option>
+							<option>Solo una riunione finale</option>
+							<option>No</option>
+						</select>
+					</div>
+
+					<div class="mt-8 flex justify-between">
+						<button type="button" onclick="goToStep(1)" class="btn-back">← Indietro</button>
+						<button type="button" onclick="goToStep(3)" class="btn-next">
+							Continua: Competenze →
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- STEP 3: COMPETENZE & ESPERIENZE -->
+			<div id="step-panel-3" class="form-step hidden">
+				<div class="cisf-card mb-8 p-6 sm:p-10">
+					<div class="mb-6 flex items-center gap-3">
+						<div
+							class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-sm font-bold text-red-900"
+						>
+							04
+						</div>
+						<div>
+							<h2 class="text-brand-burgundy text-2xl font-bold sm:text-3xl">
+								Competenze & Esperienze
+							</h2>
+							<p class="text-xs text-gray-600 sm:text-sm">Dove sei più utile al CO?</p>
+						</div>
+					</div>
+
+					<div class="sec-title">Esperienza nella gestione di eventi</div>
+					<div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Hai già partecipato all'organizzazione di eventi?</label>
+							<select id="sel-exp" class="inp" onchange="toggleExp(this.value)">
+								<option value="">Seleziona...</option>
+								<option value="no">Nessuna esperienza</option>
+								<option value="poca">Poca (1-2 eventi, piccoli)</option>
+								<option value="media">Media (più eventi o eventi medi)</option>
+								<option value="molta">Molta (eventi grandi / ruoli di responsabilità)</option>
+							</select>
+						</div>
+						<div>
+							<label class="lbl"
+								>Hai già partecipato / collaborato a edizioni di CISF o eventi AISF?</label
+							>
+							<select class="inp">
+								<option>Seleziona...</option>
+								<option>Mai</option>
+								<option>Come partecipante</option>
+								<option>Come staff / ausiliario</option>
+								<option>Come membro di un CO</option>
+							</select>
+						</div>
+					</div>
+					<div id="box-exp" class="mb-6 hidden">
+						<label class="lbl"
+							>Descrivi le tue esperienze (evento, anno, ruolo, cosa facevi, quanti partecipanti
+							circa)</label
+						>
+						<textarea
+							rows="4"
+							class="inp"
+							placeholder="Es. Staff alla Notte dei Ricercatori 2025: accoglienza e gestione code, ~800 persone..."
+						></textarea>
+					</div>
+
+					<div class="sec-title">Dove puoi aiutarci? (scegli quanti vuoi)</div>
+					<div class="mb-6 grid grid-cols-1 gap-2 sm:grid-cols-2" id="ruoli-opts"></div>
+
+					<div class="sec-title">Competenze utili per organizzazione e sicurezza</div>
+					<div class="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-2" id="comp-opts"></div>
+					<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Livello di inglese (per ospiti / partner internazionali)</label>
+							<select class="inp">
+								<option>Seleziona...</option>
+								<option>Base</option>
+								<option>Intermedio</option>
+								<option>Avanzato</option>
+								<option>Madrelingua / C1-C2</option>
+							</select>
+						</div>
+						<div>
+							<label class="lbl"
+								>Altre competenze o strumenti che ritieni utili (Facoltativo)</label
+							>
+							<input
+								type="text"
+								class="inp"
+								placeholder="Es. foto/video, grafica, bricolage, elettricista..."
+							/>
+						</div>
+					</div>
+
+					<div class="mt-8 flex justify-between">
+						<button type="button" onclick="goToStep(2)" class="btn-back">← Indietro</button>
+						<button type="button" onclick="goToStep(4)" class="btn-next">
+							Continua: Mezzi & Logistica →
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- STEP 4: MEZZI & LOGISTICA -->
+			<div id="step-panel-4" class="form-step hidden">
+				<div class="cisf-card mb-8 p-6 sm:p-10">
+					<div class="mb-6 flex items-center gap-3">
+						<div
+							class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-sm font-bold text-emerald-900"
+						>
+							05
+						</div>
+						<div>
+							<h2 class="text-brand-burgundy text-2xl font-bold sm:text-3xl">
+								Mezzi, Logistica & Safe
+							</h2>
+							<p class="text-xs text-gray-600 sm:text-sm">
+								Auto a disposizione, patente, alimentazione ed esigenze di sicurezza
+							</p>
+						</div>
+					</div>
+
+					<div class="sec-title">Auto / mezzo di trasporto</div>
+					<label class="lbl"
+						>Hai un'auto (o altro mezzo) che puoi mettere a disposizione del CO durante
+						l'evento?</label
+					>
+					<div class="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+						<label class="opt"
+							><input
+								type="radio"
+								name="auto"
+								value="si"
+								class="text-brand-red"
+								onchange="toggleAuto(this.value)"
+							/>
+							Sì, con rimborso spese</label
+						>
+						<label class="opt"
+							><input
+								type="radio"
+								name="auto"
+								value="forse"
+								class="text-brand-red"
+								onchange="toggleAuto(this.value)"
+							/>
+							Forse / da concordare</label
+						>
+						<label class="opt"
+							><input
+								type="radio"
+								name="auto"
+								value="no"
+								class="text-brand-red"
+								onchange="toggleAuto(this.value)"
+							/>
+							No</label
+						>
+					</div>
+					<div
+						id="box-auto"
+						class="mb-6 hidden rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4"
+					>
+						<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+							<div>
+								<label class="lbl">Tipo di mezzo</label>
+								<select class="inp">
+									<option>Seleziona...</option>
+									<option>Utilitaria / berlina</option>
+									<option>Station wagon / SUV</option>
+									<option>Monovolume</option>
+									<option>Furgone / van</option>
+									<option>Altro</option>
+								</select>
+							</div>
+							<div>
+								<label class="lbl">Posti disponibili (autista escluso) e capienza bagagliaio</label>
+								<input type="text" class="inp" placeholder="Es. 4 posti, bagagliaio grande" />
+							</div>
+							<div>
+								<label class="lbl">Da quanti anni hai la patente B?</label>
+								<input type="number" min="0" class="inp" placeholder="Es. 3" />
+							</div>
+							<div>
+								<label class="lbl"
+									>La polizza assicurativa copre guidatori diversi dal proprietario?</label
+								>
+								<select class="inp">
+									<option>Seleziona...</option>
+									<option>Sì</option>
+									<option>No</option>
+									<option>Non so</option>
+								</select>
+							</div>
+							<div class="sm:col-span-2">
+								<label class="lbl"
+									>Disponibilità: trasporto materiali, navette tra le sedi, trasferimento
+									ospiti?</label
+								>
+								<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+									<label class="opt"
+										><input type="checkbox" class="text-brand-red rounded" /> Materiali</label
+									>
+									<label class="opt"
+										><input type="checkbox" class="text-brand-red rounded" /> Navette
+										partecipanti</label
+									>
+									<label class="opt"
+										><input type="checkbox" class="text-brand-red rounded" /> Ospiti /
+										relatori</label
+									>
+								</div>
+							</div>
+						</div>
+						<p class="mt-3 text-[11px] text-emerald-900">
+							🧾 Le spese documentate (carburante, pedaggi, parcheggio) verranno rimborsate dal CO
+							secondo le modalità comunicate in seguito.
+						</p>
+					</div>
+					<div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Hai la patente B?</label>
+							<select class="inp">
+								<option>Seleziona...</option>
+								<option>Sì</option>
+								<option>No</option>
+							</select>
+						</div>
+						<div>
+							<label class="lbl">Come ti sposterai a Bologna durante l'evento?</label>
+							<select class="inp">
+								<option>Seleziona...</option>
+								<option>A piedi / bici</option>
+								<option>Mezzi pubblici</option>
+								<option>Auto propria</option>
+								<option>Altro</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="sec-title">Alimentazione</div>
+					<div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+						<div>
+							<label class="lbl">Regime alimentare principale</label>
+							<select class="inp">
+								<option>Onnivoro</option>
+								<option>Vegetariano</option>
+								<option>Vegano</option>
+								<option>Kosher</option>
+								<option>Halal</option>
+								<option>Altro</option>
+							</select>
+						</div>
+						<div>
+							<label class="lbl">Allergie o intolleranze alimentari (Facoltativo)</label>
+							<input type="text" class="inp" placeholder="Es. glutine, frutta a guscio..." />
+						</div>
+					</div>
+
+					<div class="sec-title">Sicurezza & Accessibilità</div>
+					<div class="space-y-3 rounded-2xl border border-gray-200 bg-gray-50 p-4">
+						<div>
+							<label class="lbl"
+								>Eventuali limitazioni fisiche che incidono sui compiti (es. sollevare pesi, stare
+								in piedi a lungo) — Facoltativo</label
+							>
+							<textarea
+								rows="2"
+								class="inp"
+								placeholder="Trattate in via confidenziale dal CO..."
+							></textarea>
+						</div>
+						<div>
+							<label class="lbl">Contatto di emergenza (nome e telefono)</label>
+							<input type="text" class="inp" placeholder="Es. Mario Rossi, +39 ..." />
+						</div>
+					</div>
+
+					<div class="mt-8 flex justify-between">
+						<button type="button" onclick="goToStep(3)" class="btn-back">← Indietro</button>
+						<button type="button" onclick="goToStep(5)" class="btn-next">
+							Continua: Riepilogo →
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- STEP 5: RIEPILOGO & INVIO -->
+			<div id="step-panel-5" class="form-step hidden">
+				<div class="cisf-card mb-8 p-6 sm:p-10">
+					<div class="mb-6 flex items-center gap-3">
+						<div
+							class="flex h-10 w-10 items-center justify-center rounded-xl bg-green-100 text-sm font-bold text-green-900"
+						>
+							06
+						</div>
+						<div>
+							<h2 class="text-brand-burgundy text-2xl font-bold sm:text-3xl">
+								Motivazione & Invio Candidatura
+							</h2>
+							<p class="text-xs text-gray-600 sm:text-sm">Ultimo passo prima di inviare</p>
+						</div>
+					</div>
+
+					<div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+						<div class="mb-1 flex items-center justify-between">
+							<label class="lbl text-brand-burgundy !mb-0"
+								>Perché vuoi fare l'Ausiliario? Cosa puoi portare al CO?</label
+							>
+							<span id="char-counter" class="font-mono text-[11px] text-gray-500">0 / 600</span>
+						</div>
+						<textarea
+							rows="4"
+							maxlength="600"
+							class="inp border-amber-300"
+							oninput="
+								document.getElementById('char-counter').textContent = this.value.length + ' / 600'
+							"
+							placeholder="Raccontaci in poche righe la tua motivazione..."
+						></textarea>
+					</div>
+
+					<div class="mb-6 rounded-2xl border border-gray-200 bg-gray-50 p-4">
+						<h3 class="mb-3 text-xs font-bold tracking-wider text-gray-600 uppercase">
+							📋 Mini-Riepilogo
+						</h3>
+						<div class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+							<div class="rounded-xl border border-gray-200 bg-white p-3">
+								<span class="block text-[10px] text-gray-400 uppercase">Quota</span
+								><strong class="text-brand-burgundy text-sm">€50 — Senza alloggio</strong>
+							</div>
+							<div class="rounded-xl border border-gray-200 bg-white p-3">
+								<span class="block text-[10px] text-gray-400 uppercase">Disponibilità</span
+								><strong id="sum-disp" class="text-brand-burgundy text-sm">Non indicata</strong>
+							</div>
+							<div class="rounded-xl border border-gray-200 bg-white p-3">
+								<span class="block text-[10px] text-gray-400 uppercase">Auto a disposizione</span
+								><strong id="sum-auto" class="text-brand-burgundy text-sm">Non indicato</strong>
+							</div>
+						</div>
+					</div>
+
+					<div class="mb-6 rounded-2xl border border-gray-200 bg-white p-5">
+						<h4 class="mb-3 text-xs font-bold tracking-wider text-gray-500 uppercase">
+							Cosa accadrà dopo l'invio?
+						</h4>
+						<div class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+							<div class="flex items-start gap-2">
+								<span
+									class="bg-brand-red flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+									>1</span
+								><span
+									>Riceverai una <strong>mail di conferma</strong> con il riepilogo delle
+									risposte.</span
+								>
+							</div>
+							<div class="flex items-start gap-2">
+								<span
+									class="bg-brand-red flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+									>2</span
+								><span
+									>Il CO valuterà disponibilità, competenze e mezzi per comporre la squadra.
+									<em>[data esiti da definire]</em></span
+								>
+							</div>
+							<div class="flex items-start gap-2">
+								<span
+									class="bg-brand-red flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white"
+									>3</span
+								><span
+									>In caso di esito positivo dovrai versare la <strong>quota di €50</strong> entro
+									il termine comunicato dal CO.</span
+								>
+							</div>
+						</div>
+					</div>
+
+					<div class="mb-6 space-y-3 rounded-xl border border-gray-200 bg-white p-4 text-xs">
+						<label class="flex cursor-pointer items-start gap-2.5"
+							><input type="checkbox" class="text-brand-red mt-0.5 rounded" />
+							<span class="text-gray-700"
+								>Dichiaro di aver preso visione dell'<strong
+									>Informativa sul Trattamento dei Dati Personali di AISF</strong
+								>
+								(art. 13 GDPR) su
+								<a
+									href="https://ai-sf.it/Informativa_Privacy_AISF.pdf"
+									target="_blank"
+									class="text-brand-red font-bold underline"
+									>ai-sf.it/Informativa_Privacy_AISF.pdf</a
+								>
+								e acconsento al trattamento dei dati ai soli fini della selezione e gestione della
+								CISF27.</span
+							></label
+						>
+						<label class="flex cursor-pointer items-start gap-2.5"
+							><input type="checkbox" class="text-brand-red mt-0.5 rounded" />
+							<span class="text-gray-700"
+								><strong>Veridicità:</strong> dichiaro che le informazioni del modulo corrispondono
+								al vero. Sono consapevole che
+								<em>dichiarazioni mendaci comporteranno l'esclusione</em> da CISF27.</span
+							></label
+						>
+						<label class="flex cursor-pointer items-start gap-2.5"
+							><input type="checkbox" class="text-brand-red mt-0.5 rounded" />
+							<span class="text-gray-700"
+								><strong>Impegno:</strong> se selezionatə, mi impegno a rispettare turni e compiti
+								assegnati dal CO e a versare la quota di €50 entro il termine indicato. In caso di
+								rinuncia tardiva, il CO potrà riassegnare il posto.</span
+							></label
+						>
+						<label class="flex cursor-pointer items-start gap-2.5"
+							><input type="checkbox" class="text-brand-red mt-0.5 rounded" />
+							<span class="text-gray-700"
+								><strong>Sicurezza:</strong> mi impegno a seguire le indicazioni di sicurezza del CO
+								e il Codice Etico AISF durante tutto l'evento.</span
+							></label
+						>
+					</div>
+
+					<div class="flex items-center justify-between pt-2">
+						<button type="button" onclick="goToStep(4)" class="btn-back">← Indietro</button>
+						<button
+							type="button"
+							onclick="toggleModal('modal-success', true)"
+							class="from-brand-red via-brand-terracotta to-brand-amber rounded-xl bg-gradient-to-r px-8 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:opacity-95 sm:text-base"
+						>
+							🚀 Invia Candidatura Ausiliario
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- MODALE SUCCESSO -->
+			<div
+				id="modal-success"
+				class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+			>
+				<div class="cisf-card w-full max-w-lg bg-white p-6 text-center shadow-2xl sm:p-8">
+					<div
+						class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl text-emerald-700"
+					>
+						✓
+					</div>
+					<h3 class="mb-2 text-2xl font-extrabold text-gray-900">Candidatura Registrata!</h3>
+					<p class="mb-4 text-xs text-gray-600 sm:text-sm">
+						Grazie per esserti candidatə come <strong>Ausiliario CISF27 Bologna</strong>. Ti abbiamo
+						inviato una ricevuta di conferma via email e il CO ti contatterà con l'esito.
+					</p>
+					<div class="mb-4 rounded-lg bg-gray-100 p-2.5 text-[11px] text-gray-500">
+						Anteprima interattiva per l'approvazione del CO (Bozza Ausiliari v1).
+					</div>
+					<button
+						type="button"
+						onclick="
+							toggleModal('modal-success', false);
+							goToStep(0);
+						"
+						class="bg-brand-red hover:bg-brand-burgundy w-full rounded-xl py-2.5 text-xs font-bold text-white transition"
+					>
+						Torna all'Inizio del Form
+					</button>
+				</div>
+			</div>
+
+			<!-- MODALE RUOLO -->
+			<div
+				id="modal-ruolo"
+				class="fixed inset-0 z-50 flex hidden items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+			>
+				<div
+					class="cisf-card max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-white p-6 shadow-2xl sm:p-8"
+				>
+					<div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-4">
+						<h3 class="text-brand-burgundy text-xl font-bold">Cosa fa un Ausiliario CISF27</h3>
+						<button
+							type="button"
+							onclick="toggleModal('modal-ruolo', false)"
+							class="h-8 w-8 rounded-lg bg-gray-100 font-bold text-gray-600 hover:bg-gray-200"
+						>
+							✕
+						</button>
+					</div>
+					<div class="space-y-3 text-sm leading-relaxed text-gray-700">
+						<p>
+							CISF27 si terrà a Bologna dal <strong>19 al 23 aprile 2027</strong>. Gli Ausiliari
+							sono il braccio operativo del Comitato Organizzatore.
+						</p>
+						<ul class="list-inside list-disc space-y-1">
+							<li><strong>Accoglienza e registrazione</strong> dei partecipanti e degli ospiti.</li>
+							<li>
+								<strong>Logistica e allestimento</strong> di aule, coffee break, materiali, kit.
+							</li>
+							<li>
+								<strong>Sicurezza e stewarding</strong>: gestione dei flussi, supporto in caso di
+								emergenza, presidio degli ingressi.
+							</li>
+							<li>
+								<strong>Spostamenti</strong> tra le sedi e trasporto di materiali, con eventuale
+								auto propria (spese rimborsate).
+							</li>
+							<li><strong>Supporto agli eventi sociali</strong> serali.</li>
+						</ul>
+						<p class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+							<strong>In cambio:</strong> posto garantito fuori dal numero limite di partecipanti,
+							quota agevolata di €50 (senza alloggio), partecipazione alla conferenza
+							compatibilmente con i turni.
+						</p>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<style>
+			.btn-next {
+				padding: 0.75rem 1.5rem;
+				border-radius: 0.75rem;
+				background: #9e2a2b;
+				color: #fff;
+				font-weight: 700;
+				font-size: 0.875rem;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+				transition: background 0.15s;
+			}
+			.btn-next:hover {
+				background: #540b0e;
+			}
+			.btn-back {
+				padding: 0.625rem 1.25rem;
+				border-radius: 0.75rem;
+				border: 1px solid #d1d5db;
+				color: #374151;
+				font-weight: 700;
+				font-size: 0.75rem;
+				transition: background 0.15s;
+			}
+			.btn-back:hover {
+				background: #f3f4f6;
+			}
+		</style>
+
+		<script>
+			const STEPS = [
+				'Ruolo & Quota',
+				'Dati & AISF',
+				'Disponibilità',
+				'Competenze',
+				'Mezzi & Safe',
+				'Riepilogo & Invio',
+			];
+			let currentStep = 0;
+
+			// Stepper
+			(function () {
+				const row = document.querySelector('#wizard-stepper .relative');
+				STEPS.forEach((s, i) => {
+					const b = document.createElement('button');
+					b.type = 'button';
+					b.className =
+						'step-indicator flex flex-col items-center group cursor-pointer focus:outline-none';
+					b.onclick = () => goToStep(i);
+					b.innerHTML = '<div></div><span></span>';
+					b.querySelector('div').textContent = i + 1;
+					b.querySelector('span').textContent = s;
+					row.appendChild(b);
+				});
+			})();
+
+			function goToStep(i) {
+				currentStep = i;
+				STEPS.forEach((_, k) =>
+					document.getElementById('step-panel-' + k).classList.toggle('hidden', k !== i)
+				);
+				document.querySelectorAll('.step-indicator').forEach((btn, k) => {
+					const c = btn.querySelector('div'),
+						l = btn.querySelector('span');
+					const base =
+						'w-9 h-9 rounded-full font-bold text-xs flex items-center justify-center border-2 shadow-md transition group-hover:scale-105 ';
+					if (k === i) {
+						c.className = base + 'bg-brand-red text-white border-white';
+						l.className = 'text-[11px] font-bold text-brand-burgundy mt-1.5 hidden sm:block';
+					} else if (k < i) {
+						c.className = base + 'bg-emerald-600 text-white border-white';
+						l.className = 'text-[11px] font-semibold text-emerald-800 mt-1.5 hidden sm:block';
+					} else {
+						c.className = base + 'bg-white text-gray-600 border-gray-300';
+						l.className = 'text-[11px] font-semibold text-gray-500 mt-1.5 hidden sm:block';
+					}
+				});
+				document.getElementById('stepper-progress').style.width =
+					(i / (STEPS.length - 1)) * 100 + '%';
+				window.scrollTo({ top: 120, behavior: 'smooth' });
+			}
+
+			function toggleModal(id, show) {
+				document.getElementById(id).classList.toggle('hidden', !show);
+			}
+			function toggleAisf(v) {
+				document.getElementById('box-lc').classList.toggle('hidden', v !== 'si');
+			}
+			function toggleExp(v) {
+				document.getElementById('box-exp').classList.toggle('hidden', !v || v === 'no');
+			}
+			function toggleDisp(v) {
+				document.getElementById('box-disp').classList.toggle('hidden', v !== 'parziale');
+				document.getElementById('sum-disp').textContent =
+					v === 'piena' ? 'Completa' : 'Parziale (vedi dettagli)';
+			}
+			function toggleAuto(v) {
+				document.getElementById('box-auto').classList.toggle('hidden', v === 'no');
+				document.getElementById('sum-auto').textContent = {
+					si: 'Sì',
+					forse: 'Da concordare',
+					no: 'No',
+				}[v];
+			}
+
+			// Generatori di opzioni
+			const mk = (id, type, items) => {
+				document.getElementById(id).innerHTML = items
+					.map(
+						(t) =>
+							`<label class="opt"><input type="${type}" class="rounded text-brand-red"> ${t}</label>`
+					)
+					.join('');
+			};
+			document.getElementById('genere-opts').innerHTML = [
+				'Donna',
+				'Uomo',
+				'Non-binario',
+				'Altro',
+				'Preferisco non dirlo',
+			]
+				.map(
+					(g) =>
+						`<label class="opt"><input type="radio" name="genere" value="${g}" class="text-brand-red" onchange="document.getElementById('box-genere-altro').classList.toggle('hidden',this.value!=='Altro')"> ${g}</label>`
+				)
+				.join('');
+			mk('ruoli-opts', 'checkbox', [
+				'🙋 Accoglienza e registrazione',
+				'📦 Logistica e allestimento aule',
+				'🛡️ Sicurezza e stewarding / controllo accessi',
+				'🚗 Autista / trasporto materiali e persone',
+				'🎤 Supporto tecnico (audio, video, proiezioni)',
+				'☕ Coffee break e catering',
+				'🎉 Supporto eventi sociali serali',
+				'📸 Foto, video e social',
+				'🧹 Riordino e smontaggio',
+				'🔁 Jolly: ovunque serva',
+			]);
+			mk('comp-opts', 'checkbox', [
+				'⛑️ Formazione primo soccorso / BLSD',
+				'🔥 Corso antincendio / sicurezza sul lavoro (D.Lgs. 81/08)',
+				'💪 Posso sollevare e spostare carichi pesanti',
+				'🗣️ Gestione di gruppi e situazioni di conflitto',
+				'🧑‍🔧 Competenze pratiche (bricolage, elettrico, montaggio)',
+				'🌍 Conosco bene Bologna e i trasporti locali',
+			]);
+			// Tabella disponibilità
+			const giorni = ['Lun 19', 'Mar 20', 'Mer 21', 'Gio 22', 'Ven 23'],
+				fasce = ['Mattina', 'Pomeriggio', 'Sera'];
+			document.getElementById('tab-disp').innerHTML =
+				'<tr><th></th>' +
+				fasce.map((f) => `<th class="font-bold text-brand-burgundy p-1">${f}</th>`).join('') +
+				'</tr>' +
+				giorni
+					.map(
+						(g) =>
+							`<tr><th class="text-left font-bold text-gray-700 p-1 whitespace-nowrap">${g}</th>` +
+							fasce
+								.map(
+									() =>
+										`<td class="bg-white border border-gray-200 rounded-lg p-2"><input type="checkbox" class="rounded text-brand-red"></td>`
+								)
+								.join('') +
+							'</tr>'
+					)
+					.join('');
+
+			goToStep(0);
+		</script>
+	</body>
+</html>
