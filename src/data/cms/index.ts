@@ -23,6 +23,7 @@ import type pageLinksBase from './it/pageLinks.json';
 import type statsBase from './it/stats.json';
 import type criteriaBase from './it/criteria.json';
 import type registrationBase from './it/registration.json';
+import type ausiliariBase from './it/ausiliari.json';
 
 // Canonical single-language CMS catalogs (shared across all locales)
 const canonicalModules = import.meta.glob<Record<string, unknown>>('./*.json', {
@@ -171,6 +172,7 @@ export function getCmsData(locale: string = 'it') {
 	const stt = getCatalog('stats', locale);
 	const cr = getCatalog('criteria', locale);
 	const reg = getCatalog('registration', locale);
+	const au = getCatalog('ausiliari', locale);
 
 	return {
 		conference: conf as CmsData<typeof conferenceBase>,
@@ -207,6 +209,8 @@ export function getCmsData(locale: string = 'it') {
 		criteriaData: cr as CmsData<typeof criteriaBase>,
 		registration: reg as CmsData<typeof registrationBase>,
 		registrationData: reg as CmsData<typeof registrationBase>,
+		ausiliari: au as CmsData<typeof ausiliariBase>,
+		ausiliariData: au as CmsData<typeof ausiliariBase>,
 	};
 }
 
@@ -238,6 +242,8 @@ export const criteria = base.criteria;
 export const criteriaData = base.criteriaData;
 export const registration = base.registration;
 export const registrationData = base.registrationData;
+export const ausiliari = base.ausiliari;
+export const ausiliariData = base.ausiliariData;
 
 export const partnerCategoryGlob = import.meta.glob<{
 	default: { id?: string; label?: string; icon?: string; color?: string };

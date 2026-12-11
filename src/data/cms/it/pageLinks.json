@@ -38,5 +38,10 @@
     "name": "Contatto",
     "icon": "mail",
     "href": "/contatto"
+  },
+  "ausiliari": {
+    "name": "Ausiliari CISF27",
+    "icon": "wrench-screwdriver",
+    "href": "/ausiliari"
   }
 }
