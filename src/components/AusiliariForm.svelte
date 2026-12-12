@@ -1,5 +1,5 @@
 ﻿<script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, onDestroy } from 'svelte';
 	import {
 		Check,
 		ArrowRight,
@@ -7,127 +7,143 @@
 		User,
 		Mail,
 		Phone,
-		MapPin,
 		ClipboardList,
 		AlertCircle,
-		FileText,
 		CalendarDays,
 		ShieldCheck,
-		Handshake,
-		Wrench,
-		Headphones,
-		Camera,
-		Briefcase,
-		UtensilsCrossed,
-		Megaphone,
-		Paperclip,
 		IdCard,
 	} from '@lucide/svelte';
 	import {
 		AUSILIARI_ROLI_OPTIONS,
 		SUPPORT_TIPOLOGIA_OPTIONS,
 		AUSILIARI_STEPS,
+		type StepMeta,
 	} from '../data/ausiliariData';
-	import { normalizeCodiceFiscale } from '../utils/codiceFiscale';
 	import {
+		AUSILIARI_DRAFT_STORAGE_KEY as DF,
 		isValidEmail,
+		normalizeCodiceFiscale,
 		submitAusiliariRegistration,
-		DRAFT_STORAGE_KEY as DF,
 		type AusiliariPayload,
-	} from '../utils/ausiliariForm';
+	} from '../data/ausiliariForm';
 	import {
 		obtainTurnstileToken,
 		hasTurnstileConfigured,
 		cleanupTurnstileContainer,
 	} from '../utils/turnstile';
+
 	const CF = /^[A-Za-z]{6}[0-9]{2}[ABCDEHLMPRST][0-9a-zA-Z][0-9]{3}[A-Z]$/i;
-	const EV = [
-		{ k: 'setup_prima', l: 'Montaggio/setup (17 aprile)' },
-		{ k: 'setup_seconda', l: 'Montaggio/setup (18 aprile)' },
-		{ k: 'evento_19', l: 'Evento (19 aprile)' },
-		{ k: 'evento_20', l: 'Evento (20 aprile)' },
-		{ k: 'evento_21', l: 'Evento (21 aprile)' },
-		{ k: 'evento_22', l: 'Evento (22 aprile)' },
-		{ k: 'evento_23', l: 'Evento (23 aprile)' },
-		{ k: 'post_evento', l: 'Smontaggio/post-evento (24 aprile)' },
-	];
+	const MAX_STEP = AUSILIARI_STEPS.length - 1;
+
+	interface AusiliariFormState {
+		firstName: string;
+		lastName: string;
+		email: string;
+		codiceFiscale: string;
+		cfAtipico: boolean;
+		phone: string;
+		ruolo: string;
+		tipoSupporto: string;
+		arrivoDa: string;
+		partenzaA: string;
+		motivazione: string;
+		privacyAccepted: boolean;
+		veridicitaAccepted: boolean;
+	}
+
+	function createEmptyFormState(): AusiliariFormState {
+		return {
+			firstName: '',
+			lastName: '',
+			email: '',
+			codiceFiscale: '',
+			cfAtipico: false,
+			phone: '',
+			ruolo: '',
+			tipoSupporto: '',
+			arrivoDa: '',
+			partenzaA: '',
+			motivazione: '',
+			privacyAccepted: false,
+			veridicitaAccepted: false,
+		};
+	}
+
 	let {
 		cms,
-		conferenceTitle = 'CISF27',
-		conferenceLocation = 'Bologna',
-		conferenceDates = '19-23 aprile 2027',
 		contactEmail = 'cisf27@ai-sf.it',
+	}: {
+		cms?: Record<string, string>;
+		contactEmail?: string;
 	} = $props();
+
 	function t(key: string): string {
-		return cms[key] ?? key;
+		return cms?.[key] ?? key;
 	}
+
+	function getStepLabel(step: StepMeta): string {
+		return t(step.shortLabel || step.fullLabel);
+	}
+
 	let currentStep: number = $state(0);
 	let isSubmitting: boolean = $state(false);
 	let submitError: string | null = $state(null);
 	let submitSuccess: boolean = $state(false);
-	let turnstileContainer: HTMLDivElement | undefined;
-	let turnstileReady: boolean = $state(false);
-	let draft = $state<AusiliariPayload>({
-		firstName: '',
-		lastName: '',
-		email: '',
-		codiceFiscale: '',
-		atipico: false,
-		phone: '',
-		ruoloPreferito: [],
-		tipologiaSupporto: '',
-		motivazione: '',
-		disponibilitaArrivo: '',
-		disponibilitaPartenza: '',
-		conferenceDays: {},
-		privacyAccepted: false,
-		veridicitaDichiarata: false,
-		attachments: [] as File[],
-	});
+	let turnstileContainer = $state<HTMLElement | null>(null);
+	let turnstileToken: string = $state('');
+	let draft = $state<AusiliariFormState>(createEmptyFormState());
+
 	onMount(() => {
-		const s = localStorage.getItem(DF);
-		if (s) {
+		const raw = localStorage.getItem(DF);
+		if (raw) {
 			try {
-				const p = JSON.parse(s);
-				draft = { ...draft, ...p };
-				if (!draft.conferenceDays) draft.conferenceDays = {};
+				const parsed = JSON.parse(raw) as Partial<AusiliariFormState>;
+				draft = { ...createEmptyFormState(), ...parsed };
 			} catch {
 				localStorage.removeItem(DF);
 			}
 		}
-		if (hasTurnstileConfigured())
-			obtainTurnstileToken(turnstileContainer)
-				.then(() => {
-					turnstileReady = true;
+		if (hasTurnstileConfigured()) {
+			obtainTurnstileToken(turnstileContainer, 'ausiliari_registration')
+				.then((token) => {
+					turnstileToken = token;
 				})
 				.catch(() => {
-					turnstileReady = false;
+					turnstileToken = '';
 				});
+		}
 	});
+
 	$effect(() => {
-		const x = { ...draft };
-		delete (x as any).attachments;
-		localStorage.setItem(DF, JSON.stringify(x));
+		const snapshot: AusiliariFormState = {
+			firstName: draft.firstName,
+			lastName: draft.lastName,
+			email: draft.email,
+			codiceFiscale: draft.codiceFiscale,
+			cfAtipico: draft.cfAtipico,
+			phone: draft.phone,
+			ruolo: draft.ruolo,
+			tipoSupporto: draft.tipoSupporto,
+			arrivoDa: draft.arrivoDa,
+			partenzaA: draft.partenzaA,
+			motivazione: draft.motivazione,
+			privacyAccepted: draft.privacyAccepted,
+			veridicitaAccepted: draft.veridicitaAccepted,
+		};
+		localStorage.setItem(DF, JSON.stringify(snapshot));
 	});
-	let cfError: string | number | null = $state(null),
-		emailError: string | null = $state(null);
-	let firstNameErr = $state(false),
-		lastNameErr = $state(false),
-		ruoloErr = $state(false),
-		tipolErr = $state(false);
-	let privacyErr = $state(false),
-		veridErr = $state(false);
-	$: nCF = normalizeCodiceFiscale(draft.codiceFiscale);
-	function toggleRuolo(v: string) {
-		const i = draft.ruoloPreferito.indexOf(v);
-		if (i >= 0) draft.ruoloPreferito.splice(i, 1);
-		else draft.ruoloPreferito.push(v);
-		ruoloErr = false;
-	}
-	function toggleDay(k: string, c: boolean) {
-		if (!draft.conferenceDays) draft.conferenceDays = {};
-		draft.conferenceDays[k] = c;
-	}
+
+	let cfError: string | null = $state(null);
+	let emailError: string | null = $state(null);
+	let firstNameErr = $state(false);
+	let lastNameErr = $state(false);
+	let ruoloErr = $state(false);
+	let tipolErr = $state(false);
+	let privacyErr = $state<string | null>(null);
+	let veridErr = $state<string | null>(null);
+
+	let nCF = $derived(normalizeCodiceFiscale(draft.codiceFiscale));
+
 	async function nextStep(): Promise<boolean> {
 		submitError = null;
 		if (currentStep === 0) {
@@ -137,65 +153,75 @@
 				!draft.email.trim() || !isValidEmail(draft.email.trim()) ? t('required_field') : null;
 			if (firstNameErr || lastNameErr || emailError) return false;
 			const cf = nCF;
-			if (!draft.atipico && (cf.length !== 16 || !CF.test(cf))) {
+			if (!draft.cfAtipico && (cf.length !== 16 || !CF.test(cf))) {
 				cfError = t('cf_error');
 				return false;
 			}
 			cfError = null;
 		}
 		if (currentStep === 1) {
-			ruoloErr = draft.ruoloPreferito.length === 0;
-			tipolErr = !draft.tipologiaSupporto;
+			ruoloErr = !draft.ruolo;
+			tipolErr = !draft.tipoSupporto;
 			if (ruoloErr || tipolErr) return false;
 		}
-		currentStep += 1;
+		if (currentStep < MAX_STEP) {
+			currentStep += 1;
+		}
 		return true;
 	}
+
 	function handlePrev() {
 		if (currentStep > 0) {
 			currentStep -= 1;
 			submitError = null;
 		}
 	}
+
 	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 		if (isSubmitting) return;
 		privacyErr = !draft.privacyAccepted ? t('required_field') : null;
-		veridErr = !draft.veridicitaDichiarata ? t('required_field') : null;
-		if (!draft.privacyAccepted || !draft.veridicitaDichiarata) return;
-		if (!turnstileReady) {
+		veridErr = !draft.veridicitaAccepted ? t('required_field') : null;
+		if (!draft.privacyAccepted || !draft.veridicitaAccepted) return;
+
+		let token = turnstileToken;
+		if (hasTurnstileConfigured() && !token) {
 			try {
-				await obtainTurnstileToken(turnstileContainer);
-				turnstileReady = true;
-			} catch {
-				submitError = 'Errore CAPTCHA';
+				token = await obtainTurnstileToken(turnstileContainer, 'ausiliari_registration');
+				turnstileToken = token;
+			} catch (err) {
+				submitError = err instanceof Error ? err.message : 'Errore CAPTCHA';
 				return;
 			}
 		}
-		const days = EV.filter((d) => draft.conferenceDays?.[d.k]).map((d) => d.l);
-		const p: AusiliariPayload = {
+
+		const payload: AusiliariPayload = {
+			turnstileToken: token || undefined,
 			firstName: draft.firstName.trim(),
 			lastName: draft.lastName.trim(),
 			email: draft.email.trim(),
 			codiceFiscale: nCF,
-			atipico: draft.atipico,
+			cfAtipico: draft.cfAtipico,
 			phone: draft.phone.trim(),
-			ruoloPreferito: draft.ruoloPreferito,
-			tipologiaSupporto: draft.tipologiaSupporto,
-			disponibilitaArrivo: draft.disponibilitaArrivo || undefined,
-			disponibilitaPartenza: draft.disponibilitaPartenza || undefined,
-			motivazione: draft.motivazione.trim() || undefined,
-			conferenceDays: days.length > 0 ? days : undefined,
+			ruolo: draft.ruolo,
+			tipoSupporto: draft.tipoSupporto,
+			arrivoDa: draft.arrivoDa,
+			partenzaA: draft.partenzaA,
+			motivazione: draft.motivazione.trim(),
+			privacyAccepted: draft.privacyAccepted,
+			veridicitaAccepted: draft.veridicitaAccepted,
 		};
+
 		isSubmitting = true;
 		submitError = null;
 		try {
-			const r = await submitAusiliariRegistration(p);
-			if (r.ok) {
+			const res = await submitAusiliariRegistration(payload);
+			if (res.ok) {
 				submitSuccess = true;
+				turnstileToken = '';
 				localStorage.removeItem(DF);
 			} else {
-				submitError = r.error || t('error_message');
+				submitError = res.error || t('error_message');
 			}
 		} catch {
 			submitError = t('error_message');
@@ -203,15 +229,16 @@
 			isSubmitting = false;
 		}
 	}
-	$onDestroy(() => {
+
+	onDestroy(() => {
 		if (turnstileContainer) cleanupTurnstileContainer(turnstileContainer);
 	});
 </script>
 
-<form class="max-w-4xl mx-auto" onSubmit={handleSubmit}>
+<form class="max-w-4xl mx-auto" onsubmit={handleSubmit}>
 	<!-- Progress Steps -->
 	<div class="flex items-center justify-center gap-3 mb-8">
-		{#each AUSILIARI_STEPS as step, idx}
+		{#each AUSILIARI_STEPS as step, idx (step.index)}
 			<div class="flex items-center gap-2">
 				<div
 					class="flex w-8 h-8 rounded-full items-center justify-center text-lg transition"
@@ -222,18 +249,18 @@
 					class:text-base-content={idx > currentStep}
 					class:border-2={idx === currentStep}
 				>
-					{#if idx < currentStep}<Check class="w-4 h-4" />{:else}{idx + 1}{/if}
+					{#if idx < currentStep}<Check class="w-4 h-4" />{:else}{step.number}{/if}
 				</div>
-				<span class:hidden={idx !== currentStep} class="text-sm font-medium {$idx === currentStep ? 'text-primary' : 'text-base-content/60'}">{step.label}</span>
-
+				<span
+					class:hidden={idx !== currentStep}
+					class="text-sm font-medium {idx === currentStep
+						? 'text-primary'
+						: 'text-base-content/60'}">{getStepLabel(step)}</span
 				>
 			</div>
-			{#if idx < AUSILIARI_STEPS.length - 1}<div
-					class:hidden={currentStep <= idx + 1}
-					class:w-12
-					class:h-0.5
-					class:bg-success
-				></div>{/if}
+			{#if idx < AUSILIARI_STEPS.length - 1}
+				<div class="w-12 h-0.5 bg-success" class:hidden={currentStep <= idx}></div>
+			{/if}
 		{/each}
 	</div>
 
@@ -246,8 +273,11 @@
 				</h2>
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div class="form-control">
-						<label class="label"><span class="label-text font-medium">Nome *</span></label>
+						<label class="label" for="firstName"
+							><span class="label-text font-medium">Nome *</span></label
+						>
 						<input
+							id="firstName"
 							type="text"
 							bind:value={draft.firstName}
 							placeholder={t('first_name_placeholder')}
@@ -259,8 +289,11 @@
 							>{/if}
 					</div>
 					<div class="form-control">
-						<label class="label"><span class="label-text font-medium">Cognome *</span></label>
+						<label class="label" for="lastName"
+							><span class="label-text font-medium">Cognome *</span></label
+						>
 						<input
+							id="lastName"
 							type="text"
 							bind:value={draft.lastName}
 							placeholder={t('last_name_placeholder')}
@@ -272,12 +305,13 @@
 							>{/if}
 					</div>
 					<div class="form-control">
-						<label class="label"
+						<label class="label" for="email"
 							><span class="label-text font-medium"
 								><Mail class="inline w-4 h-4 mr-1" />{t('email')} *</span
 							></label
 						>
 						<input
+							id="email"
 							type="email"
 							bind:value={draft.email}
 							placeholder={t('email_placeholder')}
@@ -288,12 +322,27 @@
 						{#if emailError}<span class="label-text-alt text-error mt-1">{emailError}</span>{/if}
 					</div>
 					<div class="form-control">
-						<label class="label"
+						<label class="label" for="phone"
+							><span class="label-text font-medium"
+								><Phone class="inline w-4 h-4 mr-1" />{t('telefono')}</span
+							></label
+						>
+						<input
+							id="phone"
+							type="tel"
+							bind:value={draft.phone}
+							placeholder={t('phone_placeholder')}
+							class="input input-bordered w-full focus:border-primary"
+						/>
+					</div>
+					<div class="form-control md:col-span-2">
+						<label class="label" for="codiceFiscale"
 							><span class="label-text font-medium"
 								><IdCard class="inline w-4 h-4 mr-1" />{t('cf')} *</span
 							></label
 						>
 						<input
+							id="codiceFiscale"
 							type="text"
 							bind:value={draft.codiceFiscale}
 							placeholder={t('cf_placeholder')}
@@ -304,23 +353,27 @@
 						{#if cfError}<span class="label-text-alt text-error mt-1">{cfError}</span>{/if}
 						<div class="flex items-center gap-2 mt-2">
 							<input
+								id="cfAtipico"
 								type="checkbox"
-								bind:checked={draft.atipico}
+								bind:checked={draft.cfAtipico}
 								class="checkbox checkbox-primary"
 							/>
-							<span class="text-sm">Codice fiscale non disponibile / Non residente</span>
+							<label for="cfAtipico" class="text-sm cursor-pointer"
+								>Codice fiscale non disponibile / Non residente</label
+							>
 						</div>
 					</div>
 				</div>
 				<div class="card-actions justify-end">
-					<button type="button" class="btn btn-primary" on:click={nextStep}
+					<button type="button" class="btn btn-primary" onclick={nextStep}
 						>Avanti <ArrowRight class="w-4 h-4 ml-1" /></button
 					>
 				</div>
 			</div>
 		</div>
 	{/if}
-	<!-- Step 2: Ruolo e Tipologia -->
+
+	<!-- Step 2: Ruolo e Disponibilità -->
 	{#if currentStep === 1}
 		<div class="card bg-base-100 shadow-lg border border-base-300 mb-6">
 			<div class="card-body gap-4">
@@ -328,25 +381,25 @@
 					<ClipboardList class="w-6 h-6" />{t('ruolo_tipologia_title')}
 				</h2>
 
-				<!-- Ruoli Preferiti -->
+				<!-- Ruolo Preferito -->
 				<div class="form-control">
-					<label class="label"
-						><span class="label-text font-medium">{t('ruoli_preferiti')} *</span></label
+					<span class="label"
+						><span class="label-text font-medium">{t('ruoli_preferiti')} *</span></span
 					>
 					<div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-						{#each AUSILIARI_ROLI_OPTIONS as op}
+						{#each AUSILIARI_ROLI_OPTIONS as op (op.value)}
 							<label
-								class="flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer hover:border-primary transition {draft.ruoloPreferito.includes(
-									op.value
-								)
+								class="flex items-center gap-3 p-3 rounded-lg border-2 cursor-pointer hover:border-primary transition {draft.ruolo ===
+								op.value
 									? 'border-primary bg-primary/5'
 									: 'border-base-300'}"
 							>
 								<input
-									type="checkbox"
-									bind:group={draft.ruoloPreferito}
+									type="radio"
+									name="ruolo"
+									bind:group={draft.ruolo}
 									value={op.value}
-									class="checkbox checkbox-primary"
+									class="radio radio-primary"
 								/>
 								<span>{op.label}</span>
 							</label>
@@ -358,109 +411,85 @@
 
 				<!-- Tipologia Supporto -->
 				<div class="form-control">
-					<label class="label"
+					<label class="label" for="tipoSupporto"
 						><span class="label-text font-medium">{t('tipologia_supporto')} *</span></label
 					>
 					<select
-						bind:value={draft.tipologiaSupporto}
+						id="tipoSupporto"
+						bind:value={draft.tipoSupporto}
 						class="select select-bordered w-full focus:border-primary"
 					>
 						<option value="" disabled selected>{t('tipologia_placeholder')}</option>
-						{#each SUPPORT_TIPOLOGIA_OPTIONS as opt}<option value={opt.value}>{opt.label}</option
-							>{/each}
+						{#each SUPPORT_TIPOLOGIA_OPTIONS as opt (opt.value)}
+							<option value={opt.value}>{opt.label}</option>
+						{/each}
 					</select>
 					{#if tipolErr}<span class="label-text-alt text-error mt-1">{t('tipologia_required')}</span
 						>{/if}
 				</div>
 
-				<div class="card-actions justify-between">
-					<button type="button" class="btn btn-ghost" on:click={handlePrev}
-						><ArrowLeft class="w-4 h-4 mr-1" />Indietro</button
-					>
-					<button type="button" class="btn btn-primary" on:click={nextStep}
-						>Avanti <ArrowRight class="w-4 h-4 ml-1" /></button
-					>
-				</div>
-			</div>
-		</div>
-	{/if}
-
-	<!-- Step 3: Disponibilità -->
-	{#if currentStep === 2}
-		<div class="card bg-base-100 shadow-lg border border-base-300 mb-6">
-			<div class="card-body gap-4">
-				<h2 class="card-title text-2xl">
-					<CalendarDays class="w-6 h-6" />{t('disponibilita_title')}
-				</h2>
-
+				<h3 class="text-lg font-semibold flex items-center gap-2 mt-2">
+					<CalendarDays class="w-5 h-5" />{t('disponibilita_title')}
+				</h3>
 				<p class="text-sm text-base-content/70">{t('disponibilita_intro')}</p>
 
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 					<div class="form-control">
-						<label class="label"><span class="label-text font-medium">{t('arrivo')}:</span></label>
-						<select bind:value={draft.disponibilitaArrivo} class="select select-bordered w-full">
+						<label class="label" for="arrivoDa"
+							><span class="label-text font-medium">{t('arrivo')}:</span></label
+						>
+						<select id="arrivoDa" bind:value={draft.arrivoDa} class="select select-bordered w-full">
 							<option value="" disabled selected>{t('arrivo_placeholder')}</option>
-							<option>17/04</option><option>18/04</option><option>19/04</option><option
-								>20/04</option
-							><option>21/04</option>
+							<option value="17/04">17/04</option>
+							<option value="18/04">18/04</option>
+							<option value="19/04">19/04</option>
+							<option value="20/04">20/04</option>
+							<option value="21/04">21/04</option>
 						</select>
 					</div>
 					<div class="form-control">
-						<label class="label"><span class="label-text font-medium">{t('partenza')}:</span></label
+						<label class="label" for="partenzaA"
+							><span class="label-text font-medium">{t('partenza')}:</span></label
 						>
-						<select bind:value={draft.disponibilitaPartenza} class="select select-bordered w-full">
+						<select
+							id="partenzaA"
+							bind:value={draft.partenzaA}
+							class="select select-bordered w-full"
+						>
 							<option value="" disabled selected>{t('partenza_placeholder')}</option>
-							<option>21/04</option><option>22/04</option><option>23/04</option><option
-								>24/04</option
-							>
+							<option value="21/04">21/04</option>
+							<option value="22/04">22/04</option>
+							<option value="23/04">23/04</option>
+							<option value="24/04">24/04</option>
 						</select>
 					</div>
 				</div>
 
 				<div class="form-control">
-					<label class="label"
-						><span class="label-text font-medium">{t('giornate_presenza')}:</span></label
-					>
-					<div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-						{#each EV as ev}
-							<label
-								class="flex items-center gap-3 p-2 rounded-lg border border-base-300 cursor-pointer hover:border-primary"
-							>
-								<input
-									type="checkbox"
-									bind:checked={draft.conferenceDays[ev.k]}
-									value={ev.k}
-									class="checkbox checkbox-primary"
-								/>
-								<span class="text-sm">{ev.l}</span>
-							</label>
-						{/each}
-					</div>
-				</div>
-
-				<div class="form-control">
-					<label class="label"
+					<label class="label" for="motivazione"
 						><span class="label-text font-medium">{t('motivazione')}:</span></label
 					>
 					<textarea
+						id="motivazione"
 						bind:value={draft.motivazione}
 						placeholder={t('motivazione_placeholder')}
 						class="textarea textarea-bordered w-full h-24"></textarea>
 				</div>
 
 				<div class="card-actions justify-between">
-					<button type="button" class="btn btn-ghost" on:click={handlePrev}
+					<button type="button" class="btn btn-ghost" onclick={handlePrev}
 						><ArrowLeft class="w-4 h-4 mr-1" />Indietro</button
 					>
-					<button type="button" class="btn btn-primary" on:click={nextStep}
+					<button type="button" class="btn btn-primary" onclick={nextStep}
 						>Avanti <ArrowRight class="w-4 h-4 ml-1" /></button
 					>
 				</div>
 			</div>
 		</div>
 	{/if}
-	<!-- Step 4: Riepilogo -->
-	{#if currentStep === 3}
+
+	<!-- Step 3: Riepilogo & Invio -->
+	{#if currentStep === 2}
 		<div class="card bg-base-100 shadow-lg border border-base-300 mb-6">
 			<div class="card-body gap-6">
 				<h2 class="card-title text-2xl"><ShieldCheck class="w-6 h-6" />{t('riepilogo_title')}</h2>
@@ -477,42 +506,48 @@
 					</div>
 					<div>
 						<span class="font-semibold">{t('cf')}:</span>
-						{draft.codiceFiscale}{#if draft.atipico}
+						{draft.codiceFiscale}{#if draft.cfAtipico}
 							<span class="badge badge-outline badge-info text-xs">N/D</span>{/if}
 					</div>
-					{#if draft.phone}<div>
+					{#if draft.phone}
+						<div>
 							<span class="font-semibold"
 								><Phone class="inline w-3 h-3 mr-1" />{t('telefono')}:</span
 							>
 							{draft.phone}
-						</div>{/if}
+						</div>
+					{/if}
 				</div>
 
 				<div class="divider">{t('ruolo_riepilogo')}</div>
 				<div class="text-sm space-y-2">
-					<div><span class="font-semibold">{t('ruoli_preferiti')}:</span></div>
-					<div class="flex flex-wrap gap-1">
-						{#each draft.ruoloPreferito as r}<span class="badge badge-primary badge-sm"
-								>{AUSILIARI_ROLI_OPTIONS.find((o) => o.value === r)?.label ?? r}</span
-							>{/each}
+					<div>
+						<span class="font-semibold">{t('ruoli_preferiti')}:</span>
+						<span class="badge badge-primary badge-sm ml-1"
+							>{AUSILIARI_ROLI_OPTIONS.find((o) => o.value === draft.ruolo)?.label ??
+								draft.ruolo}</span
+						>
 					</div>
-					<div class="mt-2">
+					<div>
 						<span class="font-semibold">{t('tipologia_supporto')}:</span>
-						{SUPPORT_TIPOLOGIA_OPTIONS.find((o) => o.value === draft.tipologiaSupporto)?.label ??
-							draft.tipologiaSupporto}
+						{SUPPORT_TIPOLOGIA_OPTIONS.find((o) => o.value === draft.tipoSupporto)?.label ??
+							draft.tipoSupporto}
 					</div>
+					{#if draft.arrivoDa || draft.partenzaA}
+						<div>
+							<span class="font-semibold">{t('disponibilita_title')}:</span>
+							{draft.arrivoDa || '—'} → {draft.partenzaA || '—'}
+						</div>
+					{/if}
+					{#if draft.motivazione}
+						<div>
+							<span class="font-semibold">{t('motivazione')}:</span>
+							{draft.motivazione}
+						</div>
+					{/if}
 				</div>
 
-				{#if draft.conferenceDays && Object.keys(draft.conferenceDays).length > 0}
-					<div class="divider">{t('giornate_presenza')}:</div>
-					<div class="flex flex-wrap gap-1">
-						{#each EV as ev}
-							{#if draft.conferenceDays[ev.k]}<span
-									class="badge badge-soft badge-primary badge-sm text-xs">{ev.l}</span
-								>{/if}
-						{/each}
-					</div>
-				{/if}
+				<div bind:this={turnstileContainer}></div>
 
 				<!-- Dichiarazioni -->
 				<div class="space-y-3 mt-4">
@@ -529,7 +564,7 @@
 					<label class="flex items-start gap-2 cursor-pointer">
 						<input
 							type="checkbox"
-							bind:checked={draft.veridicitaDichiarata}
+							bind:checked={draft.veridicitaAccepted}
 							class="checkbox checkbox-primary mt-0.5"
 						/>
 						<span class="text-sm">{t('veridicita_dichiarazione')}</span>
@@ -538,7 +573,7 @@
 				</div>
 
 				<div class="card-actions justify-between">
-					<button type="button" class="btn btn-ghost" on:click={handlePrev}
+					<button type="button" class="btn btn-ghost" onclick={handlePrev}
 						><ArrowLeft class="w-4 h-4 mr-1" />Indietro</button
 					>
 					<button type="submit" class="btn btn-primary" disabled={isSubmitting}>
@@ -567,63 +602,14 @@
 				<button
 					type="button"
 					class="btn btn-outline"
-					on:click={(_) => {
+					onclick={() => {
 						submitSuccess = false;
 						currentStep = 0;
-						draft.firstName = '';
-						draft.lastName = '';
-						draft.email = '';
-						draft.codiceFiscale = '';
-						draft.atipico = false;
-						draft.phone = '';
-						draft.ruoloPreferito = [];
-						draft.tipologiaSupporto = '';
-						draft.motivazione = '';
-						draft.disponibilitaArrivo = '';
-						draft.disponibilitaPartenza = '';
-						draft.conferenceDays = {};
-						draft.privacyAccepted = false;
-						draft.veridicitaDichiarata = false;
+						draft = createEmptyFormState();
 					}}
 				>
 					{t('compila_risposta')}
 				</button>
-			</div>
-		</div>
-	{/if}
-
-	<!-- Attachments Section -->
-	{#if currentStep < 3 && !submitSuccess}
-		<div class="card bg-base-100 shadow-lg border border-base-300 mb-6">
-			<div class="card-body gap-4">
-				<h2 class="card-title text-xl"><Paperclip class="w-5 h-5" />{t('allegati')}</h2>
-				<p class="text-sm text-base-content/70">{t('allegati_desc')}</p>
-				<input
-					type="file"
-					multiple
-					class="file-input file-input-bordered w-full"
-					accept=".pdf,.doc,.docx,.jpg,.png"
-					on:change={async (e) => {
-						const files = Array.from((e.target as HTMLInputElement).files || []);
-						draft.attachments = [...draft.attachments, ...files];
-					}}
-				/>
-				{#if draft.attachments.length > 0}
-					<div class="space-y-1">
-						{#each draft.attachments as f, i}
-							<div class="flex items-center justify-between p-2 bg-base-200 rounded text-sm">
-								<span><FileText class="inline w-4 h-4 mr-1" />{f.name}</span>
-								<button
-									type="button"
-									class="text-error"
-									on:click={(_) => {
-										draft.attachments.splice(i, 1);
-									}}>X</button
-								>
-							</div>
-						{/each}
-					</div>
-				{/if}
 			</div>
 		</div>
 	{/if}
@@ -637,3 +623,4 @@
 		</div>
 	{/if}
 </form>
+```[cite: 3, 4, 5] Rilancia `eslint . && astro check && svelte-check` e dimmi com'è andata!
