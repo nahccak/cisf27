@@ -1,0 +1,57 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import AusiliariForm from '../components/AusiliariForm.svelte';
+import { getCmsData, getLocale } from '../data/cms';
+import { getPeople } from '../data/people.ts';
+import { getStructureById } from '../data/structures.ts';
+
+const locale = getLocale(Astro);
+const { conference: confIt } = getCmsData('it');
+const cmsLocale = getCmsData(locale) as Record<string, unknown>;
+
+const contactEmail =
+	getPeople('it').find((p) => p.roleId === 'contatto-principale')?.email ?? 'cisf27@ai-sf.it';
+const comboStructure = getStructureById('combo', 'it');
+
+const conferenceTitle = confIt.title ?? 'CISF27';
+const conferenceLocation = confIt.location ?? 'Bologna';
+const conferenceDates = confIt.fullDates ?? '19 - 23 Aprile 2027';
+const accommodationName = comboStructure?.label ?? 'Combo Bologna';
+
+const ethicsUrl =
+	typeof cmsLocale.ethicsUrl === 'string'
+		? cmsLocale.ethicsUrl
+		: typeof cmsLocale.codeOfConductUrl === 'string'
+			? cmsLocale.codeOfConductUrl
+			: '/docs/Codice_Etico_CISF27.pdf';
+const auxCriteriaPdfUrl = '/docs/Criteri_di_selezione_Ausiliari_CISF27.pdf';
+const criteriaPageUrl =
+	typeof cmsLocale.criteriaUrl === 'string'
+		? cmsLocale.criteriaUrl
+		: locale === 'en'
+			? '/en/criteria'
+			: '/criteri';
+---
+
+<PageLayout
+	title={`Ausiliari — ${conferenceTitle}`}
+	description={`Scopri il ruolo degli Ausiliari per ${conferenceTitle} (${conferenceDates}, ${conferenceLocation}), consulta etica e criteri e compila la candidatura.`}
+>
+	<div
+		class="bg-base-200/50 from-primary/5 to-warning/5 min-h-screen w-full overflow-x-hidden bg-linear-to-br via-transparent pb-28 sm:pb-20"
+	>
+		<section class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+			<AusiliariForm
+				client:load
+				{conferenceTitle}
+				{conferenceLocation}
+				{conferenceDates}
+				{contactEmail}
+				{accommodationName}
+				{ethicsUrl}
+				{auxCriteriaPdfUrl}
+				{criteriaPageUrl}
+			/>
+		</section>
+	</div>
+</PageLayout>

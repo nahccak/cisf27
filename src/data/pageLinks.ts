@@ -55,6 +55,11 @@ export const contactLink: PageLink = {
 	href: resolveHref(p.contact?.href ?? '/contatto'),
 	icon: resolveIcon(p.contact?.icon),
 };
+export const ausiliariLink: PageLink = {
+	name: p.ausiliari?.name ?? 'Ausiliari CISF27',
+	href: resolveHref(p.ausiliari?.href ?? '/ausiliari'),
+	icon: resolveIcon(p.ausiliari?.icon ?? 'hard-hat'),
+};
 
 export const pageLinks: PageLink[] = [
 	homeLink,
@@ -65,6 +70,7 @@ export const pageLinks: PageLink[] = [
 	tesiLink,
 	structuresLink,
 	contactLink,
+	ausiliariLink,
 ] as const;
 
 export function getPageLinks(locale: string = 'it'): PageLink[] {
@@ -111,6 +117,11 @@ export function getPageLinks(locale: string = 'it'): PageLink[] {
 			href: resolveHref(pl.contact?.href ?? p.contact?.href ?? '/contatto', locale),
 			icon: contactLink.icon,
 		},
+		{
+			name: pl.ausiliari?.name ?? ausiliariLink.name,
+			href: resolveHref(pl.ausiliari?.href ?? p.ausiliari?.href ?? '/ausiliari', locale),
+			icon: resolveIcon(pl.ausiliari?.icon) ?? ausiliariLink.icon,
+		},
 	];
 }
 
@@ -124,6 +135,7 @@ export function getPageLink(
 		| 'structures'
 		| 'contact'
 		| 'tesi'
+		| 'ausiliari'
 		| string,
 	locale: string = 'it'
 ): PageLink {
@@ -145,6 +157,8 @@ export function getPageLink(
 				return criteriLink;
 			case 'contact':
 				return contactLink;
+			case 'ausiliari':
+				return ausiliariLink;
 			default:
 				return { name: id, href: resolveHref(id) };
 		}
@@ -198,6 +212,12 @@ export function getPageLink(
 				name: pl.contact?.name ?? contactLink.name,
 				href: resolveHref(pl.contact?.href ?? p.contact?.href ?? '/contatto', locale),
 				icon: contactLink.icon,
+			};
+		case 'ausiliari':
+			return {
+				name: pl.ausiliari?.name ?? ausiliariLink.name,
+				href: resolveHref(pl.ausiliari?.href ?? p.ausiliari?.href ?? '/ausiliari', locale),
+				icon: resolveIcon(pl.ausiliari?.icon) ?? ausiliariLink.icon,
 			};
 		default:
 			return { name: id, href: resolveHref(id, locale) };

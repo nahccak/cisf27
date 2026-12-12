@@ -1,54 +1,112 @@
-/** Chiave di storage per il bozza del modulo ausiliari */
+import { FASCE_DISP, GIORNI_DISP } from './ausiliariData';
+
 export const AUSILIARI_DRAFT_STORAGE_KEY = 'cisf27_ausiliari_draft_v1';
 
-/** URL dello script Apps Script per l'invio (legge da env) */
-export const AUSILIARI_SCRIPT_URL = import.meta.env.PUBLIC_AUSILIARI_SCRIPT_URL as
-	string | undefined;
+export const AUSILIARI_SCRIPT_URL =
+	(import.meta.env.PUBLIC_AUSILIARI_SCRIPT_URL as string | undefined) ||
+	(import.meta.env.PUBLIC_REGISTRATION_SCRIPT_URL as string | undefined);
 
-/** Max dimensione motivazione in bytes (~5 MiB buffer UI) */
-export const MOTIVATION_MAX_BYTES = 5 * 1024 * 1024;
-export const MOTIVATION_UI_MAX_MB = 5;
+export const MOTIVATION_MAX_LENGTH = 600;
+export const CF_REGEX = /^[A-Za-z]{6}[0-9]{2}[ABCDEHLMPRST][0-9a-zA-Z][0-9]{3}[A-Z]$/i;
 
-// ─────────────────────── Types ───────────────────────
-
-export interface AusiliariGateState {
-	status: 'loading' | 'open' | 'closed' | 'error';
-	message?: string;
-}
-
-export interface AusiliariDraft {
-	// Step 1 — Dati personali
+export interface AusiliariFormState {
+	introCompleted: boolean;
+	ruoloAccettato: boolean;
 	firstName: string;
 	lastName: string;
 	email: string;
+	phone: string;
+	badgeName: string;
+	pronouns: string;
+	gender: string;
+	genderOther: string;
 	codiceFiscale: string;
 	cfAtipico: boolean;
-	phone: string;
-
-	// Step 2 — Ruolo e disponibilità
-	ruolo: string;
-	tipoSupporto: string;
-	arrivoDa: string;
-	partenzaA: string;
+	university: string;
+	degreeCourse: string;
+	studyLevel: string;
+	city: string;
+	aisfMember: string;
+	aisfLc: string;
+	dispTipo: string;
+	slotDisp: Record<string, boolean>;
+	vincoliDisp: string;
+	extraPrimaDopo: string[];
+	riunioniOnline: string;
+	expEventi: string;
+	expCisf: string;
+	expDettagli: string;
+	ruoliScelti: string[];
+	competenzeScelte: string[];
+	inglese: string;
+	altreCompetenze: string;
+	autoDisp: string;
+	tipoMezzo: string;
+	postiBagagliaio: string;
+	anniPatente: string;
+	assicurazioneTerzi: string;
+	usoAuto: string[];
+	patenteB: string;
+	spostamentiBologna: string;
+	dieta: string;
+	allergie: string;
+	limitazioniFisiche: string;
+	contattoEmergenza: string;
 	motivazione: string;
+	privacyAccepted: boolean;
+	veridicitaAccepted: boolean;
+	impegnoAccepted: boolean;
+	sicurezzaAccepted: boolean;
 }
 
 export interface AusiliariPayload {
 	turnstileToken?: string;
-
 	firstName: string;
 	lastName: string;
 	email: string;
+	phone: string;
+	badgeName: string;
+	pronouns: string;
+	gender: string;
+	genderOther: string;
 	codiceFiscale: string;
 	cfAtipico: boolean;
-	phone: string;
-	ruolo: string;
-	tipoSupporto: string;
-	arrivoDa: string;
-	partenzaA: string;
+	university: string;
+	degreeCourse: string;
+	studyLevel: string;
+	city: string;
+	aisfMember: string;
+	aisfLc: string;
+	dispTipo: string;
+	slotDisp: Record<string, boolean>;
+	vincoliDisp: string;
+	extraPrimaDopo: string[];
+	riunioniOnline: string;
+	expEventi: string;
+	expCisf: string;
+	expDettagli: string;
+	ruoliScelti: string[];
+	competenzeScelte: string[];
+	inglese: string;
+	altreCompetenze: string;
+	autoDisp: string;
+	tipoMezzo: string;
+	postiBagagliaio: string;
+	anniPatente: string;
+	assicurazioneTerzi: string;
+	usoAuto: string[];
+	patenteB: string;
+	spostamentiBologna: string;
+	dieta: string;
+	allergie: string;
+	limitazioniFisiche: string;
+	contattoEmergenza: string;
 	motivazione: string;
+	motivazioneCompleta: string;
 	privacyAccepted: boolean;
 	veridicitaAccepted: boolean;
+	impegnoAccepted: boolean;
+	sicurezzaAccepted: boolean;
 }
 
 export interface AusiliariSubmissionResult {
@@ -57,63 +115,205 @@ export interface AusiliariSubmissionResult {
 	error?: string;
 }
 
-// ─────────────────────── Helpers ───────────────────────
+export function createEmptyAusiliariState(): AusiliariFormState {
+	return {
+		introCompleted: false,
+		ruoloAccettato: false,
+		firstName: '',
+		lastName: '',
+		email: '',
+		phone: '',
+		badgeName: '',
+		pronouns: '',
+		gender: '',
+		genderOther: '',
+		codiceFiscale: '',
+		cfAtipico: false,
+		university: '',
+		degreeCourse: '',
+		studyLevel: '',
+		city: '',
+		aisfMember: '',
+		aisfLc: '',
+		dispTipo: '',
+		slotDisp: {},
+		vincoliDisp: '',
+		extraPrimaDopo: [],
+		riunioniOnline: '',
+		expEventi: '',
+		expCisf: '',
+		expDettagli: '',
+		ruoliScelti: [],
+		competenzeScelte: [],
+		inglese: '',
+		altreCompetenze: '',
+		autoDisp: '',
+		tipoMezzo: '',
+		postiBagagliaio: '',
+		anniPatente: '',
+		assicurazioneTerzi: '',
+		usoAuto: [],
+		patenteB: '',
+		spostamentiBologna: '',
+		dieta: 'Onnivoro',
+		allergie: '',
+		limitazioniFisiche: '',
+		contattoEmergenza: '',
+		motivazione: '',
+		privacyAccepted: false,
+		veridicitaAccepted: false,
+		impegnoAccepted: false,
+		sicurezzaAccepted: false,
+	};
+}
 
-/** Controlla se un'email sembra valida (formato base) */
 export function isValidEmail(email: string): boolean {
 	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
-/** Controlla se un codice fiscale italiano è valido */
-export function isValidCodiceFiscale(cf: string): boolean {
-	// Formato base: 16 caratteri alfanumerici, last 2 must be letters
-	const trimmed = cf.trim().toUpperCase();
-	return /^[A-Z0-9]{16}$/.test(trimmed);
-}
-
-/** Normalizza il codice fiscale in uppercase */
 export function normalizeCodiceFiscale(cf: string): string {
-	return cf.trim().toUpperCase().replace(/\s/g, '');
+	return cf.trim().toUpperCase().replace(/\s+/g, '');
 }
 
-/** Controlla se un URL è valido */
-export function isValidHttpUrl(url: string): boolean {
+export function isValidCodiceFiscale(cf: string): boolean {
+	return CF_REGEX.test(normalizeCodiceFiscale(cf));
+}
+
+export function buildMotivazioneCompleta(state: AusiliariFormState): string {
+	const extraNotes: string[] = [];
+	if (state.motivazione.trim()) extraNotes.push(state.motivazione.trim());
+	if (state.ruoliScelti.length > 0) extraNotes.push(`Ruoli: ${state.ruoliScelti.join(', ')}`);
+	if (state.competenzeScelte.length > 0) {
+		extraNotes.push(`Competenze: ${state.competenzeScelte.join(', ')}`);
+	}
+	if (state.dispTipo === 'parziale') {
+		const attivi = GIORNI_DISP.flatMap((g) =>
+			FASCE_DISP.filter((f) => state.slotDisp[`${g}__${f}`]).map((f) => `${g} ${f}`)
+		);
+		if (attivi.length > 0) extraNotes.push(`Fasce parziali: ${attivi.join(', ')}`);
+		if (state.vincoliDisp.trim()) extraNotes.push(`Vincoli: ${state.vincoliDisp.trim()}`);
+	}
+	if (state.autoDisp && state.autoDisp !== 'no') {
+		const autoInfo = [
+			state.tipoMezzo,
+			state.postiBagagliaio,
+			state.usoAuto.length > 0 ? state.usoAuto.join('/') : '',
+		]
+			.filter(Boolean)
+			.join(', ');
+		extraNotes.push(`Auto: ${state.autoDisp}${autoInfo ? ` (${autoInfo})` : ''}`);
+	}
+	if (state.contattoEmergenza.trim()) {
+		extraNotes.push(`Emergenza: ${state.contattoEmergenza.trim()}`);
+	}
+	return extraNotes.join(' | ').slice(0, 600);
+}
+
+export function buildAusiliariPayload(
+	state: AusiliariFormState,
+	turnstileToken?: string
+): AusiliariPayload {
+	const normalizedCf = normalizeCodiceFiscale(state.codiceFiscale);
+	return {
+		turnstileToken: turnstileToken || undefined,
+		firstName: state.firstName.trim(),
+		lastName: state.lastName.trim(),
+		email: state.email.trim(),
+		phone: state.phone.trim(),
+		badgeName: state.badgeName.trim(),
+		pronouns: state.pronouns.trim(),
+		gender: state.gender,
+		genderOther: state.genderOther.trim(),
+		codiceFiscale: state.cfAtipico ? '' : normalizedCf,
+		cfAtipico: state.cfAtipico,
+		university: state.university.trim(),
+		degreeCourse: state.degreeCourse.trim(),
+		studyLevel: state.studyLevel,
+		city: state.city.trim(),
+		aisfMember: state.aisfMember,
+		aisfLc: state.aisfMember === 'si' ? state.aisfLc.trim() : '',
+		dispTipo: state.dispTipo,
+		slotDisp: { ...state.slotDisp },
+		vincoliDisp: state.vincoliDisp.trim(),
+		extraPrimaDopo: [...state.extraPrimaDopo],
+		riunioniOnline: state.riunioniOnline,
+		expEventi: state.expEventi,
+		expCisf: state.expCisf,
+		expDettagli: state.expDettagli.trim(),
+		ruoliScelti: [...state.ruoliScelti],
+		competenzeScelte: [...state.competenzeScelte],
+		inglese: state.inglese,
+		altreCompetenze: state.altreCompetenze.trim(),
+		autoDisp: state.autoDisp,
+		tipoMezzo: state.tipoMezzo,
+		postiBagagliaio: state.postiBagagliaio.trim(),
+		anniPatente: state.anniPatente.trim(),
+		assicurazioneTerzi: state.assicurazioneTerzi,
+		usoAuto: [...state.usoAuto],
+		patenteB: state.patenteB,
+		spostamentiBologna: state.spostamentiBologna,
+		dieta: state.dieta,
+		allergie: state.allergie.trim(),
+		limitazioniFisiche: state.limitazioniFisiche.trim(),
+		contattoEmergenza: state.contattoEmergenza.trim(),
+		motivazione: state.motivazione.trim(),
+		motivazioneCompleta: buildMotivazioneCompleta(state),
+		privacyAccepted: state.privacyAccepted,
+		veridicitaAccepted: state.veridicitaAccepted,
+		impegnoAccepted: state.impegnoAccepted,
+		sicurezzaAccepted: state.sicurezzaAccepted,
+	};
+}
+
+export function saveAusiliariDraft(state: AusiliariFormState): void {
 	try {
-		const parsed = new URL(url);
-		return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+		localStorage.setItem(AUSILIARI_DRAFT_STORAGE_KEY, JSON.stringify(state));
 	} catch {
-		return false;
+		// Ignora errori di quota o storage non disponibile
 	}
 }
 
-/** Converte un File in base64 (per eventuali allegati) */
-export function encodeFileToBase64(file: File): Promise<string> {
-	return new Promise((resolve, reject) => {
-		const reader = new FileReader();
-		reader.readAsDataURL(file);
-		reader.onload = () => resolve(reader.result as string);
-		reader.onerror = (error) => reject(error);
-	});
+export function loadAusiliariDraft(): AusiliariFormState | null {
+	try {
+		const raw = localStorage.getItem(AUSILIARI_DRAFT_STORAGE_KEY);
+		if (!raw) return null;
+		const parsed = JSON.parse(raw) as Partial<AusiliariFormState>;
+		const base = createEmptyAusiliariState();
+		return {
+			...base,
+			...parsed,
+			slotDisp: parsed.slotDisp ?? {},
+			extraPrimaDopo: parsed.extraPrimaDopo ?? [],
+			ruoliScelti: parsed.ruoliScelti ?? [],
+			competenzeScelte: parsed.competenzeScelte ?? [],
+			usoAuto: parsed.usoAuto ?? [],
+		};
+	} catch {
+		return null;
+	}
 }
 
-/** Formatta bytes in MB per display UI */
-export function formatBytesToMB(bytes: number): string {
-	return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+export function clearAusiliariDraft(): void {
+	try {
+		localStorage.removeItem(AUSILIARI_DRAFT_STORAGE_KEY);
+	} catch {
+		// Ignora errori di storage
+	}
 }
 
-// ─────────────────────── Submission ───────────────────────
-
-/** Invia la candidatura ausiliari allo script backend */
 export async function submitAusiliariRegistration(
 	payload: AusiliariPayload
 ): Promise<AusiliariSubmissionResult> {
-	const url = AUSILIARI_SCRIPT_URL;
-	if (!url) {
-		return { ok: false, error: 'AUSILIARI_SCRIPT_URL non configurata' };
+	if (!AUSILIARI_SCRIPT_URL) {
+		return {
+			ok: false,
+			error:
+				'Endpoint di invio non configurato (PUBLIC_AUSILIARI_SCRIPT_URL o PUBLIC_REGISTRATION_SCRIPT_URL).',
+		};
 	}
 
 	try {
-		const response = await fetch(url, {
+		const response = await fetch(AUSILIARI_SCRIPT_URL, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(payload),
@@ -123,42 +323,20 @@ export async function submitAusiliariRegistration(
 			return { ok: false, error: `Errore HTTP ${response.status}` };
 		}
 
-		const data = (await response.json()) as { status?: string; message?: string; error?: string };
-		if (data.status === 'ok') {
+		const data = (await response.json()) as {
+			status?: string;
+			ok?: boolean;
+			message?: string;
+			error?: string;
+		};
+
+		if (data.status === 'ok' || data.ok === true) {
 			return { ok: true, message: data.message };
 		}
-		return { ok: false, error: data.error || data.message || 'Errore sconosciuto' };
+
+		return { ok: false, error: data.error || data.message || 'Errore durante la registrazione.' };
 	} catch (err) {
-		return { ok: false, error: `Errore di rete: ${err}` };
-	}
-}
-
-// ─────────────────────── Draft persistence ───────────────────────
-
-/** Salva il draft in localStorage */
-export function saveDraft(draft: AusiliariDraft): void {
-	try {
-		localStorage.setItem(AUSILIARI_DRAFT_STORAGE_KEY, JSON.stringify(draft));
-	} catch {
-		// silent fail — storage full or unavailable
-	}
-}
-
-/** Carica il draft da localStorage */
-export function loadDraft(): AusiliariDraft | null {
-	try {
-		const raw = localStorage.getItem(AUSILIARI_DRAFT_STORAGE_KEY);
-		return raw ? (JSON.parse(raw) as AusiliariDraft) : null;
-	} catch {
-		return null;
-	}
-}
-
-/** Rimuove il draft salvato */
-export function clearDraft(): void {
-	try {
-		localStorage.removeItem(AUSILIARI_DRAFT_STORAGE_KEY);
-	} catch {
-		// silent fail
+		const msg = err instanceof Error ? err.message : String(err);
+		return { ok: false, error: `Errore di rete: ${msg}` };
 	}
 }
