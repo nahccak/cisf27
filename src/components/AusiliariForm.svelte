@@ -224,11 +224,8 @@
 				>
 					{#if idx < currentStep}<Check class="w-4 h-4" />{:else}{idx + 1}{/if}
 				</div>
-				<span
-					class:hidden={idx !== currentStep}
-					class:text-sm
-					class:font-medium
-					class={idx === currentStep ? 'text-primary' : 'text-base-content/60'}>{step.label}</span
+				<span class:hidden={idx !== currentStep} class="text-sm font-medium {$idx === currentStep ? 'text-primary' : 'text-base-content/60'}">{step.label}</span>
+
 				>
 			</div>
 			{#if idx < AUSILIARI_STEPS.length - 1}<div

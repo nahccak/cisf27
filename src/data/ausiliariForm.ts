@@ -1,5 +1,3 @@
-import type { SelectOption } from '../data/ausiliariData';
-
 /** Chiave di storage per il bozza del modulo ausiliari */
 export const AUSILIARI_DRAFT_STORAGE_KEY = 'cisf27_ausiliari_draft_v1';
 
