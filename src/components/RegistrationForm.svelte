@@ -18,6 +18,7 @@
 		Lock,
 		ExternalLink,
 		LogOut,
+		Scale,
 	} from '@lucide/svelte';
 	import MathFormula from './MathFormula.svelte';
 	import {
@@ -68,6 +69,105 @@
 	} from '../utils/turnstile';
 
 	const defaultBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+	const PILLARS: Array<{
+		key: PillarKey;
+		num: string;
+		title: string;
+		desc: string;
+		rangeClass: string;
+		activeBtnClass: string;
+		tagClass: string;
+		badgeClass: string;
+	}> = [
+		{
+			key: 'storia',
+			num: 'Pilastro 1',
+			title: 'Storia, Impatto & Responsabilità Comunitaria',
+			desc: 'Dalle figure storiche bolognesi (Laura Bassi, Guglielmo Marconi, ecc.) al ruolo etico e sociale del fisico nella comunità.',
+			rangeClass: 'range-primary',
+			activeBtnClass: 'btn-primary shadow-xs',
+			tagClass: 'text-primary',
+			badgeClass: 'badge-primary badge-soft',
+		},
+		{
+			key: 'energia',
+			num: 'Pilastro 2',
+			title: 'Energia, Clima & Sostenibilità',
+			desc: 'Transizione energetica, fusione nucleare, rinnovabili, atmosfera e il contributo scientifico verso un futuro sostenibile.',
+			rangeClass: 'range-warning [--range-thumb:var(--color-base-100)]',
+			activeBtnClass: 'btn-warning shadow-xs',
+			tagClass: 'text-warning',
+			badgeClass: 'badge-warning badge-soft',
+		},
+		{
+			key: 'lavoro',
+			num: 'Pilastro 3',
+			title: 'Lavoro, Carriera & Opportunità Future',
+			desc: 'Tavole rotonde con aziende, figure di spicco nel mondo industriale, programmazione, data science, brevetti e spin-off.',
+			rangeClass: 'range-success',
+			activeBtnClass: 'btn-success text-white shadow-xs',
+			tagClass: 'text-success',
+			badgeClass: 'badge-success badge-soft',
+		},
+		{
+			key: 'ricerca',
+			num: 'Pilastro 4',
+			title: 'Ricerca di Frontiera & Centri del Territorio',
+			desc: 'Fisica fondamentale, HPC scientifico, ottica quantistica e cooperazione con i grandi poli scientifici felsinei.',
+			rangeClass: 'range-info',
+			activeBtnClass: 'btn-info text-white shadow-xs',
+			tagClass: 'text-info',
+			badgeClass: 'badge-info badge-soft',
+		},
+	];
+
+	const SCALE_OPTIONS = [
+		{
+			idx: 0,
+			math: '10^{-18}\\text{ m}',
+			title: 'Scala Subnucleare & Quark',
+			desc: 'Quark, nucleo & interazioni fondamentali',
+		},
+		{
+			idx: 1,
+			math: '10^{-9}\\text{ m}',
+			title: 'Scala Atomica & Nanomateriali',
+			desc: 'Atomi, reticoli & nanostrutture',
+		},
+		{
+			idx: 2,
+			math: '10^{-6}\\text{ m}',
+			title: 'Scala Cellulare & Biofisica',
+			desc: 'Cellule, membrane & sistemi viventi',
+		},
+		{
+			idx: 3,
+			math: '10^{0}\\text{ m}',
+			title: 'Scala Macro & Lab Sperimentale',
+			desc: 'Banco ottico, criogenia & laboratorio',
+		},
+		{
+			idx: 4,
+			math: '10^{7}\\text{ m}',
+			title: 'Scala Planetaria, Clima & Oceani',
+			desc: 'Terra, atmosfera, mari & clima',
+		},
+		{
+			idx: 5,
+			math: '10^{26}\\text{ m}',
+			title: 'Scala Cosmologica & Spazio Profondo',
+			desc: 'Galassie, buchi neri & cosmo',
+		},
+	];
+
+	const POSTURE_OPTIONS = [
+		{ idx: 0, title: '📐 Puro Formalismo', desc: '100% Carta, Penna & Teoremi' },
+		{ idx: 1, title: '📊 Teorico-Fenomenologico', desc: 'Modelli & Leggi di Scala' },
+		{ idx: 2, title: '💻 Ibrido Computazionale', desc: 'Simulazioni, HPC, AI & Complessità' },
+		{ idx: 3, title: '🔭 Sperimentale Osservativo', desc: 'Misure, Campioni & Osservazioni' },
+		{ idx: 4, title: '🔧 Hardware & Lab Puro', desc: '100% Cacciavite, Sensori & Rivelatori' },
+	];
 
 	let {
 		criteriPdfUrl = `${defaultBase}/docs/Criteri_di_selezione_CISF27.pdf`,
@@ -169,7 +269,31 @@
 	// Navigation & UI state
 	let currentStep = $state(0);
 	let showCriteriModal = $state(false);
+	let showMotivazioneEquivalenceModal = $state(false);
+	let motivazioneEquivalenceDialogEl = $state<HTMLDialogElement | null>(null);
 	let draftRestored = $state(false);
+
+	function openMotivazioneEquivalenceModal() {
+		showMotivazioneEquivalenceModal = true;
+		try {
+			if (motivazioneEquivalenceDialogEl && !motivazioneEquivalenceDialogEl.open) {
+				motivazioneEquivalenceDialogEl.showModal();
+			}
+		} catch {
+			// Fallback: class:modal-open keeps the DaisyUI modal visible in restricted webviews
+		}
+	}
+
+	function closeMotivazioneEquivalenceModal() {
+		showMotivazioneEquivalenceModal = false;
+		try {
+			if (motivazioneEquivalenceDialogEl?.open) {
+				motivazioneEquivalenceDialogEl.close();
+			}
+		} catch {
+			// Ignore
+		}
+	}
 	let confirmClearDraft = $state(false);
 	let draftLoaded = $state(false);
 	let errors = $state<Record<string, string>>({});
@@ -1157,10 +1281,10 @@
 					}
 				}
 				if (!quizScaleTouched) {
-					stepErrors.quiz_q4 = 'Sposta lo slider per rispondere';
+					stepErrors.quiz_q4 = 'Rispondi a questa sfida';
 				}
 				if (!quizPostureTouched) {
-					stepErrors.quiz_q10 = 'Sposta lo slider per rispondere';
+					stepErrors.quiz_q10 = 'Rispondi a questa sfida';
 				}
 				stepErrors.quiz_matching = 'Completa tutte le 12 sfide del quiz prima di proseguire.';
 			} else if (!matchingAccepted) {
@@ -1456,42 +1580,170 @@
 	data-cisf-hydrated={hydrated ? 'true' : 'false'}
 >
 	<!-- HERO BANNER -->
-	<section class="mx-auto max-w-4xl px-4 pt-8 pb-3 text-center">
-		<div
-			class="badge badge-primary badge-soft border-primary/25 text-secondary mb-3 gap-2 rounded-full px-3.5 py-1 text-sm font-bold tracking-wider uppercase"
-		>
-			<svg class="h-3.5 w-3.5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					stroke-width="2"
-					d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-				/>
-			</svg>
-			{conferenceLocation} • {conferenceDates}
+	<section class="relative mx-auto max-w-4xl px-4 pt-8 pb-3 text-center">
+		<!-- Subtle festive snowfall confined strictly to the hero banner -->
+		<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+			<span
+				class="cisf-form-flake"
+				style="left: 6%; font-size: 0.75rem; animation-duration: 11s; animation-delay: -2s; --cisf-form-drift: 10px;"
+			>
+				❄
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 17%; font-size: 0.58rem; animation-duration: 13.5s; animation-delay: -7s; --cisf-form-drift: -8px;"
+			>
+				✻
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 29%; font-size: 0.5rem; animation-duration: 14.5s; animation-delay: -4s; --cisf-form-drift: 12px;"
+			>
+				•
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 44%; font-size: 0.7rem; animation-duration: 12.2s; animation-delay: -9s; --cisf-form-drift: -10px;"
+			>
+				❄
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 61%; font-size: 0.54rem; animation-duration: 13s; animation-delay: -1.5s; --cisf-form-drift: 9px;"
+			>
+				✻
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 74%; font-size: 0.68rem; animation-duration: 10.8s; animation-delay: -6s; --cisf-form-drift: -11px;"
+			>
+				❄
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 86%; font-size: 0.52rem; animation-duration: 14s; animation-delay: -3.2s; --cisf-form-drift: 7px;"
+			>
+				•
+			</span>
+			<span
+				class="cisf-form-flake"
+				style="left: 94%; font-size: 0.62rem; animation-duration: 12.6s; animation-delay: -8.1s; --cisf-form-drift: -9px;"
+			>
+				✻
+			</span>
 		</div>
 
-		<h1 class="text-3xl font-extrabold tracking-tight text-secondary sm:text-5xl">
-			Candidatura <span
-				class="bg-linear-to-r from-primary via-accent to-warning bg-clip-text text-transparent"
-				>{conferenceTitle}</span
+		<div class="relative z-10">
+			<div
+				class="badge badge-primary badge-soft border-primary/25 text-secondary mb-3 gap-2 rounded-full px-3.5 py-1 text-sm font-bold tracking-wider uppercase"
 			>
-		</h1>
-		<p class="mx-auto mt-2 max-w-2xl text-base font-medium text-gray-600 sm:text-lg">
-			Conferenza Italiana Studenti di Fisica — <span class="font-bold text-gray-800">AISF</span>
-		</p>
+				<svg class="text-primary h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+					/>
+				</svg>
+				{conferenceLocation} • {conferenceDates}
+			</div>
 
-		<!-- Avviso Lingua Ufficiale -->
-		<div
-			class="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white/90 px-4 py-2 text-sm text-gray-700 shadow-2xs"
-		>
-			<span class="font-bold text-primary">🇮🇹 Lingua ufficiale: Italiano</span>
-			<span class="hidden text-gray-300 sm:inline">|</span>
-			<span>
-				La Conferenza sarà interamente tenuta in lingua italiana senza traduzioni:
-				<strong>è richiesta un'ottima padronanza</strong> almeno passiva
-				<strong>dell'italiano</strong> per partecipare.
-			</span>
+			<h1 class="text-secondary text-3xl font-extrabold tracking-tight sm:text-5xl">
+				Candidatura <span class="relative inline-block"
+					><span
+						class="from-primary via-accent to-warning bg-linear-to-r bg-clip-text text-transparent"
+						>{conferenceTitle}</span
+					><svg
+						viewBox="0 0 48 40"
+						class="pointer-events-none absolute -top-3.5 -right-3 w-7 rotate-18 drop-shadow-xs sm:-top-5 sm:-right-4 sm:w-9"
+						aria-hidden="true"
+					>
+						<defs>
+							<linearGradient id="cisf-form-hat-red" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" stop-color="var(--color-primary)" />
+								<stop offset="100%" stop-color="var(--color-secondary)" />
+							</linearGradient>
+						</defs>
+						<path d="M9 26 C11 10, 26 5, 36 14 L41 21 L34 25 Z" fill="url(#cisf-form-hat-red)" />
+						<circle
+							cx="42"
+							cy="22"
+							r="4.2"
+							fill="#ffffff"
+							stroke="var(--color-base-300)"
+							stroke-width="0.9"
+						/>
+						<rect
+							x="6"
+							y="24"
+							width="30"
+							height="7"
+							rx="3.5"
+							fill="#ffffff"
+							stroke="var(--color-base-300)"
+							stroke-width="0.9"
+						/>
+					</svg></span
+				>
+			</h1>
+			<p class="mx-auto mt-2 max-w-2xl text-base font-medium text-gray-600 sm:text-lg">
+				Conferenza Italiana Studenti di Fisica — <span class="font-bold text-gray-800">AISF</span>
+			</p>
+
+			<!-- Avviso Lingua Ufficiale -->
+			<div
+				class="mt-3 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white/90 px-4 py-2 text-sm text-gray-700 shadow-2xs"
+			>
+				<span class="text-primary font-bold">🇮🇹 Lingua ufficiale: Italiano</span>
+				<span class="hidden text-gray-300 sm:inline">|</span>
+				<span>
+					La Conferenza sarà interamente tenuta in lingua italiana senza traduzioni:
+					<strong>è richiesta un'ottima padronanza</strong> almeno passiva
+					<strong>dell'italiano</strong> per partecipare.
+				</span>
+			</div>
+
+			{#if gateState === 'open' || gateState === 'before_open'}
+				<div
+					class="border-primary/25 from-primary/5 via-base-100 to-warning/10 text-base-content/85 mx-auto mt-3 inline-flex max-w-2xl flex-wrap items-center justify-center gap-2 rounded-xl border bg-linear-to-r px-4 py-2 text-xs font-semibold shadow-2xs sm:text-sm"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						class="text-primary size-4 shrink-0"
+						fill="none"
+						aria-hidden="true"
+					>
+						<rect
+							x="4"
+							y="10"
+							width="16"
+							height="10"
+							rx="2"
+							fill="var(--color-primary)"
+							fill-opacity="0.16"
+							stroke="var(--color-primary)"
+							stroke-width="1.6"
+						/>
+						<path d="M12 10 V20 M4 14 H20" stroke="var(--color-warning)" stroke-width="1.8" />
+						<path
+							d="M12 10 C9 6, 5 7, 8 10 Z M12 10 C15 6, 19 7, 16 10 Z"
+							fill="var(--color-warning)"
+						/>
+					</svg>
+					{#if gateState === 'open'}
+						<span>
+							<strong class="text-secondary">Regalo di Natale del CO:</strong> candidature
+							straordinariamente riaperte{#if formattedCloseAtRome}
+								&nbsp;fino al <strong>{formattedCloseAtRome}</strong> (ora italiana){/if} — Buone Feste!
+						</span>
+					{:else}
+						<span>
+							<strong class="text-secondary">Regalo di Natale del CO:</strong> riapertura straordinaria
+							in arrivo!
+						</span>
+					{/if}
+				</div>
+			{/if}
 		</div>
 
 		<!-- BANNER MODALITÀ TESTING ATTIVA -->
@@ -1711,16 +1963,74 @@
 			{:else if gateState === 'before_open'}
 				<!-- STATO: CONTO ALLA ROVESCIA APERTURA AUTOMATICA -->
 				<div
-					class="rounded-2xl border border-primary/20 bg-base-100 shadow-lg mx-auto mb-8 max-w-3xl p-6 text-center sm:p-10"
+					class="border-primary/20 bg-base-100 relative mx-auto mb-8 max-w-3xl overflow-hidden rounded-2xl border p-6 pt-10 text-center shadow-lg sm:p-10 sm:pt-12"
 				>
+					<svg
+						viewBox="0 0 600 32"
+						class="pointer-events-none absolute inset-x-0 top-0 h-7 w-full"
+						aria-hidden="true"
+					>
+						<path
+							d="M-6 8 Q50 24 108 10 Q168 25 228 11 Q288 26 348 11 Q408 25 468 10 Q528 24 606 8"
+							fill="none"
+							stroke="var(--color-success)"
+							stroke-opacity="0.5"
+							stroke-width="1.6"
+						/>
+						<circle
+							id="cisf-form-garland-1"
+							cx="54"
+							cy="16"
+							r="3.2"
+							fill="var(--color-warning)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0s;"
+						/>
+						<circle
+							id="cisf-form-garland-2"
+							cx="162"
+							cy="18"
+							r="3.2"
+							fill="var(--color-primary)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.45s;"
+						/>
+						<circle
+							id="cisf-form-garland-3"
+							cx="276"
+							cy="18"
+							r="3.2"
+							fill="var(--color-success)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.9s;"
+						/>
+						<circle
+							id="cisf-form-garland-4"
+							cx="396"
+							cy="18"
+							r="3.2"
+							fill="var(--color-warning)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.25s;"
+						/>
+						<circle
+							id="cisf-form-garland-5"
+							cx="510"
+							cy="17"
+							r="3.2"
+							fill="var(--color-primary)"
+							class="cisf-form-twinkle"
+							style="animation-delay: 0.7s;"
+						/>
+					</svg>
 					<div
 						class="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-1 text-sm font-bold text-amber-900"
 					>
-						<Clock class="size-3.5 text-primary" />
-						Apertura programmata
+						<Clock class="text-primary size-3.5" />
+						Riapertura natalizia programmata
 					</div>
-					<h2 class="text-2xl font-extrabold text-secondary sm:text-3xl">
-						Le candidature CISF27 apriranno presto!
+					<h2 class="text-secondary text-2xl font-extrabold sm:text-3xl">
+						Il regalo di Natale CISF27 sta per arrivare!
 					</h2>
 
 					{#if formattedOpenAtRome}
@@ -2650,15 +2960,15 @@
 					</div>
 				{/if}
 
-				<div class="mt-8 flex flex-col items-end gap-2">
+				<div class="mt-8 flex flex-col items-stretch gap-2 sm:items-end">
 					<button
 						type="button"
 						disabled={maggiorenne === 'no'}
 						onclick={() => goToStep(1)}
-						class="btn btn-primary min-h-12 rounded-xl px-6 text-sm font-bold text-white shadow-md disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 disabled:shadow-none"
+						class="btn btn-primary h-auto min-h-12 w-full max-w-full shrink rounded-xl px-4 py-2.5 text-sm font-bold whitespace-normal text-white shadow-md disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 disabled:shadow-none sm:w-auto sm:px-6"
 					>
 						Continua: Ma tu... chi sei?!
-						<ArrowRight class="size-4" />
+						<ArrowRight class="size-4 shrink-0" />
 					</button>
 					{#if maggiorenne === 'no'}
 						<p class="text-sm font-semibold text-red-700">
@@ -2799,6 +3109,26 @@
 
 				<!-- FORMATI ACCETTATI -->
 				<div class="mb-4">
+					<div
+						role="note"
+						class="alert alert-info alert-soft alert-vertical sm:alert-horizontal border-info/30 mb-3.5 items-start rounded-xl px-4 py-3 text-left text-sm shadow-2xs sm:items-center"
+					>
+						<Scale class="text-info hidden size-5 shrink-0 sm:block" />
+						<div class="min-w-0 leading-relaxed text-slate-800">
+							<strong class="text-secondary">⚖️ Tutte le modalità sono equiparate:</strong>
+							Lettera, Video, Mini-Podcast e Canvas hanno
+							<strong>esattamente lo stesso peso</strong>
+							nella valutazione del CO.
+						</div>
+						<button
+							type="button"
+							onclick={openMotivazioneEquivalenceModal}
+							class="btn btn-xs btn-info btn-soft border-info/30 min-h-8 shrink-0 rounded-lg font-bold"
+						>
+							Scopri di più
+						</button>
+					</div>
+
 					<p class="mb-2 block text-sm font-bold text-gray-800">
 						Scegli come esprimere la tua proposta motivazionale:
 					</p>
@@ -3268,22 +3598,24 @@
 					</div>
 				{/if}
 
-				<div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+				<div
+					class="mt-8 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3"
+				>
 					<button
 						type="button"
 						onclick={() => goToStep(0)}
-						class="btn min-h-12 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-700 hover:bg-gray-100"
+						class="btn h-auto min-h-12 w-full max-w-full shrink rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold whitespace-normal text-gray-700 hover:bg-gray-100 sm:w-auto sm:px-5"
 					>
-						<ArrowLeft class="size-4" />
+						<ArrowLeft class="size-4 shrink-0" />
 						Indietro: Criteri &amp; Quota
 					</button>
 					<button
 						type="button"
 						onclick={() => goToStep(2)}
-						class="btn btn-primary min-h-12 rounded-xl px-6 text-sm font-bold text-white shadow-md"
+						class="btn btn-primary h-auto min-h-12 w-full max-w-full shrink rounded-xl px-4 py-2.5 text-sm font-bold whitespace-normal text-white shadow-md sm:w-auto sm:px-6"
 					>
 						Continua: Anagrafica &amp; Percorso
-						<ArrowRight class="size-4" />
+						<ArrowRight class="size-4 shrink-0" />
 					</button>
 				</div>
 			</div>
@@ -4010,22 +4342,24 @@
 					</div>
 				{/if}
 
-				<div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+				<div
+					class="mt-8 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3"
+				>
 					<button
 						type="button"
 						onclick={() => goToStep(1)}
-						class="btn min-h-12 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-700 hover:bg-gray-100"
+						class="btn h-auto min-h-12 w-full max-w-full shrink rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold whitespace-normal text-gray-700 hover:bg-gray-100 sm:w-auto sm:px-5"
 					>
-						<ArrowLeft class="size-4" />
+						<ArrowLeft class="size-4 shrink-0" />
 						Indietro: Motivazione &amp; Talk
 					</button>
 					<button
 						type="button"
 						onclick={() => goToStep(3)}
-						class="btn btn-primary min-h-12 rounded-xl px-6 text-sm font-bold text-white shadow-md"
+						class="btn btn-primary h-auto min-h-12 w-full max-w-full shrink rounded-xl px-4 py-2.5 text-sm font-bold whitespace-normal text-white shadow-md sm:w-auto sm:px-6"
 					>
 						Continua: Temi &amp; Fisse
-						<ArrowRight class="size-4" />
+						<ArrowRight class="size-4 shrink-0" />
 					</button>
 				</div>
 			</div>
@@ -4057,7 +4391,7 @@
 					<span>🏛️</span> I 4 Pilastri Ufficiali di CISF27
 				</h3>
 
-				{#each [{ key: 'storia' as PillarKey, num: 'Pilastro 1', title: 'Storia, Impatto & Responsabilità Comunitaria', desc: 'Dalle figure storiche bolognesi (Laura Bassi, Guglielmo Marconi, ecc.) al ruolo etico e sociale del fisico nella comunità.', rangeClass: 'range-primary', tagClass: 'text-primary', badgeClass: 'badge-primary badge-soft' }, { key: 'energia' as PillarKey, num: 'Pilastro 2', title: 'Energia, Clima & Sostenibilità', desc: 'Transizione energetica, fusione nucleare, rinnovabili, atmosfera e il contributo scientifico verso un futuro sostenibile.', rangeClass: 'range-warning [--range-thumb:var(--color-base-100)]', tagClass: 'text-warning', badgeClass: 'badge-warning badge-soft' }, { key: 'lavoro' as PillarKey, num: 'Pilastro 3', title: 'Lavoro, Carriera & Opportunità Future', desc: 'Tavole rotonde con aziende, figure di spicco nel mondo industriale, programmazione, data science, brevetti e spin-off.', rangeClass: 'range-success', tagClass: 'text-success', badgeClass: 'badge-success badge-soft' }, { key: 'ricerca' as PillarKey, num: 'Pilastro 4', title: 'Ricerca di Frontiera & Centri del Territorio', desc: 'Fisica fondamentale, HPC scientifico, ottica quantistica e cooperazione con i grandi poli scientifici felsinei.', rangeClass: 'range-info', tagClass: 'text-info', badgeClass: 'badge-info badge-soft' }] as pillar (pillar.key)}
+				{#each PILLARS as pillar (pillar.key)}
 					<div class="mb-5 rounded-xl border border-gray-200 bg-white p-4 shadow-2xs">
 						<div class="mb-3 flex flex-wrap items-start justify-between gap-2">
 							<div class="min-w-0 flex-1">
@@ -4074,8 +4408,8 @@
 							</span>
 						</div>
 
-						<!-- Millimetric slider-to-label alignment: 5 steps => px-[10%] + grid-cols-5 -->
-						<div class="w-full">
+						<!-- Desktop (sm+): millimetric slider-to-label alignment, 5 steps => px-[10%] + grid-cols-5 -->
+						<div class="hidden w-full sm:block">
 							<div class="px-[10%]">
 								<input
 									type="range"
@@ -4095,6 +4429,36 @@
 									<span class={pillars[pillar.key] === i ? 'text-gray-900' : ''}>{lbl}</span>
 								{/each}
 							</div>
+						</div>
+
+						<!-- Mobile (<sm): tappable buttons, easier than a slider on touch screens -->
+						<div
+							role="radiogroup"
+							aria-label={pillar.title}
+							class="grid grid-cols-2 gap-2 sm:hidden"
+						>
+							{#each GASO_LABELS as lbl, i (i)}
+								<label
+									class="btn btn-sm h-auto min-h-10 rounded-xl px-2.5 py-2 text-center text-xs leading-tight font-bold transition {i ===
+									4
+										? 'col-span-2'
+										: ''} {pillars[pillar.key] === i
+										? pillar.activeBtnClass
+										: 'border-gray-200 bg-gray-50/80 text-gray-700 hover:border-gray-300 hover:bg-gray-100'}"
+								>
+									<input
+										type="radio"
+										name="pillar_{pillar.key}"
+										checked={pillars[pillar.key] === i}
+										onchange={() => {
+											pillars[pillar.key] = i;
+											onQuizInteraction();
+										}}
+										class="sr-only"
+									/>
+									<span>{lbl}</span>
+								</label>
+							{/each}
 						</div>
 					</div>
 				{/each}
@@ -4533,7 +4897,7 @@
 						{/if}
 					</div>
 
-					<!-- Q4 (Slider Cosmico — 6 steps => px-[8.333%] + grid-cols-6) -->
+					<!-- Q4 (Scala Cosmica — slider da sm in su, card selezionabili su mobile, 6 stop 0..5) -->
 					<div
 						data-field-id="quiz_q4"
 						class="mb-5 rounded-xl border bg-linear-to-r from-amber-50/60 via-white to-red-50/40 p-4 shadow-2xs {errors.quiz_q4
@@ -4543,80 +4907,118 @@
 						<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
 							<span
 								class="rounded bg-amber-200 px-2 py-0.5 text-xs font-extrabold tracking-wider text-amber-950 uppercase"
-								>🎚️ Blitz 04 • Slider Cosmico</span
+								>🎚️ Blitz 04 • Scala Cosmica</span
 							>
 							<span
-								class="bg-primary text-primary-content rounded-full px-2.5 py-0.5 text-xs font-bold"
+								class="badge h-auto rounded-full px-2.5 py-1 text-center text-xs font-bold whitespace-normal {quizScaleTouched
+									? 'badge-primary'
+									: 'badge-ghost border-amber-300 bg-white text-amber-900'}"
 							>
-								{SCALE_SLIDER_CONFIG[quizScaleVal]?.label}
+								{quizScaleTouched
+									? SCALE_SLIDER_CONFIG[quizScaleVal]?.label
+									: 'Scegli una scala spaziale'}
 							</span>
 						</div>
-						<div class="mb-2 text-sm font-bold text-secondary">
-							4. Trascina lo zoom sull'ordine di grandezza spaziale che ti fa battere più forte il
-							cuore quando studi un sistema fisico:
+						<div class="mb-2.5 text-sm font-bold text-secondary">
+							4. Scegli l'ordine di grandezza spaziale che ti fa battere più forte il cuore quando
+							studi un sistema fisico:
 						</div>
-						<div class="w-full">
-							<div class="px-[8.333%]">
-								<input
-									type="range"
-									aria-label="Slider Cosmico delle Scale Spaziali"
-									min="0"
-									max="5"
-									step="1"
-									bind:value={quizScaleVal}
-									onpointerdown={() => {
-										quizScaleTouched = true;
-										clearFieldError('quiz_q4');
-										onQuizInteraction();
-									}}
-									oninput={() => {
-										quizScaleTouched = true;
-										clearFieldError('quiz_q4');
-										onQuizInteraction();
-									}}
-									onchange={() => {
-										quizScaleTouched = true;
-										clearFieldError('quiz_q4');
-										onQuizInteraction();
-									}}
-									class="range range-primary range-sm my-2 w-full [--range-fill:0]"
-								/>
+						<!-- Desktop (sm+): 6 steps => px-[8.333%] + grid-cols-6 -->
+						<div class="hidden sm:block">
+							<div class="w-full">
+								<div class="px-[8.333%]">
+									<input
+										type="range"
+										aria-label="Slider Cosmico delle Scale Spaziali"
+										min="0"
+										max="5"
+										step="1"
+										bind:value={quizScaleVal}
+										onpointerdown={() => {
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										oninput={() => {
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										onchange={() => {
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										class="range range-primary range-sm my-2 w-full [--range-fill:0]"
+									/>
+								</div>
+								<div class="mt-1 grid grid-cols-6 text-center text-xs font-bold text-gray-600">
+									<div class="px-0.5">
+										<MathFormula expr={'10^{-18}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Quark &amp; Nucleo</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{-9}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Atomi &amp; Nano</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{-6}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Cellule &amp; Bio</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{0}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Banco Ottico &amp; Lab</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{7}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Pianeta, Mare &amp; Clima</span>
+									</div>
+									<div class="px-0.5">
+										<MathFormula expr={'10^{26}\\text{ m}'} />
+										<span class="block text-[10px] font-normal">Cosmo &amp; Galassie</span>
+									</div>
+								</div>
 							</div>
-							<div class="mt-1 grid grid-cols-6 text-center text-xs font-bold text-gray-600">
-								<div class="px-0.5">
-									<MathFormula expr={'10^{-18}\\text{ m}'} />
-									<span class="block text-[10px] font-normal">Quark &amp; Nucleo</span>
-								</div>
-								<div class="px-0.5">
-									<MathFormula expr={'10^{-9}\\text{ m}'} />
-									<span class="block text-[10px] font-normal">Atomi &amp; Nano</span>
-								</div>
-								<div class="px-0.5">
-									<MathFormula expr={'10^{-6}\\text{ m}'} />
-									<span class="block text-[10px] font-normal">Cellule &amp; Bio</span>
-								</div>
-								<div class="px-0.5">
-									<MathFormula expr={'10^{0}\\text{ m}'} />
-									<span class="block text-[10px] font-normal">Banco Ottico &amp; Lab</span>
-								</div>
-								<div class="px-0.5">
-									<MathFormula expr={'10^{7}\\text{ m}'} />
-									<span class="block text-[10px] font-normal">Pianeta, Mare &amp; Clima</span>
-								</div>
-								<div class="px-0.5">
-									<MathFormula expr={'10^{26}\\text{ m}'} />
-									<span class="block text-[10px] font-normal">Cosmo &amp; Galassie</span>
-								</div>
-							</div>
+							{#if !quizScaleTouched}
+								<p class="mt-2 text-xs font-medium text-amber-800">
+									👆 Tocca o trascina lo slider per confermare la tua scelta (anche se resti sulla
+									posizione attuale).
+								</p>
+							{/if}
 						</div>
-						{#if !quizScaleTouched}
-							<p class="mt-2 text-xs font-medium text-amber-800">
-								👆 Tocca o trascina lo slider per confermare la tua scelta (anche se resti sulla
-								posizione attuale).
-							</p>
-						{/if}
+
+						<!-- Mobile (<sm): selectable cards instead of the slider -->
+						<div class="grid grid-cols-1 gap-2.5 text-sm sm:hidden">
+							{#each SCALE_OPTIONS as opt (opt.idx)}
+								<label
+									class="flex min-h-15 cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition hover:border-primary {quizScaleTouched &&
+									quizScaleVal === opt.idx
+										? 'border-primary bg-red-50/30 ring-1 ring-primary'
+										: 'border-gray-200 bg-white'}"
+								>
+									<input
+										type="radio"
+										name="quiz_q4"
+										checked={quizScaleTouched && quizScaleVal === opt.idx}
+										onchange={() => {
+											quizScaleVal = opt.idx;
+											quizScaleTouched = true;
+											clearFieldError('quiz_q4');
+											onQuizInteraction();
+										}}
+										class="radio radio-primary radio-sm mt-0.5 border-gray-400 bg-white checked:border-primary"
+									/>
+									<div class="min-w-0">
+										<div class="text-secondary text-sm font-extrabold">
+											<MathFormula expr={opt.math} /> • {opt.title}
+										</div>
+										<div class="text-xs text-gray-600">{opt.desc}</div>
+									</div>
+								</label>
+							{/each}
+						</div>
 						{#if errors.quiz_q4}
-							<p class="mt-1 text-sm font-semibold text-red-700">{errors.quiz_q4}</p>
+							<p class="mt-2 text-sm font-semibold text-red-700">{errors.quiz_q4}</p>
 						{/if}
 					</div>
 
@@ -5254,7 +5656,7 @@
 						{/if}
 					</div>
 
-					<!-- Q10 (Bussola Mentale — 5 steps => px-[10%] + grid-cols-5) -->
+					<!-- Q10 (Bussola Mentale — slider da sm in su, card selezionabili su mobile, 5 stop 0..4) -->
 					<div
 						data-field-id="quiz_q10"
 						class="mb-5 rounded-xl border bg-linear-to-r from-amber-50/60 via-white to-red-50/40 p-4 shadow-2xs {errors.quiz_q10
@@ -5266,59 +5668,97 @@
 								class="rounded bg-amber-200 px-2 py-0.5 text-xs font-extrabold tracking-wider text-amber-950 uppercase"
 								>🧭 Blitz 10 • Bussola Mentale</span
 							>
-							<span class="rounded-full bg-amber-800 px-2.5 py-0.5 text-xs font-bold text-white">
-								{POSTURE_SLIDER_CONFIG[quizPostureVal]?.label}
+							<span
+								class="badge h-auto rounded-full px-2.5 py-1 text-center text-xs font-bold whitespace-normal {quizPostureTouched
+									? 'border-0 bg-amber-800 text-white'
+									: 'badge-ghost border-amber-300 bg-white text-amber-900'}"
+							>
+								{quizPostureTouched
+									? POSTURE_SLIDER_CONFIG[quizPostureVal]?.label
+									: 'Scegli il tuo baricentro'}
 							</span>
 						</div>
-						<div class="mb-2 text-sm font-bold text-secondary">
+						<div class="mb-2.5 text-sm font-bold text-secondary">
 							10. Dove si colloca il tuo baricentro naturale tra astrazione formale pura,
 							simulazione computazionale e smanettamento sperimentale?
 						</div>
-						<div class="w-full">
-							<div class="px-[10%]">
-								<input
-									type="range"
-									aria-label="Bussola di Postura Scientifica"
-									min="0"
-									max="4"
-									step="1"
-									bind:value={quizPostureVal}
-									onpointerdown={() => {
-										quizPostureTouched = true;
-										clearFieldError('quiz_q10');
-										onQuizInteraction();
-									}}
-									oninput={() => {
-										quizPostureTouched = true;
-										clearFieldError('quiz_q10');
-										onQuizInteraction();
-									}}
-									onchange={() => {
-										quizPostureTouched = true;
-										clearFieldError('quiz_q10');
-										onQuizInteraction();
-									}}
-									class="range range-primary range-sm my-2 w-full [--range-fill:0]"
-								/>
+						<!-- Desktop (sm+): 5 steps => px-[10%] + grid-cols-5 -->
+						<div class="hidden sm:block">
+							<div class="w-full">
+								<div class="px-[10%]">
+									<input
+										type="range"
+										aria-label="Bussola di Postura Scientifica"
+										min="0"
+										max="4"
+										step="1"
+										bind:value={quizPostureVal}
+										onpointerdown={() => {
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										oninput={() => {
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										onchange={() => {
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										class="range range-primary range-sm my-2 w-full [--range-fill:0]"
+									/>
+								</div>
+								<div
+									class="mt-1 grid grid-cols-5 text-center text-xs leading-tight font-bold text-gray-600"
+								>
+									<span class="px-0.5">100% Carta, Penna<br />&amp; Teoremi</span>
+									<span class="px-0.5">Teoria Fenomenologica<br />&amp; Modelli</span>
+									<span class="px-0.5">Simulazioni, HPC,<br />AI &amp; Complessità</span>
+									<span class="px-0.5">Misura, Campioni<br />&amp; Osservazioni</span>
+									<span class="px-0.5">100% Cacciavite,<br />Sensori &amp; Hardware</span>
+								</div>
 							</div>
-							<div
-								class="mt-1 grid grid-cols-5 text-center text-xs leading-tight font-bold text-gray-600"
-							>
-								<span class="px-0.5">100% Carta, Penna<br />&amp; Teoremi</span>
-								<span class="px-0.5">Teoria Fenomenologica<br />&amp; Modelli</span>
-								<span class="px-0.5">Simulazioni, HPC,<br />AI &amp; Complessità</span>
-								<span class="px-0.5">Misura, Campioni<br />&amp; Osservazioni</span>
-								<span class="px-0.5">100% Cacciavite,<br />Sensori &amp; Hardware</span>
-							</div>
+							{#if !quizPostureTouched}
+								<p class="mt-2 text-xs font-medium text-amber-800">
+									👆 Tocca o trascina lo slider per confermare la tua scelta (anche se resti sulla
+									posizione attuale).
+								</p>
+							{/if}
 						</div>
-						{#if !quizPostureTouched}
-							<p class="mt-2 text-xs font-medium text-amber-800">
-								👆 Tocca o trascina lo slider per confermare la tua scelta (anche se resti sulla
-								posizione attuale).
-							</p>
-						{/if}
+
+						<!-- Mobile (<sm): selectable cards instead of the slider -->
+						<div class="grid grid-cols-1 gap-2.5 text-sm sm:hidden">
+							{#each POSTURE_OPTIONS as opt (opt.idx)}
+								<label
+									class="flex min-h-15 cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition hover:border-primary {quizPostureTouched &&
+									quizPostureVal === opt.idx
+										? 'border-primary bg-red-50/30 ring-1 ring-primary'
+										: 'border-gray-200 bg-white'}"
+								>
+									<input
+										type="radio"
+										name="quiz_q10"
+										checked={quizPostureTouched && quizPostureVal === opt.idx}
+										onchange={() => {
+											quizPostureVal = opt.idx;
+											quizPostureTouched = true;
+											clearFieldError('quiz_q10');
+											onQuizInteraction();
+										}}
+										class="radio radio-primary radio-sm mt-0.5 border-gray-400 bg-white checked:border-primary"
+									/>
+									<div class="min-w-0">
+										<div class="text-secondary font-bold">{opt.title}</div>
+										<div class="text-xs text-gray-600">{opt.desc}</div>
+									</div>
+								</label>
+							{/each}
+						</div>
 						{#if errors.quiz_q10}
-							<p class="mt-1 text-sm font-semibold text-red-700">{errors.quiz_q10}</p>
+							<p class="mt-2 text-sm font-semibold text-red-700">{errors.quiz_q10}</p>
 						{/if}
 					</div>
 
@@ -5588,15 +6028,15 @@
 								{@const affinityPct = Math.min(99, Math.max(45, Math.round(50 + nScore * 49)))}
 								<div
 									data-area-id={area.id}
-									class="flex items-center justify-between gap-2 rounded-xl border border-gray-200 bg-white p-2.5 shadow-2xs transition hover:border-primary/50 sm:gap-3 sm:p-3"
+									class="grid grid-cols-[1fr_auto] items-center gap-2 rounded-xl border border-gray-200 bg-white p-2.5 shadow-2xs transition hover:border-primary/50 sm:flex sm:items-center sm:justify-between sm:gap-3 sm:p-3"
 								>
-									<div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
-										<!-- Dedicated 6-dot Drag Handle (touch-none ONLY on handle so page scrolls cleanly) -->
+									<!-- Left controls: Dedicated 6-dot Drag Handle + Rank badge -->
+									<div class="flex shrink-0 items-center gap-2 sm:order-1 sm:gap-3">
 										<button
 											type="button"
 											title="Trascina per riordinare"
 											aria-label="Trascina {area.name} per cambiare posizione"
-											class="drag-handle flex h-11 w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-primary active:cursor-grabbing"
+											class="drag-handle flex h-10 w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg border border-gray-200 bg-gray-50 text-gray-500 hover:bg-gray-100 hover:text-primary active:cursor-grabbing sm:h-11"
 										>
 											<GripVertical class="size-4" />
 										</button>
@@ -5614,31 +6054,17 @@
 											{rank}°
 										</span>
 
-										<div class="min-w-0 flex-1">
-											<div class="flex flex-wrap items-center gap-1.5">
-												<span class="text-sm font-bold text-secondary">
-													{area.icon}
-													{area.name}
-												</span>
-												<span
-													class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600"
-												>
-													{area.badge}
-												</span>
-												{#if !isManualOrder && rank <= 3}
-													<span
-														class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900"
-													>
-														Affinità {affinityPct}%
-													</span>
-												{/if}
-											</div>
-											<p class="mt-0.5 text-xs text-gray-500">{area.desc}</p>
-										</div>
+										{#if !isManualOrder && rank <= 3}
+											<span
+												class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 sm:hidden"
+											>
+												Affinità {affinityPct}%
+											</span>
+										{/if}
 									</div>
 
-									<!-- Keyboard-accessible Up/Down buttons -->
-									<div class="flex shrink-0 items-center gap-1">
+									<!-- Right controls: Keyboard-accessible Up/Down buttons (top-right on mobile, far-right on desktop) -->
+									<div class="flex shrink-0 items-center gap-1 justify-self-end sm:order-3">
 										<button
 											type="button"
 											onclick={() => moveThematicItem(index, -1)}
@@ -5657,6 +6083,29 @@
 										>
 											▼
 										</button>
+									</div>
+
+									<!-- Main content: full card width on mobile (col-span-2), middle flex-1 column on desktop (sm:order-2) -->
+									<div class="col-span-2 min-w-0 break-words sm:order-2 sm:col-span-1 sm:flex-1">
+										<div class="flex flex-wrap items-center gap-1.5">
+											<span class="text-sm font-bold text-secondary">
+												{area.icon}
+												{area.name}
+											</span>
+											<span
+												class="rounded-lg bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 sm:rounded-full"
+											>
+												{area.badge}
+											</span>
+											{#if !isManualOrder && rank <= 3}
+												<span
+													class="hidden rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 sm:inline-block"
+												>
+													Affinità {affinityPct}%
+												</span>
+											{/if}
+										</div>
+										<p class="mt-0.5 text-xs leading-relaxed text-gray-500">{area.desc}</p>
 									</div>
 								</div>
 							{/each}
@@ -5681,14 +6130,16 @@
 									per sbloccare la conferma dell'ordinamento
 								{/if}
 							</div>
-							<div class="flex flex-wrap items-center gap-2">
+							<div
+								class="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
+							>
 								<button
 									type="button"
 									onclick={acceptMatchingRanking}
 									disabled={!canAcceptRanking}
-									class="btn btn-sm min-h-11 rounded-xl border-0 bg-emerald-700 px-4 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 disabled:shadow-none"
+									class="btn btn-sm h-auto min-h-11 w-full max-w-full shrink rounded-xl border-0 bg-emerald-700 px-4 py-2 text-sm font-bold whitespace-normal text-white shadow-sm hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-600 disabled:shadow-none sm:w-auto"
 								>
-									<Check class="size-4" />
+									<Check class="size-4 shrink-0" />
 									{matchingAccepted && canAcceptRanking
 										? 'Ordinamento Accettato'
 										: 'Accetta Questo Ordinamento'}
@@ -5697,9 +6148,9 @@
 									<button
 										type="button"
 										onclick={restoreQuizOrder}
-										class="btn btn-sm min-h-11 rounded-xl border border-purple-300 bg-purple-50 px-3 text-sm font-bold text-purple-900 hover:bg-purple-100"
+										class="btn btn-sm h-auto min-h-11 w-full max-w-full shrink rounded-xl border border-purple-300 bg-purple-50 px-3 py-2 text-sm font-bold whitespace-normal text-purple-900 hover:bg-purple-100 sm:w-auto"
 									>
-										<RotateCcw class="size-3.5" />
+										<RotateCcw class="size-3.5 shrink-0" />
 										Ripristina ordine quiz
 									</button>
 								{/if}
@@ -5769,22 +6220,24 @@
 					</div>
 				{/if}
 
-				<div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+				<div
+					class="mt-8 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3"
+				>
 					<button
 						type="button"
 						onclick={() => goToStep(2)}
-						class="btn min-h-12 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-700 hover:bg-gray-100"
+						class="btn h-auto min-h-12 w-full max-w-full shrink rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold whitespace-normal text-gray-700 hover:bg-gray-100 sm:w-auto sm:px-5"
 					>
-						<ArrowLeft class="size-4" />
+						<ArrowLeft class="size-4 shrink-0" />
 						Indietro: Anagrafica &amp; Percorso
 					</button>
 					<button
 						type="button"
 						onclick={() => goToStep(4)}
-						class="btn btn-primary min-h-12 rounded-xl px-6 text-sm font-bold text-white shadow-md"
+						class="btn btn-primary h-auto min-h-12 w-full max-w-full shrink rounded-xl px-4 py-2.5 text-sm font-bold whitespace-normal text-white shadow-md sm:w-auto sm:px-6"
 					>
 						Continua: Logistica &amp; Benessere
-						<ArrowRight class="size-4" />
+						<ArrowRight class="size-4 shrink-0" />
 					</button>
 				</div>
 			</div>
@@ -6404,22 +6857,24 @@
 					</div>
 				{/if}
 
-				<div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+				<div
+					class="mt-8 flex flex-col items-stretch gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3"
+				>
 					<button
 						type="button"
 						onclick={() => goToStep(3)}
-						class="btn min-h-12 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-700 hover:bg-gray-100"
+						class="btn h-auto min-h-12 w-full max-w-full shrink rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold whitespace-normal text-gray-700 hover:bg-gray-100 sm:w-auto sm:px-5"
 					>
-						<ArrowLeft class="size-4" />
+						<ArrowLeft class="size-4 shrink-0" />
 						Indietro: Temi &amp; Fisse
 					</button>
 					<button
 						type="button"
 						onclick={() => goToStep(5)}
-						class="btn btn-primary min-h-12 rounded-xl px-6 text-sm font-bold text-white shadow-md"
+						class="btn btn-primary h-auto min-h-12 w-full max-w-full shrink rounded-xl px-4 py-2.5 text-sm font-bold whitespace-normal text-white shadow-md sm:w-auto sm:px-6"
 					>
 						Continua: Commento &amp; Invio
-						<ArrowRight class="size-4" />
+						<ArrowRight class="size-4 shrink-0" />
 					</button>
 				</div>
 			</div>
@@ -6767,14 +7222,16 @@
 
 				<div bind:this={turnstileContainerEl} class="my-2 flex justify-center"></div>
 
-				<div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+				<div
+					class="flex flex-col items-stretch gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3"
+				>
 					<button
 						type="button"
 						disabled={submitting}
 						onclick={() => goToStep(4)}
-						class="btn min-h-12 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-gray-700 hover:bg-gray-100"
+						class="btn h-auto min-h-12 w-full max-w-full shrink rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-bold whitespace-normal text-gray-700 hover:bg-gray-100 sm:w-auto sm:px-5"
 					>
-						<ArrowLeft class="size-4" />
+						<ArrowLeft class="size-4 shrink-0" />
 						Indietro: Logistica Safe
 					</button>
 
@@ -6782,7 +7239,7 @@
 						type="button"
 						disabled={submitting}
 						onclick={handleFinalSubmit}
-						class="btn from-primary via-accent to-warning text-primary-content min-h-13 rounded-xl border-0 bg-linear-to-r px-8 text-sm font-extrabold shadow-lg transition hover:opacity-95 hover:shadow-xl disabled:opacity-60 sm:text-base"
+						class="btn from-primary via-accent to-warning text-primary-content h-auto min-h-13 w-full max-w-full shrink rounded-xl border-0 bg-linear-to-r px-4 py-3 text-sm leading-snug font-extrabold whitespace-normal shadow-lg transition hover:opacity-95 hover:shadow-xl disabled:opacity-60 sm:w-auto sm:px-8 sm:text-base"
 					>
 						{#if submitting}
 							<span class="loading loading-spinner loading-sm"></span>
@@ -6912,6 +7369,28 @@
 						</li>
 						<li>Ci sarà un unico ripescaggio ufficiale per gli eventuali posti non confermati.</li>
 					</ul>
+				</div>
+
+				<div
+					class="border-success/25 from-success/10 via-base-100 to-warning/10 text-base-content/80 mb-5 inline-flex max-w-full items-center gap-2.5 rounded-xl border bg-linear-to-r px-3.5 py-2.5 text-left text-xs leading-relaxed font-semibold sm:text-sm"
+				>
+					<svg
+						id="cisf-form-tree-icon"
+						viewBox="0 0 28 28"
+						class="size-6 shrink-0"
+						aria-hidden="true"
+					>
+						<rect x="12" y="21" width="4" height="5" rx="0.8" fill="var(--color-accent)" />
+						<path d="M14 5 L6 14 H22 Z" fill="var(--color-success)" />
+						<path d="M14 11 L4 22 H24 Z" fill="var(--color-success)" />
+						<circle cx="14" cy="4" r="2" fill="var(--color-warning)" />
+						<circle cx="10" cy="17" r="1.4" fill="var(--color-primary)" />
+						<circle cx="17.5" cy="18.5" r="1.4" fill="var(--color-warning)" />
+					</svg>
+					<span>
+						Buone Feste dal Comitato Organizzatore di CISF27 Bologna! Ci vediamo ad aprile sotto le
+						Due Torri.
+					</span>
 				</div>
 
 				<button
@@ -7098,7 +7577,7 @@
 							href={criteriPdfUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="btn btn-primary btn-sm min-h-11 rounded-xl text-sm font-bold text-white"
+							class="btn btn-primary btn-sm h-auto min-h-11 max-w-full shrink rounded-xl py-2 text-sm font-bold whitespace-normal text-white"
 						>
 							Scarica PDF Ufficiale dei Criteri
 						</a>
@@ -7106,7 +7585,7 @@
 							href={codiceEticoPdfUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="btn btn-secondary btn-sm min-h-11 rounded-xl text-sm font-bold text-white"
+							class="btn btn-secondary btn-sm h-auto min-h-11 max-w-full shrink rounded-xl py-2 text-sm font-bold whitespace-normal text-white"
 						>
 							Scarica PDF Codice Etico
 						</a>
@@ -7114,7 +7593,7 @@
 							href={criteriPageUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="btn btn-primary btn-soft btn-sm border-primary/30 text-secondary hover:text-primary-content min-h-11 rounded-xl text-sm font-bold"
+							class="btn btn-primary btn-soft btn-sm border-primary/30 text-secondary hover:text-primary-content h-auto min-h-11 max-w-full shrink rounded-xl py-2 text-sm font-bold whitespace-normal"
 						>
 							Pagina Criteri &amp; Etica
 						</a>
@@ -7122,7 +7601,7 @@
 					<button
 						type="button"
 						onclick={() => (showCriteriModal = false)}
-						class="btn btn-sm min-h-11 rounded-xl border border-gray-300 bg-white text-sm font-bold text-gray-700 hover:bg-gray-100"
+						class="btn btn-sm h-auto min-h-11 max-w-full shrink rounded-xl border border-gray-300 bg-white py-2 text-sm font-bold whitespace-normal text-gray-700 hover:bg-gray-100"
 					>
 						Chiudi Finestra
 					</button>
@@ -7130,4 +7609,148 @@
 			</div>
 		</div>
 	{/if}
+
+	<!-- =================================================================== -->
+	<!-- MODAL EQUIPARAZIONE MODALITÀ MOTIVAZIONE CREATIVA (DAISYUI)         -->
+	<!-- =================================================================== -->
+	<dialog
+		bind:this={motivazioneEquivalenceDialogEl}
+		class="modal modal-bottom sm:modal-middle"
+		class:modal-open={showMotivazioneEquivalenceModal}
+		onclose={() => (showMotivazioneEquivalenceModal = false)}
+		aria-labelledby="modal-motivazione-eq-title"
+	>
+		<div
+			class="modal-box border-primary/20 bg-base-100 max-w-lg rounded-t-2xl border p-6 shadow-2xl sm:rounded-2xl sm:p-7"
+		>
+			<div class="mb-3 flex items-start justify-between gap-3">
+				<span
+					class="badge badge-primary badge-soft border-primary/25 text-secondary gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wider uppercase"
+				>
+					⚖️ Pari Dignità dei Formati
+				</span>
+				<button
+					type="button"
+					onclick={closeMotivazioneEquivalenceModal}
+					aria-label="Chiudi avviso formati motivazione"
+					class="btn btn-ghost btn-xs btn-circle min-h-8 min-w-8 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+				>
+					<X class="size-4" />
+				</button>
+			</div>
+
+			<h3 id="modal-motivazione-eq-title" class="text-secondary text-xl font-extrabold sm:text-2xl">
+				Tutte le modalità di motivazione sono equiparate!
+			</h3>
+
+			<div class="mt-3 space-y-3 text-sm leading-relaxed text-gray-700">
+				<p>
+					Che tu scelga di inviare una <strong>lettera scritta</strong>, un <strong>video</strong>,
+					un <strong>mini-podcast / audio</strong> o una <strong>tavola grafica / canvas</strong>,
+					tutte le modalità hanno <strong>esattamente lo stesso peso e pari dignità</strong> nella valutazione
+					del Comitato Organizzatore.
+				</p>
+
+				<div class="grid grid-cols-2 gap-2 py-1 text-xs font-bold text-secondary sm:grid-cols-4">
+					<div
+						class="border-base-300 bg-base-200/60 flex items-center justify-center gap-1 rounded-xl border px-2.5 py-2"
+					>
+						✍🏼 Lettera
+					</div>
+					<div
+						class="border-base-300 bg-base-200/60 flex items-center justify-center gap-1 rounded-xl border px-2.5 py-2"
+					>
+						🎥 Video
+					</div>
+					<div
+						class="border-base-300 bg-base-200/60 flex items-center justify-center gap-1 rounded-xl border px-2.5 py-2"
+					>
+						🎙️ Podcast
+					</div>
+					<div
+						class="border-base-300 bg-base-200/60 flex items-center justify-center gap-1 rounded-xl border px-2.5 py-2"
+					>
+						🎨 Canvas
+					</div>
+				</div>
+
+				<p>
+					Nessun formato attribuisce di per sé un bonus o uno svantaggio rispetto agli altri: la
+					commissione valuta esclusivamente <strong
+						>l'autenticità, la curiosità scientifica, gli spunti personali e l'entusiasmo</strong
+					> che trasmetti (nel rispetto dell'anonimato e senza utilizzo passivo di IA). Scegli liberamente
+					il mezzo espressivo che senti più tuo!
+				</p>
+			</div>
+
+			<div class="modal-action mt-6">
+				<button
+					type="button"
+					onclick={closeMotivazioneEquivalenceModal}
+					class="btn btn-primary min-h-11 w-full rounded-xl text-sm font-bold text-white sm:w-auto sm:px-6"
+				>
+					Ho capito!
+				</button>
+			</div>
+		</div>
+		<div class="modal-backdrop">
+			<button type="button" onclick={closeMotivazioneEquivalenceModal}>Chiudi</button>
+		</div>
+	</dialog>
 </div>
+
+<style>
+	@keyframes cisf-form-snow {
+		0% {
+			transform: translate3d(0, -12%, 0) rotate(0deg);
+			opacity: 0;
+		}
+		15% {
+			opacity: 0.45;
+		}
+		85% {
+			opacity: 0.42;
+		}
+		100% {
+			transform: translate3d(var(--cisf-form-drift, 10px), 260px, 0) rotate(180deg);
+			opacity: 0;
+		}
+	}
+
+	@keyframes cisf-form-twinkle {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		50% {
+			opacity: 0.35;
+		}
+	}
+
+	.cisf-form-flake {
+		position: absolute;
+		top: -1rem;
+		color: var(--color-info);
+		opacity: 0.4;
+		animation-name: cisf-form-snow;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+		will-change: transform, opacity;
+		user-select: none;
+	}
+
+	.cisf-form-twinkle {
+		animation: cisf-form-twinkle 2.5s ease-in-out infinite;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cisf-form-flake,
+		.cisf-form-twinkle {
+			animation: none !important;
+		}
+
+		.cisf-form-flake {
+			display: none;
+		}
+	}
+</style>

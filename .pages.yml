@@ -84,19 +84,32 @@ content:
       - name: jumpPatronage
         type: string
         label: Link Rapido Patrocini
+      - name: registrationReopenIso
+        type: string
+        label: Data/Ora Riapertura Straordinaria (ISO)
+        description: Formato ISO con fuso orario italiano (es. 2026-12-23T15:30:00+01:00)
       - name: registrationDeadlineIso
         type: string
         label: Data/Ora Chiusura Iscrizioni (ISO)
-        description: Formato ISO con fuso orario italiano (es. 2026-12-22T23:59:59+01:00)
+        description: Formato ISO con fuso orario italiano (es. 2026-12-27T23:59:59+01:00)
       - name: deadlineBadge
         type: string
         label: Badge Chiusura Iscrizioni
       - name: deadlineUrgentBadge
         type: string
         label: Badge Urgente (Ultimi 5 Giorni)
+      - name: deadlineSubtitle
+        type: string
+        label: Sottotitolo Countdown Riapertura
+      - name: deadlineReopenBadge
+        type: string
+        label: Badge Prima della Riapertura
+      - name: deadlineReopenSubtitle
+        type: string
+        label: Sottotitolo Prima della Riapertura
       - name: deadlineDate
         type: string
-        label: Data Chiusura Iscrizioni (es. 22/12/2026)
+        label: Data Chiusura Iscrizioni (es. 27/12/2026)
       - name: deadlineTime
         type: string
         label: Ora Chiusura Iscrizioni (es. 23:59:59)

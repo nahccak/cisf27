@@ -33,7 +33,7 @@ import GradientSpan from '../components/GradientSpan.astro';
 import Image3D from '../components/Image3D.astro';
 import CTASection from '../components/CTASection.astro';
 import PartnerGrid from '../components/PartnerGrid.astro';
-import RegistrationCountdown from '../components/RegistrationCountdown.astro';
+import RegistrationCountdown from '../components/RegistrationCountdown.svelte';
 import { getPartners } from '../data/partners.ts';
 
 const locale = getLocale(Astro);
@@ -241,9 +241,14 @@ const aboutCardEntries = [
 
 				<div class="animate-fade-in-up-d2 mb-14 px-2">
 					<RegistrationCountdown
+						client:load
+						reopenIso={home.registrationReopenIso}
 						deadlineIso={home.registrationDeadlineIso}
 						badgeLabel={home.deadlineBadge}
 						urgentBadgeLabel={home.deadlineUrgentBadge}
+						subtitle={home.deadlineSubtitle}
+						reopenBadgeLabel={home.deadlineReopenBadge}
+						reopenSubtitle={home.deadlineReopenSubtitle}
 						dateLabel={home.deadlineDate}
 						timeLabel={home.deadlineTime}
 						closedBadgeLabel={home.deadlineClosedBadge}
